@@ -4,12 +4,13 @@ Eingabe-Webseite für die Einnahmenliste, aufgebaut wie die Excel-Datei „Gewin
 
 ## Was die Seite macht
 
-- Fragt Schritt für Schritt nach Datum, Auftrag, Summe, Gebühr, Gebühr-USt., Co-Tasker, PayPal, Wise und Einkunftsart (Privat, Freiberuflich, Gewerbe).
-- Rechnet Gebühr, USt. und Co-Tasker aus der Summe vor. Den Airtasker-Anteil (inklusive 19 % USt.) erkennt sie aus den letzten Einträgen.
+- Fragt zuerst, wie bezahlt wurde (Co-Tasker, PayPal oder Wise), danach nur noch, was dazu passt: Datum, Auftrag, Betrag und Einkunftsart (Privat, Freiberuflich, Gewerbe).
+- Rechnet bei Co-Tasker Gebühr, USt. und Auszahlung aus der Summe aus. Den Co-Tasker-Anteil (inklusive 19 % USt.) erkennt sie aus den letzten Einträgen.
+- Liest Gutschriften von Co-Tasker als PDF ein (auswählen oder auf die Seite ziehen, auch mehrere auf einmal). Datum, Auftrag, Kunde, Beleg-Nr., Summe, Gebühr, USt. und Auszahlung werden übernommen, nur die Einkunftsart wählst du noch.
 - Schlägt die Einkunftsart anhand früherer Aufträge vor.
-- Zeigt die Einträge wie in der Excel-Datei: ein Blatt pro Jahr (Gesamt, Gewerbe, Freiberuflich, Privat), dazu Monatsübersicht und Jahresübersicht.
+- Zeigt die Einträge nach Monaten mit Suche und Filter, oben die Summen des Jahres, darunter Monats- und Jahresübersicht.
 - Prüfhinweise für Rechenfehler, vertauschte Gebühr und USt., doppelte Einträge und fehlende Einkunftsart.
-- „Excel-Datei herunterladen“ erzeugt eine .xlsx im Aufbau von „Gewinn Backup“: Jahresblätter mit den Blöcken Gesamt, Gewerbe, Freiberuflich und Privat sowie Monats- und Jahresübersicht mit Formeln.
+- „Excel-Datei herunterladen“ erzeugt eine .xlsx im Aufbau von „Gewinn Backup“: Jahresblätter mit den Blöcken Gesamt, Gewerbe, Freiberuflich und Privat sowie Monats- und Jahresübersicht mit Formeln. Beleg-Nr. und Kunde stehen als Notiz an der Auftragszelle.
 - „Excel-Datei importieren“ liest so eine Datei ein. Einträge, die schon da sind, werden übersprungen.
 
 ## Wo die Daten liegen
@@ -19,7 +20,10 @@ Auf einem neuen Gerät die Excel-Datei einmal importieren. Die heruntergeladene 
 
 ## Technik
 
-Eine einzelne Datei `index.html`, ohne Build-Schritt. Für Excel lädt die Seite ExcelJS 4.4.0 von jsDelivr (mit Integritätsprüfung) und nimmt sonst die lokale Kopie `exceljs.min.js` (MIT-Lizenz, siehe `exceljs-LICENSE.txt`).
+Eine einzelne Datei `index.html`, ohne Build-Schritt. Die Bibliotheken werden erst geladen, wenn sie gebraucht werden, zuerst von jsDelivr (mit Integritätsprüfung), sonst aus den lokalen Kopien:
+
+- ExcelJS 4.4.0 für Excel (`exceljs.min.js`, MIT-Lizenz, siehe `exceljs-LICENSE.txt`)
+- PDF.js 3.11.174 für Gutschriften (`pdf.min.js` und `pdf.worker.min.js`, Apache-2.0-Lizenz, siehe `pdfjs-LICENSE.txt`)
 
 ## Veröffentlichen
 
