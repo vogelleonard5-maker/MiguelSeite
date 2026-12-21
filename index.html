@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einnahmen erfassen</title>
-<meta name="claude:search" content="Eingabe-Assistent und Übersicht für eine Einnahmenliste im Aufbau einer Excel-Datei „Gewinn Backup“, mit Anmeldung für eine Person. Man wählt Co-Tasker, PayPal oder Wise und beantwortet wenige kurze Fragen, oder legt eine Co-Tasker-Gutschrift als PDF ab; Gebühr, USt. und Auszahlung werden ausgerechnet und die Einkunftsart vorgeschlagen. Daneben die Einträge nach Monaten, darunter Monats- und Jahresübersicht sowie Excel-Export und -Import. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent, ähnlich einem Kassenbuch.">
+<meta name="claude:search" content="Kassenbuch für eine Person mit eigenem Zugang: Die erste Anmeldung legt Benutzername und Passwort fest. Einnahmen über Co-Tasker, PayPal oder Wise und Ausgaben werden Schritt für Schritt erfasst, Co-Tasker-Gutschriften als PDF und Excel-Dateien eingelesen. Listen nach Monaten, Monats- und Jahresübersicht mit Gewinn, dazu ein Bereich für Ämter: Einnahmenüberschussrechnung fürs Finanzamt, Anlage EKS fürs Jobcenter über sechs Monate und zwölf Monate für andere Stellen, jeweils als Excel. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ button,input,select{font:inherit}
 
 /* Kopf */
 .top{padding-top:clamp(8px,1.4vw,18px);padding-bottom:clamp(20px,2.6vw,32px)}
-.acct{display:flex;justify-content:flex-end;margin-bottom:clamp(0px,.8vw,8px)}
+.acct{display:flex;justify-content:flex-end;gap:20px;margin-bottom:clamp(0px,.8vw,8px)}
 .out{background:none;border:0;color:var(--onm);font-weight:600;font-size:15px;min-height:40px;padding:6px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
 .out:hover{color:#fff;text-decoration-color:#fff}
 .tl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
@@ -55,20 +55,20 @@ button,input,select{font:inherit}
 .years button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--on);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
 .years button:hover{border-color:#fff}
 .years button[aria-pressed=true]{background:#fff;border-color:#fff;color:#0b1f4b}
-.figs{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:clamp(22px,3vw,36px);align-items:end}
-.fig b{display:block;font:700 clamp(22px,2.8vw,36px)/1.08 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs{display:grid;grid-template-columns:max-content repeat(4,minmax(0,1fr));gap:14px 28px;margin-top:clamp(22px,3vw,36px);align-items:end}
+.fig b{display:block;font:700 clamp(20px,2vw,26px)/1.08 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fig.res b{font-size:clamp(34px,5vw,60px);color:var(--hot)}
 .fig span{display:flex;align-items:center;gap:8px;color:var(--onm);font-size:15px;margin-top:4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 .dot.g{background:var(--gb)}.dot.f{background:var(--fb)}.dot.p{background:var(--pb)}
 .top .dot.g{background:#7fc092}.top .dot.f{background:#b796db}.top .dot.p{background:#6ec3cd}
 .note{color:var(--onm);font-size:14px;margin:16px 0 0;max-width:72ch}
-@media(max-width:760px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig.res{grid-column:1/-1}}
+@media(max-width:1100px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.fig.res{grid-column:1/-1}}
 @media(max-width:480px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig b{font-size:22px}.fig.res b{font-size:38px}}
 
 /* Karten */
 .work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'wiz list' 'xl list';gap:clamp(14px,2vw,24px);align-items:start}
-#wiz{grid-area:wiz}#list{grid-area:list}#excel{grid-area:xl}
+.work>.wz{grid-area:wiz}.work>.ls{grid-area:list}.work>.xl{grid-area:xl}
 @media(max-width:940px){.work{grid-template-columns:minmax(0,1fr);grid-template-areas:'wiz' 'list' 'xl'}}
 .panel{background:var(--panel);color:var(--ink);border-radius:18px;padding:clamp(16px,2.2vw,28px);box-shadow:0 22px 44px -22px rgba(0,0,0,.55)}
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-bottom:14px}
@@ -152,7 +152,7 @@ dl.sum dd{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhe
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .tools input{flex:1 1 200px}
 .rows{list-style:none;margin:0;padding:0}
-@media(min-width:941px){#list{align-self:stretch;display:flex;flex-direction:column}.rows{flex:1 1 0;min-height:400px;overflow:auto;overscroll-behavior:contain}}
+@media(min-width:941px){.ls{align-self:stretch;display:flex;flex-direction:column}.rows{flex:1 1 0;min-height:400px;overflow:auto;overscroll-behavior:contain}}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 4px 6px;font:700 16px var(--fd);border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--panel);z-index:1}
 .mh span+span{font:500 14px var(--ft);color:var(--mute);font-variant-numeric:tabular-nums}
 .item{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:2px 12px;align-items:start;width:100%;text-align:left;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
@@ -199,12 +199,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 .golink{background:none;border:0;padding:0;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer;min-height:32px}
 .golink:hover{text-decoration-color:var(--ink)}
 @media(max-width:700px){.trk{display:none}.num td.bar{width:auto}table{font-size:14px}.num th,.num td{padding:8px 7px}}
-#excel p{max-width:62ch}
-#imp{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 12px}
-#imp p{margin:0 0 8px}
-#imp .row{margin:8px 0 0}
+.xl p{max-width:62ch}
+.impbox{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 12px}
+.impbox p{margin:0 0 8px}
+.impbox .row{margin:8px 0 0}
+.impbox .seg{margin:10px 0 4px}
 .small{font-size:14px}
-footer{color:var(--onm);font-size:14px;padding-top:32px;padding-bottom:40px}
 
 /* Bearbeiten */
 dialog{border:0;border-radius:18px;padding:0;width:min(660px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -241,6 +241,90 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 .keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
 .lform .err{margin:0}
 .lform .btn{width:100%;margin-top:4px}
+.lform .lfg{justify-self:center;width:auto;font-size:15px;margin-top:2px}
+.lhelp{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.lhelp p{margin:0}
+.lhelp .row{margin:10px 0 0}
+.lhelp .btn{width:auto;margin:0}
+.fhint{font-size:13px;color:var(--mute);margin:-6px 0 8px}
+#sNote{margin:8px 0 0}
+
+/* Bereiche */
+.tabbar{margin-bottom:clamp(18px,2.4vw,28px)}
+.tabs{display:flex;gap:clamp(10px,2.4vw,30px);border-bottom:1px solid rgba(255,255,255,.2);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--onm);font:700 clamp(17px,1.8vw,21px)/1.2 var(--fd);padding:12px 2px 10px;margin-bottom:-1px;min-height:50px;cursor:pointer}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--hot)}
+.tabs :focus-visible{outline-color:#fff;outline-offset:-3px}
+.foot{color:var(--onm);font-size:14px;padding-top:32px;padding-bottom:40px;margin:0}
+#p-aus{padding-bottom:40px}
+
+/* Ausgaben */
+.dot.b{background:linear-gradient(90deg,var(--gb) 50%,var(--fb) 50%)}
+.top .dot.a{background:#ff8fb3}
+.tag.b{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.pill.b input:checked+span{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.arts .b{border-color:var(--line)}
+.arts .b.sugg,.arts .b[aria-pressed=true]{background:var(--soft);border-color:var(--ink);box-shadow:none}
+.tiles.kats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tiles.kats button{min-height:66px;padding:10px 14px;font-size:16px}
+.tiles.kats button small{font-size:13px}
+.tiles.kats button.sugg{border-color:var(--ink);background:var(--soft)}
+@media(max-width:520px){.tiles.kats{grid-template-columns:minmax(0,1fr)}.tiles.kats button{display:grid;justify-content:stretch;min-height:56px}}
+.brk.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}
+.share{margin-top:18px;max-width:520px}
+.share>label{display:block;font-weight:600;margin-bottom:8px}
+.share .segb{align-items:center;gap:8px}
+.share .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.pct{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.pct input{width:120px}
+.share .hint{margin:10px 0 0}
+.fg.one{grid-template-columns:minmax(0,1fr);max-width:540px;margin-top:16px}
+.fg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg select{width:100%}
+.fg .w2{grid-column:span 2}
+@media(max-width:560px){.fg .w2{grid-column:1/-1}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:700 17px var(--fd);padding:0;margin-bottom:10px}
+.dlg .keep{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer;margin-top:4px}
+.knote{margin:14px 0 0;max-width:80ch}
+
+/* Für Ämter */
+.amt{display:grid;gap:clamp(14px,2vw,24px);padding-bottom:48px}
+.intro{color:var(--onm);max-width:84ch;margin:0}
+.rep .hint{margin:0 0 14px;max-width:84ch}
+.rtab td.l,.rtab th.l{text-align:left;white-space:normal}
+.rtab td:first-child,.rtab th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);min-width:15em;max-width:24em;white-space:normal}
+.rtab tr.sec td{font:700 15px var(--fd);padding-top:20px;border-bottom:2px solid var(--ink);text-align:left}
+.rtab tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
+.rtab tr.res td{font:700 18px var(--fd);color:var(--acc);border-bottom:0;padding-top:12px}
+.rtab td.s{font-weight:600}
+.rtab .code{display:inline-block;min-width:4.6em;color:var(--mute);font-size:13px;font-weight:700}
+.notes{margin:14px 0 0;padding-left:20px;color:var(--mute);font-size:14px;max-width:84ch}
+.notes li{margin:5px 0}
+.notes li.w{color:var(--warn);font-weight:600}
+.notes .link{min-height:32px;padding:2px 4px;font-size:14px}
+.ekctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-bottom:14px}
+.ekctl .chips{margin:0}
+.sel{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.dh{margin:26px 0 6px}
+details.mon{border-top:1px solid var(--line)}
+details.mon:last-of-type{border-bottom:1px solid var(--line)}
+details.mon summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;padding:12px 4px;cursor:pointer;font-weight:700;list-style:none}
+details.mon summary::-webkit-details-marker{display:none}
+details.mon summary>span:first-child::before{content:'+';display:inline-block;width:1.2em;color:var(--acc);font-weight:700}
+details.mon[open] summary>span:first-child::before{content:'−'}
+details.mon summary>span+span{color:var(--mute);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.det{margin:4px 0 14px;font-size:14px}
+.det caption{text-align:left;font-weight:700;padding:8px 0 4px}
+.det td.l,.det th.l{text-align:left;white-space:normal;min-width:12em}
+.det small{color:var(--mute)}
+
+h1,h2,h3,.dh{overflow-wrap:break-word}
+@media(max-width:520px){.rtab td:first-child,.rtab th:first-child{min-width:9.5em;max-width:12em}.rtab{font-size:14px}}
+/* Hinweis am rechten Rand, solange eine Tabelle seitlich weitergeht */
+.rep .scroll,.over .scroll{background:linear-gradient(to left,var(--panel) 45%,rgba(255,255,255,0)) right/36px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(16,24,64,.28),rgba(16,24,64,0)) right/14px 100% no-repeat scroll}
 
 #drop{position:fixed;inset:0;background:rgba(4,10,28,.74);display:grid;place-items:center;z-index:20;pointer-events:none;padding:16px}
 #drop div{border:3px dashed #fff;border-radius:22px;padding:40px 48px;color:#fff;font:700 clamp(22px,3vw,32px)/1.2 var(--fd);text-align:center;max-width:560px}
@@ -248,12 +332,29 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 #toast.on{display:flex}
 #toast button{background:none;border:1.5px solid currentColor;color:inherit;font-weight:700;padding:6px 14px;min-height:40px;cursor:pointer;border-radius:999px;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){#toast.on{animation:up .2s ease-out}@keyframes up{from{transform:translate(-50%,10px);opacity:0}}}
+@media print{
+  :root{color-scheme:light;--on:#000;--onm:#333;--hot:#c90f55}
+  body{background:#fff;color:#000;font-size:11pt}
+  .acct,.tabbar,.years,#toast,#drop,dialog,.noprint,.wz,.xl,.more,.tools,.chips,#pruef,#login{display:none!important}
+  .in{width:auto;padding-inline:0}
+  .panel{box-shadow:none;border-radius:0;padding:0;background:#fff;color:#000}
+  .scroll{overflow:visible;background:none!important}
+  .rows{max-height:none!important;overflow:visible!important}
+  .rtab td:first-child,.rtab th:first-child{position:static}
+  body[data-print] .top,body[data-print] #p-ein,body[data-print] #p-aus,body[data-print] .intro,body[data-print] .rep{display:none!important}
+  body[data-print] #p-amt{display:block!important}
+  body[data-print=euer] #euer,body[data-print=eks] #eks,body[data-print=nach] #nach{display:block!important}
+  .rep h2{font-size:18pt}
+  .num th,.num td{padding:5px 6px}
+  details.mon summary>span:first-child::before{content:none}
+  tr,details.mon summary{break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <section class="login in" id="login" aria-labelledby="lTitle" hidden>
-  <h1 id="lTitle">Einnahmen</h1>
-  <p class="st">Melde dich an, um deine Einnahmen zu sehen.</p>
+  <h1 id="lTitle">Einnahmen und Ausgaben</h1>
+  <p class="st" id="lSub">Melde dich an, um deine Einnahmen und Ausgaben zu sehen.</p>
   <form class="panel lform" id="lform" novalidate>
     <label for="l-user">Benutzername</label>
     <input type="text" id="l-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
@@ -262,67 +363,171 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
     <label class="keep"><input type="checkbox" id="l-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
     <p class="err" id="lErr" role="alert"></p>
     <button class="btn pri" type="submit" id="lGo">Anmelden</button>
+    <button class="link lfg" type="button" id="lForgot" aria-expanded="false" aria-controls="lHelp">Zugang vergessen?</button>
+    <div class="lhelp" id="lHelp" hidden></div>
+  </form>
+  <form class="panel lform" id="sform" novalidate hidden>
+    <label for="s-user">Neuer Benutzername</label>
+    <input type="text" id="s-user" name="new-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <label for="s-pass">Neues Passwort</label>
+    <input type="password" id="s-pass" name="new-password" autocomplete="new-password" aria-describedby="sHint">
+    <p class="fhint" id="sHint">Mindestens 8 Zeichen. Gut merken lässt sich ein kurzer Satz.</p>
+    <label for="s-pass2">Passwort wiederholen</label>
+    <input type="password" id="s-pass2" name="new-password-2" autocomplete="new-password">
+    <label class="keep"><input type="checkbox" id="s-show"><span>Passwort anzeigen</span></label>
+    <label class="keep"><input type="checkbox" id="s-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
+    <p class="err" id="sErr" role="alert"></p>
+    <button class="btn pri" type="submit" id="sGo">Zugang speichern</button>
+    <p class="fhint" id="sNote"></p>
   </form>
 </section>
 
 <div id="app" hidden>
 <header class="top in">
-  <div class="acct"><button type="button" class="out" id="logout">Abmelden</button></div>
+  <div class="acct"><button type="button" class="out" id="zugang">Zugang ändern</button><button type="button" class="out" id="logout">Abmelden</button></div>
   <div class="tl">
-    <div><h1>Einnahmen</h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
+    <div><h1>Einnahmen und Ausgaben</h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
     <div class="years" id="years" role="group" aria-label="Jahr"></div>
   </div>
   <div class="figs" id="figs"></div>
-  <p class="note">Gezählt wird, was bei dir ankam: Co-Tasker-Auszahlung, PayPal und Wise. Betrieblich heißt Gewerbe plus Freiberuflich.</p>
+  <p class="note">Einnahmen zählen, wie sie bei dir ankamen: Co-Tasker-Auszahlung, PayPal und Wise. Gewinn heißt Gewerbe plus Freiberuflich minus Ausgaben, Privates zählt nicht mit.</p>
 </header>
+<nav class="tabbar in" aria-label="Bereiche"><div class="tabs" id="tabs" role="tablist">
+  <button type="button" role="tab" id="t-ein" data-tab="ein" aria-controls="p-ein" aria-selected="true">Einnahmen</button>
+  <button type="button" role="tab" id="t-aus" data-tab="aus" aria-controls="p-aus" aria-selected="false" tabindex="-1">Ausgaben</button>
+  <button type="button" role="tab" id="t-amt" data-tab="amt" aria-controls="p-amt" aria-selected="false" tabindex="-1">Für Ämter</button>
+</div></nav>
 
-<main class="work in">
-  <section class="panel" id="wiz" aria-labelledby="wizTitle">
-    <div class="ph"><h2 id="wizTitle">Neuer Eintrag</h2><span class="mute" id="wizSub"></span></div>
-    <div class="prog" id="prog" aria-hidden="true"></div>
-    <ul class="trail" id="trail" aria-label="Bisherige Angaben, zum Ändern antippen"></ul>
-    <div id="step" aria-live="polite"></div>
-    <div class="nav" id="nav"></div>
-  </section>
+<main>
+<div id="p-ein" role="tabpanel" aria-labelledby="t-ein">
+  <div class="work in">
+    <section class="panel wz" id="wiz" aria-labelledby="wizTitle">
+      <div class="ph"><h2 id="wizTitle">Neuer Eintrag</h2><span class="mute" id="wizSub"></span></div>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <ul class="trail" id="trail" aria-label="Bisherige Angaben, zum Ändern antippen"></ul>
+      <div id="step" aria-live="polite"></div>
+      <div class="nav" id="nav"></div>
+    </section>
 
-  <section class="panel" id="list" aria-labelledby="listTitle">
-    <div class="ph"><h2 id="listTitle">Einträge</h2><span class="mute" id="listSub"></span></div>
-    <div id="pruef"></div>
-    <div class="chips" id="chips" role="group" aria-label="Einkunftsart"></div>
-    <div class="tools" id="tools">
-      <label class="sr" for="q">Suchen</label>
-      <input type="search" id="q" placeholder="Auftrag, Name oder Beleg suchen" autocomplete="off">
-      <label class="sr" for="mon">Monat</label>
-      <select id="mon"></select>
-    </div>
-    <ul class="rows" id="rows"></ul>
-    <p class="more" id="more" hidden><button class="btn sm" type="button" id="moreBtn"></button></p>
-  </section>
+    <section class="panel ls" id="list" aria-labelledby="listTitle">
+      <div class="ph"><h2 id="listTitle">Einträge</h2><span class="mute" id="listSub"></span></div>
+      <div id="pruef"></div>
+      <div class="chips" id="chips" role="group" aria-label="Einkunftsart"></div>
+      <div class="tools" id="tools">
+        <label class="sr" for="q">Suchen</label>
+        <input type="search" id="q" placeholder="Auftrag, Name oder Beleg suchen" autocomplete="off">
+        <label class="sr" for="mon">Monat</label>
+        <select id="mon"></select>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <p class="more" id="more" hidden><button class="btn sm" type="button" id="moreBtn"></button></p>
+    </section>
 
-  <section class="panel" id="excel" aria-labelledby="exTitle">
-    <h3 id="exTitle">Excel und Gutschriften</h3>
-    <p>Der Download hat den Aufbau von „Gewinn Backup“: ein Blatt pro Jahr mit Gesamteinnahmen, Gewerbe, Freiberuflich und Private Einnahme, dazu Monats- und Jahresübersicht.</p>
-    <div class="row">
-      <button class="btn pri" type="button" id="xlsx">Excel-Datei herunterladen</button>
-      <button class="btn" type="button" id="impBtn">Excel-Datei importieren</button>
-      <button class="btn" type="button" id="pdfBtn">Gutschrift-PDF einlesen</button>
-      <button class="btn" type="button" id="copy">Für Excel kopieren</button>
-    </div>
-    <div id="imp" hidden></div>
-    <p class="mute small">Gutschriften von Co-Tasker kannst du auch einfach auf die Seite ziehen, mehrere auf einmal gehen auch. Beim Excel-Import werden Einträge übersprungen, die schon genauso in der Liste stehen. „Für Excel kopieren“ legt die gerade gezeigten Einträge als Spalten A bis I in die Zwischenablage.</p>
+    <section class="panel xl" id="excel" aria-labelledby="exTitle">
+      <h3 id="exTitle">Excel und Gutschriften</h3>
+      <p>Der Download hat den Aufbau von „Gewinn Backup“: ein Blatt pro Jahr mit Gesamteinnahmen, Gewerbe, Freiberuflich und Private Einnahme, dazu Monats- und Jahresübersicht und deine Ausgaben im Blatt Betriebsausgaben.</p>
+      <div class="row">
+        <button class="btn pri" type="button" id="xlsx">Excel-Datei herunterladen</button>
+        <button class="btn" type="button" id="impBtn">Excel-Datei importieren</button>
+        <button class="btn" type="button" id="pdfBtn">Gutschrift-PDF einlesen</button>
+        <button class="btn" type="button" id="copy">Für Excel kopieren</button>
+      </div>
+      <div class="impbox" id="imp" hidden></div>
+      <p class="mute small">Gutschriften von Co-Tasker kannst du auch einfach auf die Seite ziehen, mehrere auf einmal gehen auch. Beim Excel-Import werden Einträge übersprungen, die schon genauso in der Liste stehen; ein Blatt Betriebsausgaben wird mit übernommen. „Für Excel kopieren“ legt die gerade gezeigten Einträge als Spalten A bis I in die Zwischenablage.</p>
+    </section>
+  </div>
+
+  <section class="over in" aria-labelledby="ovTitle">
+    <h2 id="ovTitle">Monate</h2>
+    <div class="panel"><div class="scroll"><table class="num" id="mtab"></table></div></div>
+    <h2 class="h2b" id="jTitle">Jahre</h2>
+    <div class="panel"><div class="scroll"><table class="num" id="jtab"></table></div></div>
   </section>
+  <p class="foot in">Beleg-Nr. und Kunde aus Gutschriften stehen in der Excel-Datei als Notiz an der Auftragszelle.</p>
+</div>
+
+<div id="p-aus" role="tabpanel" aria-labelledby="t-aus" hidden>
+  <div class="work in">
+    <section class="panel wz" id="awiz" aria-labelledby="awTitle">
+      <div class="ph"><h2 id="awTitle">Neue Ausgabe</h2><span class="mute" id="awSub"></span></div>
+      <div class="prog" id="aprog" aria-hidden="true"></div>
+      <ul class="trail" id="atrail" aria-label="Bisherige Angaben, zum Ändern antippen"></ul>
+      <div id="astep" aria-live="polite"></div>
+      <div class="nav" id="anav"></div>
+    </section>
+
+    <section class="panel ls" id="alist" aria-labelledby="alTitle">
+      <div class="ph"><h2 id="alTitle">Ausgaben</h2><span class="mute" id="alSub"></span></div>
+      <div class="chips" id="achips" role="group" aria-label="Tätigkeit"></div>
+      <div class="tools">
+        <label class="sr" for="aq">Suchen</label>
+        <input type="search" id="aq" placeholder="Wofür oder Beleg suchen" autocomplete="off">
+        <label class="sr" for="akat">Kategorie</label>
+        <select id="akat"></select>
+      </div>
+      <ul class="rows" id="arows"></ul>
+      <p class="more" id="amore" hidden><button class="btn sm" type="button" id="amoreBtn"></button></p>
+    </section>
+
+    <section class="panel xl" id="aexcel" aria-labelledby="axTitle">
+      <h3 id="axTitle">Ausgaben aus Excel</h3>
+      <p>Lade eine Excel-Datei mit deinen Ausgaben hoch. Gebraucht werden eine Spalte mit dem Datum und eine mit dem Betrag. Wofür, Kategorie, Tätigkeit, Kilometer und Beleg-Nr. werden übernommen, wenn es dafür Spalten gibt.</p>
+      <div class="row">
+        <button class="btn pri" type="button" id="aImpBtn">Ausgaben aus Excel importieren</button>
+        <button class="btn" type="button" id="aTpl">Vorlage herunterladen</button>
+      </div>
+      <div class="impbox" id="aimp" hidden></div>
+      <p class="mute small">Ausgaben, die schon genauso in der Liste stehen, werden übersprungen. Die Vorlage hat die passenden Spalten und Auswahllisten für Kategorie und Tätigkeit. Alle Ausgaben stehen auch im Blatt Betriebsausgaben, wenn du bei den Einnahmen die Excel-Datei herunterlädst.</p>
+    </section>
+  </div>
+
+  <section class="over in" aria-labelledby="akTitle">
+    <h2 id="akTitle">Ausgaben nach Kategorie</h2>
+    <div class="panel"><div class="scroll"><table class="num" id="ktab"></table></div><p class="mute small knote" id="knote"></p></div>
+  </section>
+</div>
+
+<div id="p-amt" role="tabpanel" aria-labelledby="t-amt" hidden>
+  <div class="amt in">
+    <p class="intro">Hier stehen deine Zahlen so, wie Finanzamt und Jobcenter sie haben wollen. Gerechnet als Kleinunternehmer nach § 19 UStG, also alle Beträge brutto und ohne Umsatzsteuer. Bitte prüf die Zahlen vor dem Abgeben, im Zweifel mit einer Steuerberatung.</p>
+
+    <section class="panel rep" id="euer" aria-labelledby="euTitle">
+      <div class="ph"><h2 id="euTitle">Finanzamt: Einnahmen&shy;überschuss&shy;rechnung</h2><span class="mute" id="euSub"></span></div>
+      <p class="hint">Für die Anlage EÜR in der Steuererklärung. Gewerbe und Freiberuflich sind beim Finanzamt zwei Betriebe mit je einer eigenen Anlage EÜR. Das Jahr wählst du oben.</p>
+      <div class="scroll"><table class="num rtab" id="eutab"></table></div>
+      <ul class="notes" id="euNotes"></ul>
+      <div class="row noprint"><button class="btn pri" type="button" id="euXlsx">Als Excel herunterladen</button><button class="btn" type="button" id="euPrint" hidden>Drucken</button></div>
+    </section>
+
+    <section class="panel rep" id="eks" aria-labelledby="ekTitle">
+      <div class="ph"><h2 id="ekTitle">Jobcenter: Anlage EKS</h2><span class="mute" id="ekSub"></span></div>
+      <p class="hint">Einkommen aus selbständiger Tätigkeit für sechs Monate, mit den Zeilen aus dem Formular „Anlage EKS“ (Stand 10/2026). Hast du zwei Tätigkeiten, kannst du sie einzeln oder zusammen zeigen.</p>
+      <div class="ekctl noprint">
+        <label class="sel">Zeitraum<select id="ekFrom"></select></label>
+        <div class="chips" id="ekArt" role="group" aria-label="Tätigkeit"></div>
+      </div>
+      <div class="scroll"><table class="num rtab" id="ektab"></table></div>
+      <ul class="notes" id="ekNotes"></ul>
+      <h3 class="dh">Einzelaufstellung nach Monaten</h3>
+      <div id="ekDet"></div>
+      <div class="row noprint"><button class="btn pri" type="button" id="ekXlsx">Als Excel herunterladen</button><button class="btn" type="button" id="ekPrint" hidden>Drucken</button></div>
+    </section>
+
+    <section class="panel rep" id="nach" aria-labelledby="naTitle">
+      <div class="ph"><h2 id="naTitle">Andere Stellen: Einkommen der letzten 12 Monate</h2><span class="mute" id="naSub"></span></div>
+      <p class="hint">Zum Beispiel für Krankenkasse, Wohngeld, Kita-Beitrag oder Bank: Einnahmen, Ausgaben und Gewinn Monat für Monat.</p>
+      <div class="ekctl noprint"><label class="sel">Bis einschließlich<select id="naTo"></select></label></div>
+      <div class="scroll"><table class="num rtab" id="natab"></table></div>
+      <ul class="notes" id="naNotes"></ul>
+      <div class="row noprint"><button class="btn pri" type="button" id="naXlsx">Als Excel herunterladen</button><button class="btn" type="button" id="naPrint" hidden>Drucken</button></div>
+    </section>
+  </div>
+</div>
 </main>
-
-<section class="over in" aria-labelledby="ovTitle">
-  <h2 id="ovTitle">Monate</h2>
-  <div class="panel"><div class="scroll"><table class="num" id="mtab"></table></div></div>
-  <h2 class="h2b" id="jTitle">Jahre</h2>
-  <div class="panel"><div class="scroll"><table class="num" id="jtab"></table></div></div>
-</section>
-<footer class="in">Beleg-Nr. und Kunde aus Gutschriften stehen in der Excel-Datei als Notiz an der Auftragszelle.</footer>
 </div>
 
 <input type="file" id="file" class="sr" tabindex="-1" aria-hidden="true" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<input type="file" id="afile" class="sr" tabindex="-1" aria-hidden="true" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
 <input type="file" id="pdf" class="sr" tabindex="-1" aria-hidden="true" accept="application/pdf,.pdf" multiple>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
@@ -361,9 +566,60 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
     </div>
   </form>
 </dialog>
+
+<dialog id="adlg" aria-labelledby="adTitle">
+  <form class="dlg" id="aform" novalidate>
+    <div class="ph"><h2 id="adTitle">Ausgabe bearbeiten</h2><button type="button" class="x" id="xClose" aria-label="Schließen">×</button></div>
+    <div class="fg">
+      <label class="w">Wofür<input type="text" id="x-was" autocomplete="off"></label>
+      <label>Datum<input type="date" id="x-datum"></label>
+      <label class="w2">Kategorie<select id="x-kat"></select></label>
+      <label id="x-betragL">Betrag in €<input type="text" inputmode="decimal" id="x-betrag" autocomplete="off"></label>
+      <label id="x-anteilL">Betrieblich in %<input type="text" inputmode="decimal" id="x-anteil" autocomplete="off"></label>
+      <label id="x-kmL" hidden>Kilometer<input type="text" inputmode="decimal" id="x-km" autocomplete="off"></label>
+      <label>Beleg-Nr.<input type="text" id="x-beleg" autocomplete="off" placeholder="optional"></label>
+      <div class="seg w" role="radiogroup" aria-labelledby="xArtL"><span id="xArtL">Tätigkeit</span>
+        <div class="segb">
+          <label class="pill g"><input type="radio" name="xart" value="Gewerbe"><span>Gewerbe</span></label>
+          <label class="pill f"><input type="radio" name="xart" value="Freiberuflich"><span>Freiberuflich</span></label>
+          <label class="pill b"><input type="radio" name="xart" value="Beides"><span>Beides, je zur Hälfte</span></label>
+        </div>
+      </div>
+    </div>
+    <p class="err" id="xErr"></p>
+    <div class="dfoot">
+      <button type="button" class="btn danger" id="xDel">Löschen</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="xCancel">Abbrechen</button>
+      <button type="submit" class="btn pri" id="xSave">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="zdlg" aria-labelledby="zTitle">
+  <form class="dlg" id="zform" novalidate>
+    <div class="ph"><h2 id="zTitle">Zugang ändern</h2><button type="button" class="x" id="zClose" aria-label="Schließen">×</button></div>
+    <fieldset><legend>Bisheriger Zugang</legend>
+      <div class="fg two">
+        <label>Benutzername<input type="text" id="z-ou" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label>Passwort<input type="password" id="z-op" autocomplete="current-password"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Neuer Zugang</legend>
+      <div class="fg two">
+        <label class="w">Benutzername<input type="text" id="z-nu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label>Neues Passwort<input type="password" id="z-np" autocomplete="new-password"></label>
+        <label>Wiederholen<input type="password" id="z-np2" autocomplete="new-password"></label>
+      </div>
+      <label class="keep"><input type="checkbox" id="z-show"><span>Passwörter anzeigen</span></label>
+    </fieldset>
+    <p class="mute small" id="zNote"></p>
+    <p class="err" id="zErr" role="alert"></p>
+    <div class="dfoot"><span class="sp"></span><button type="button" class="btn" id="zCancel">Abbrechen</button><button type="submit" class="btn pri" id="zSave">Zugang speichern</button></div>
+  </form>
+</dialog>
 <div id="drop" hidden><div>Gutschrift-PDF oder Excel-Datei hier loslassen</div></div>
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
-
 <script>
 {
 /* ---------- Grundlagen ---------- */
@@ -398,9 +654,76 @@ const byDate=(a,b)=>(a.datum||'').localeCompare(b.datum||'')||((a.pos??1e9)-(b.p
 const kanalOf=r=>r.summe!=null||r.cotasker!=null||r.gebuehr!=null?'co':r.paypal!=null?'pp':r.wise!=null?'wi':'';
 const wide=()=>matchMedia('(min-width:941px)').matches;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const AARTS=['Gewerbe','Freiberuflich','Beides'];
+const AAC={Gewerbe:'g',Freiberuflich:'f',Beides:'b'};
+const ASTEPS=['datum','was','kat','betrag','art','fertig'];
+const LSX='ausgaben.v1';
+const KM_FA=0.3,KM_JC=0.1;
+/* Kategorien der Ausgaben: Name, Beispiele, Zeile in der Anlage EKS, Bezeichnung dort */
+const KATS={
+  material:['Material und Waren','Baumarkt, Ersatzteile, Verbrauchsmaterial','B1','Wareneinkauf, Material'],
+  werkzeug:['Werkzeug und Geräte','Bohrmaschine, Leiter, Laptop','B8','Investitionen: Werkzeug, Geräte'],
+  fahrt:['Fahrten mit eigenem Auto','Kilometer zu Kunden und zum Einkauf','B6.5','Betriebliche Fahrten mit privatem Kfz'],
+  oev:['Bus und Bahn','Tickets für betriebliche Fahrten','B7.3','Öffentliche Verkehrsmittel'],
+  telefon:['Telefon und Internet','Handyvertrag, Internet','B11','Telefonkosten'],
+  buero:['Büro und Porto','Papier, Druckerpatronen, Briefmarken','B10','Büromaterial und Porto'],
+  werbung:['Werbung','Flyer, Anzeigen, Website','B5','Werbung'],
+  versicherung:['Versicherungen und Beiträge','Betriebshaftpflicht, Kammer, IHK','B4','Betriebliche Versicherungen und Beiträge'],
+  fortbildung:['Weiterbildung und Fachbücher','Kurse, Fachliteratur','B13','Fortbildung'],
+  beratung:['Steuerberatung','Steuerberater, Buchhaltung','B12','Beratung'],
+  raum:['Raumkosten','Miete für Werkstatt, Lager oder Büro','B3','Betriebliche Raumkosten'],
+  reise:['Übernachtung und Parken','Hotel, Parkgebühren, Maut','B7.1/7.2','Reisekosten: Übernachtung, Nebenkosten'],
+  bank:['Konto- und Zahlungsgebühren','Kontoführung, PayPal-Gebühren','B14.3','Nebenkosten des Geldverkehrs'],
+  auto:['Firmenauto','Tanken, Reparatur, nur wenn das Auto zum Betrieb gehört','B6.1–6.4','Betriebliches Kfz'],
+  sonst:['Sonstiges','Alles andere','B14.5','Weitere Betriebsausgaben']
+};
+const EKSORD=['material','raum','versicherung','werbung','auto','fahrt','reise','oev','werkzeug','buero','telefon','beratung','fortbildung','bank','gebuehr','sonst'];
+/* Vorschlag der Kategorie nach Stichworten; die Reihenfolge zählt */
+const KWR=[
+  ['oev',/bahn|fahrkarte|ticket|\bbus\b|öpnv|oepnv|deutschlandticket|\btram\b|\bmvg\b|\bbvg\b|\bhvv\b|\bvrr\b|\bvvs\b|\brmv\b|\bkvb\b/],
+  ['auto',/tank|benzin|diesel|sprit|\baral\b|\bshell\b|\besso\b|kfz|\bpkw\b|reifen|ölwechsel|oelwechsel|\btüv|\btuev\b|waschanlage|firmenwagen|firmenauto/],
+  ['fahrt',/\bkm\b|kilometer|anfahrt|\bfahrt|fahrten/],
+  ['telefon',/telefon|handy|mobilfunk|vodafone|telekom|\bo2\b|congstar|aldi ?talk|1&1|internet|\bdsl\b|\bsim\b|festnetz/],
+  ['werbung',/werbung|flyer|visitenkarte|anzeige|inserat|google ?ads|facebook|instagram|website|webseite|homepage|domain|hosting|plakat|banner|kleinanzeigen/],
+  ['buero',/büro|buero|papier|toner|patrone|tinte|porto|briefmarke|\bpost\b|\bdhl\b|hermes|\bdpd\b|\bgls\b|ordner|kugelschreiber|umschlag|kopien/],
+  ['werkzeug',/werkzeug|bohrer|bohrmaschine|säge|saege|akku|schrauber|leiter|maschine|gerät|geraet|laptop|notebook|computer|tablet|rasenmäher|rasenmaeher|trimmer|hochdruck|kärcher|kaercher|makita|bosch|einhell|metabo|dewalt|hilti|festool|ryobi|parkside|schleifer|hammer|zange|werkzeugkoffer/],
+  ['material',/baumarkt|bauhaus|\bobi\b|hornbach|\btoom\b|hagebau|globus|material|schraube|dübel|duebel|farbe|lack|holz|kabel|ersatzteil|zement|mörtel|moertel|erde|dünger|duenger|pflanze|saatgut|silikon|kleber|nägel|naegel|müllsäcke|muellsaecke|müllsack|reiniger|putzmittel|handschuhe|folie|schlauch|fliese|tapete|kleister|spachtel|gips/],
+  ['versicherung',/versicherung|haftpflicht|\bihk\b|handwerkskammer|kammer|berufsgenossenschaft|verband|mitgliedsbeitrag|beitrag/],
+  ['fortbildung',/kurs|seminar|schulung|fortbildung|weiterbildung|fachbuch|lehrgang|zertifikat|webinar|wörterbuch|woerterbuch|\bbuch\b|bücher|buecher/],
+  ['beratung',/steuerberat|buchhalt|beratung|anwalt|notar|lohnsteuerhilfe/],
+  ['raum',/\bmiete\b|lager|garage|\bstrom\b|heizung|nebenkosten|werkstattmiete|büromiete/],
+  ['reise',/hotel|übernachtung|uebernachtung|pension|airbnb|parken|parkhaus|parkticket|parkgebühr|parkgebuehr|maut|vignette/],
+  ['bank',/kontoführung|kontofuehrung|bankgebühr|bankgebuehr|gebühr|gebuehr|sumup|kreditkarte|überweisung|ueberweisung/]
+];
+const MIXED=new Set(['telefon','auto','werkzeug']);
+const fmtN0=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:2});
+const fmtKm=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:1});
+const addM=(k,n)=>{let y=+k.slice(0,4),m=+k.slice(5,7)-1+n;y+=Math.floor(m/12);m=(m%12+12)%12;return y+'-'+pad(m+1)};
+const mLabel=k=>(MN[+k.slice(5,7)-1]||'')+' '+k.slice(0,4);
+const curM=()=>today().slice(0,7);
+const akey=a=>[a.datum,String(a.was||'').trim().toLowerCase(),a.kat==='fahrt'?'km'+(Number(a.km)||0).toFixed(2):(Number(a.betrag)||0).toFixed(2)].join('|');
+/* absetzbarer Betrag einer Ausgabe: o = 'fa' (Finanzamt) oder 'jc' (Jobcenter) */
+const absA=(a,o)=>a.kat==='fahrt'?r2((Number(a.km)||0)*(o==='jc'?KM_JC:KM_FA)):r2((Number(a.betrag)||0)*((a.anteil??100)/100));
+/* Anteil für eine Tätigkeit; „Beides“ wird auf den Cent genau halbiert */
+function aPart(a,o,w){
+  const v=absA(a,o);
+  if(!AARTS.includes(a.art))return 0;
+  if(w==='Zusammen'||a.art===w)return v;
+  if(a.art!=='Beides')return 0;
+  const g=r2(v/2);return w==='Gewerbe'?g:r2(v-g);
+}
+const isBiz=r=>r.art==='Gewerbe'||r.art==='Freiberuflich';
+const incFor=(r,w)=>isBiz(r)&&(w==='Zusammen'||r.art===w);
+/* Für die Ämter: vereinnahmt ist die volle Summe bei Co-Tasker, die Gebühr ist eine Ausgabe */
+const coIn=r=>r.summe!=null?r.summe:Math.max(0,r.cotasker||0);
+const feeOf=r=>r2(coIn(r)-(r.cotasker||0));
+const vereinn=r=>coIn(r)+(r.paypal||0)+(r.wise||0);
+const sumOf=l=>r2(l.reduce((t,v)=>t+v,0));
+/* Lässt der Browser hier überhaupt etwas speichern? */
+const canLS=(()=>{try{const k='einnahmen.probe';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(_){return false}})();
 
 /* ---------- Daten, Prüfung, Vorschläge ---------- */
-let rows=[],mode='wait',db=null,dupes=new Map(),issueMap=new Map(),rate=0.17,model=null;
+let rows=[],ausg=[],aReady=false,mode='wait',db=null,dupes=new Map(),issueMap=new Map(),rate=0.17,model=null;
 let authed=false,started=false,hot0={};
 
 function issues(r,dup){
@@ -443,7 +766,7 @@ const blank=()=>({datum:today(),auftrag:'',summe:'',gebuehr:'',ust:'',cotasker:'
 const AUTO=()=>({gebuehr:true,ust:true,cotasker:true});
 const fresh=()=>({step:'kanal',kanal:'',draft:blank(),auto:AUTO(),manual:false,sugg:'',src:'',queue:[],qn:0});
 let S=fresh();
-let V={year:'',cat:'alle',mon:'',q:'',pruef:false,all:false,flash:''};
+let V={year:'',cat:'alle',mon:'',q:'',pruef:false,all:false,flash:'',tab:'ein',aq:'',aart:'alle',akat:'',aall:false,ekFrom:'',ekArt:'Gewerbe',naTo:''};
 let E=null;
 const si=()=>STEPS.indexOf(S.step);
 const dnum=k=>{const v=parseN(S.draft[k]);return v==null||isNaN(v)?null:v};
@@ -700,25 +1023,34 @@ async function markOk(id){
 }
 
 /* ---------- Übersicht ---------- */
-function years(){const s=new Set(rows.map(r=>(r.datum||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)));s.add(today().slice(0,4));return[...s].sort()}
+const hasY=y=>rows.some(r=>r.datum?.startsWith(y))||ausg.some(a=>a.datum?.startsWith(y));
+function years(){const s=new Set([...rows,...ausg].map(r=>(r.datum||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)));s.add(today().slice(0,4));return[...s].sort()}
 function sums(list){const o={Gewerbe:0,Freiberuflich:0,Privat:0};list.forEach(r=>{if(r.art in o)o[r.art]+=ein(r)});o.betr=o.Gewerbe+o.Freiberuflich;return o}
+const aSum=pre=>r2(ausg.filter(a=>a.datum?.startsWith(pre)).reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0));
 let rt=0;
-function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();if(S.step==='fertig')renderWiz(false);dlgIssues()},40)}
-function renderAll(){if(!authed)return;renderStatus();renderYears();renderFigs();renderList();renderMonths();renderYearTable()}
+function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();if(S.step==='fertig')renderWiz(false);updAW();dlgIssues()},40)}
+function renderAll(){if(!authed)return;renderStatus();renderYears();renderFigs();renderTabs();renderPane()}
+function renderPane(){
+  if(!authed)return;
+  if(V.tab==='aus'){renderAList();renderKats()}
+  else if(V.tab==='amt'){renderEuer();renderEks();renderNach()}
+  else{renderList();renderMonths();renderYearTable()}
+}
 function renderStatus(){
   if(mode==='wait')return;
-  const n=rows.length;
-  $('status').textContent=(mode==='db'?'Gespeichert in deinem Claude-Konto':'Gespeichert in diesem Browser auf diesem Gerät')+` · ${n.toLocaleString('de-DE')} ${n===1?'Eintrag':'Einträge'}`;
+  const n=rows.length,m=ausg.length;
+  $('status').textContent=(mode==='db'?'Gespeichert in deinem Claude-Konto':canLS?'Gespeichert in diesem Browser auf diesem Gerät':'Nicht gespeichert: Dieser Browser lässt hier nichts speichern')+` · ${n.toLocaleString('de-DE')} ${n===1?'Eintrag':'Einträge'} · ${m.toLocaleString('de-DE')} ${m===1?'Ausgabe':'Ausgaben'}`;
   $('status').className='st'+(mode==='db'?'':' warn');
 }
 function renderYears(){
   const ys=years();
-  if(!V.year||!ys.includes(V.year)){const cur=today().slice(0,4);V.year=rows.some(r=>r.datum?.startsWith(cur))?cur:([...ys].reverse().find(y=>rows.some(r=>r.datum?.startsWith(y)))||cur)}
+  if(!V.year||!ys.includes(V.year)){const cur=today().slice(0,4);V.year=hasY(cur)?cur:([...ys].reverse().find(hasY)||cur)}
   $('years').innerHTML=ys.map(y=>`<button type="button" data-year="${y}" aria-pressed="${V.year===y}">${y}</button>`).join('');
 }
 function renderFigs(){
-  const y=V.year,s=sums(rows.filter(r=>r.datum?.startsWith(y))),w=mode==='wait';
-  $('figs').innerHTML=`<div class="fig res"><b>${w?'–':esc(eur(s.betr))}</b><span>Betrieblich ${esc(y)}</span></div>`+ARTS.map(a=>`<div class="fig"><b>${w?'–':esc(eur(s[a]))}</b><span><i class="dot ${AC[a]}"></i>${a}</span></div>`).join('');
+  const y=V.year,s=sums(rows.filter(r=>r.datum?.startsWith(y))),ax=aSum(y),w=mode==='wait';
+  const F=[['res',s.betr-ax,`Gewinn ${y}`,''],['',s.Gewerbe,'Gewerbe','g'],['',s.Freiberuflich,'Freiberuflich','f'],['',ax,'Ausgaben','a'],['',s.Privat,'Privat','p']];
+  $('figs').innerHTML=F.map(([c,v,l,d])=>`<div class="fig ${c}"><b>${w?'–':esc(eur(v))}</b><span>${d?`<i class="dot ${d}"></i>`:''}${esc(l)}</span></div>`).join('');
 }
 function listData(){
   const q=V.q.trim().toLowerCase();
@@ -760,35 +1092,44 @@ function renderList(){
   el.innerHTML=h;
 }
 function setBars(tab){tab.querySelectorAll('.trk i').forEach(i=>{i.style.width=Math.max(0,Math.min(1,Number(i.dataset.w)||0))*100+'%'})}
-const hdr=()=>`<thead><tr><th>#</th><th class="bl">Betrieblich</th>${ARTS.map(a=>`<th><span class="hd"><i class="dot ${AC[a]}"></i>${a}</span></th>`).join('')}</tr></thead>`;
+const hdr=()=>`<thead><tr><th>#</th><th class="bl">Betrieblich</th>${['Gewerbe','Freiberuflich'].map(a=>`<th><span class="hd"><i class="dot ${AC[a]}"></i>${a}</span></th>`).join('')}<th>Ausgaben</th><th>Gewinn</th><th><span class="hd"><i class="dot p"></i>Privat</span></th></tr></thead>`;
 const zc=v=>`<td${v?'':' class="z"'}>${v?esc(eur(v)):'–'}</td>`;
+const gc=(v,any)=>`<td${any?'':' class="z"'}>${any?`<b>${esc(eur(v))}</b>`:'–'}</td>`;
 const barTd=(s,max)=>`<td class="bar"><div class="bw"><span class="trk"><i class="g" data-w="${Math.max(0,s.Gewerbe)/max}"></i><i class="f" data-w="${Math.max(0,s.Freiberuflich)/max}"></i></span><span class="v">${s.betr?esc(eur(s.betr)):'–'}</span></div></td>`;
+const ovRow=(s,ax)=>`${zc(s.Gewerbe)}${zc(s.Freiberuflich)}${zc(ax)}${gc(s.betr-ax,s.betr||ax)}${zc(s.Privat)}`;
 function renderMonths(){
   const y=V.year,tab=$('mtab');$('ovTitle').textContent=`Monate ${y}`;
   const per=MN.map((_,i)=>sums(rows.filter(r=>r.datum?.startsWith(y+'-'+pad(i+1)))));
   const max=Math.max(...per.map(s=>Math.max(0,s.Gewerbe)+Math.max(0,s.Freiberuflich)),1),cur=today().slice(0,7);
-  tab.innerHTML=hdr().replace('#','Monat')+`<tbody>${per.map((s,i)=>{const k=y+'-'+pad(i+1);return `<tr${k===cur?' class="cur"':''}><td><button class="golink" type="button" data-goto="${k}">${MN[i]}</button></td>${barTd(s,max)}${zc(s.Gewerbe)}${zc(s.Freiberuflich)}${zc(s.Privat)}</tr>`}).join('')}</tbody>`;
+  tab.innerHTML=hdr().replace('#','Monat')+`<tbody>${per.map((s,i)=>{const k=y+'-'+pad(i+1);return `<tr${k===cur?' class="cur"':''}><td><button class="golink" type="button" data-goto="${k}">${MN[i]}</button></td>${barTd(s,max)}${ovRow(s,aSum(k))}</tr>`}).join('')}</tbody>`;
   setBars(tab);
 }
 function renderYearTable(){
-  const ys=years().filter(y=>rows.some(r=>r.datum?.startsWith(y))),tab=$('jtab');
+  const ys=years().filter(hasY),tab=$('jtab');
   if(!ys.length){tab.innerHTML='<tbody><tr><td class="z">Noch keine Einträge.</td></tr></tbody>';return}
   const per=ys.map(y=>sums(rows.filter(r=>r.datum?.startsWith(y))));
   const max=Math.max(...per.map(s=>Math.max(0,s.Gewerbe)+Math.max(0,s.Freiberuflich)),1);
-  tab.innerHTML=hdr().replace('#','Jahr')+`<tbody>${ys.map((y,i)=>`<tr${y===V.year?' class="cur"':''}><td><button class="golink" type="button" data-year="${y}">${y}</button></td>${barTd(per[i],max)}${zc(per[i].Gewerbe)}${zc(per[i].Freiberuflich)}${zc(per[i].Privat)}</tr>`).join('')}</tbody>`;
+  tab.innerHTML=hdr().replace('#','Jahr')+`<tbody>${ys.map((y,i)=>`<tr${y===V.year?' class="cur"':''}><td><button class="golink" type="button" data-year="${y}">${y}</button></td>${barTd(per[i],max)}${ovRow(per[i],aSum(y))}</tr>`).join('')}</tbody>`;
   setBars(tab);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.closest('#wiz')||b.closest('dialog'))return;
+  const b=e.target.closest('button');if(!b||b.closest('#wiz')||b.closest('#awiz')||b.closest('dialog')||b.closest('#login'))return;
   const d=b.dataset;
-  if(d.year){V.year=d.year;V.mon='';V.all=false;V.pruef=false;renderAll();keepDraft();return}
+  if(d.tab)return setTab(d.tab);
+  if(d.year){V.year=d.year;V.mon='';V.all=false;V.aall=false;V.pruef=false;renderAll();keepDraft();return}
   if(d.cat){V.cat=d.cat;V.all=false;renderList();keepDraft();return}
+  if(d.afilt){V.aart=d.afilt;V.aall=false;renderAList();keepDraft();return}
+  if(d.akatgo){V.akat=d.akatgo;V.aq='';$('aq').value='';V.aall=false;renderAList();keepDraft();$('alist').scrollIntoView({behavior:smooth(),block:'start'});return}
+  if(d.ekart){V.ekArt=d.ekart;renderEks();keepDraft();return}
   if(d.goto){V.year=d.goto.slice(0,4);V.mon=d.goto.slice(5,7);V.cat='alle';V.q='';$('q').value='';V.pruef=false;V.all=false;renderAll();keepDraft();$('list').scrollIntoView({behavior:smooth(),block:'start'});return}
   if(d.edit)return openEdit(d.edit);
+  if(d.aedit)return openAEdit(d.aedit);
   if(d.ok)return markOk(d.ok);
   if(d.act==='pruef'){V.pruef=!V.pruef;V.all=false;renderList();keepDraft();return}
+  if(d.act==='showPruef'){V.pruef=true;V.all=false;setTab('ein');renderList();keepDraft();$('list').scrollIntoView({behavior:smooth(),block:'start'});return}
   if(d.act==='pdf')return $('pdf').click();
   if(d.act==='xlsxImp')return $('file').click();
+  if(d.act==='aImp')return $('afile').click();
 });
 $('q').addEventListener('input',e=>{V.q=e.target.value;V.all=false;renderList();keepDraft()});
 $('mon').addEventListener('change',e=>{V.mon=e.target.value;renderList();keepDraft()});
@@ -798,12 +1139,17 @@ $('copy').addEventListener('click',async()=>{
   const tsv=list.map(r=>[fmtD(r.datum),String(r.auftrag||'').replace(/[\t\n\r]/g,' '),...NUMK.map(k=>fmtN(r[k])),r.art||''].join('\t')).join('\n');
   try{await navigator.clipboard.writeText(tsv);toast(`${list.length} Zeilen kopiert, jetzt in Excel einfügen`)}catch(_){toast('Kopieren wurde vom Browser blockiert.')}
 });
-addEventListener('claude:export',e=>authed&&e.detail?.setRows?.('#rows',rows.slice().sort(byDate).map(r=>({Datum:fmtD(r.datum),Auftrag:r.auftrag||'',Summe:fmtN(r.summe),Gebühr:fmtN(r.gebuehr),'Gebühr-USt.':fmtN(r.ust),'Co-Tasker':fmtN(r.cotasker),PayPal:fmtN(r.paypal),Wise:fmtN(r.wise),Einkunftsart:r.art||'','Beleg-Nr.':r.beleg||'',Kunde:r.kunde||''}))));
+addEventListener('claude:export',e=>{
+  if(!authed)return;
+  e.detail?.setRows?.('#rows',rows.slice().sort(byDate).map(r=>({Datum:fmtD(r.datum),Auftrag:r.auftrag||'',Summe:fmtN(r.summe),Gebühr:fmtN(r.gebuehr),'Gebühr-USt.':fmtN(r.ust),'Co-Tasker':fmtN(r.cotasker),PayPal:fmtN(r.paypal),Wise:fmtN(r.wise),Einkunftsart:r.art||'','Beleg-Nr.':r.beleg||'',Kunde:r.kunde||''})));
+  e.detail?.setRows?.('#arows',ausg.slice().sort(byDate).map(a=>({Datum:fmtD(a.datum),Wofür:a.was||'',Kategorie:KATS[a.kat]?.[0]||'','Anlage EKS':KATS[a.kat]?.[2]||'',Tätigkeit:a.art||'',Betrag:fmtN(a.betrag),Kilometer:a.km==null?'':fmtKm(a.km),'Anteil betrieblich':a.kat==='fahrt'?'':fmtN0(a.anteil??100)+' %','Absetzbar Finanzamt':fmtN(absA(a,'fa')),'Absetzbar Jobcenter':fmtN(absA(a,'jc')),'Beleg-Nr.':a.beleg||''})));
+});
 
 /* ---------- Speicher ---------- */
 async function retry(fn){for(let i=0;;i++){try{return await fn()}catch(e){if(i<5&&(e?.code==='resource_exhausted'||e?.code==='unavailable')){await sleep(400*2**i+Math.random()*300);continue}throw e}}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(rows))}catch(_){}}
-function keepDraft(){try{localStorage.setItem(LSD,JSON.stringify({S,V:{...V,flash:''},E}))}catch(_){}}
+function lsSaveA(){try{localStorage.setItem(LSX,JSON.stringify(ausg))}catch(_){}}
+function keepDraft(){try{localStorage.setItem(LSD,JSON.stringify({S,V:{...V,flash:''},E,AW,AE}))}catch(_){}}
 async function putRow(r){
   if(mode==='db')return retry(()=>db.doc('eintraege/'+r.id).set(r));
   if(mode!=='local')throw new Error('wait');
@@ -814,23 +1160,67 @@ async function delRow(id){
   if(mode!=='local')throw new Error('wait');
   rows=rows.filter(x=>x.id!==id);lsSave();changed();
 }
-function useLocal(){
-  mode='local';
-  try{rows=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(rows))rows=[]}catch(_){rows=[]}
-  analyse();renderAll();renderWiz(false);
+async function putA(a){
+  if(mode==='db')return retry(()=>db.doc('ausgaben/'+a.id).set(a));
+  if(mode!=='local')throw new Error('wait');
+  ausg=ausg.filter(x=>x.id!==a.id).concat(a);lsSaveA();changed();
 }
+async function delA(id){
+  if(mode==='db')return retry(()=>db.doc('ausgaben/'+id).delete());
+  if(mode!=='local')throw new Error('wait');
+  ausg=ausg.filter(x=>x.id!==id);lsSaveA();changed();
+}
+/* Viele auf einmal: im Browser in einem Rutsch, im Konto mit drei Schreibern nebeneinander */
+async function writeMany(coll,items,prog){
+  if(!items.length)return{ok:0,bad:0};
+  if(mode==='local'){
+    if(coll==='eintraege'){rows=rows.concat(items);lsSave()}else{ausg=ausg.concat(items);lsSaveA()}
+    changed();return{ok:items.length,bad:0};
+  }
+  let i=0,ok=0,bad=0;
+  const work=async()=>{while(i<items.length){const r=items[i++];try{await retry(()=>db.doc(coll+'/'+r.id).set(r));ok++}catch(_){bad++}prog?.(ok+bad,items.length)}};
+  await Promise.all([work(),work(),work()]);
+  return{ok,bad};
+}
+async function delMany(coll,ids){
+  if(mode==='local'){
+    const s=new Set(ids);
+    if(coll==='eintraege'){rows=rows.filter(x=>!s.has(x.id));lsSave()}else{ausg=ausg.filter(x=>!s.has(x.id));lsSaveA()}
+    changed();return{ok:ids.length,bad:0};
+  }
+  let i=0,ok=0,bad=0;
+  const work=async()=>{while(i<ids.length){const id=ids[i++];try{await retry(()=>db.doc(coll+'/'+id).delete());ok++}catch(_){bad++}}};
+  await Promise.all([work(),work(),work()]);
+  return{ok,bad};
+}
+let dbP=null;
+const getDb=()=>dbP||(dbP=(async()=>{if(!window.claude?.use)return null;try{return(await Promise.race([window.claude.use('db'),sleep(15000).then(()=>null)]))||null}catch(_){return null}})());
+function readLocal(){
+  try{rows=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(rows))rows=[]}catch(_){rows=[]}
+  try{ausg=JSON.parse(localStorage.getItem(LSX)||'[]');if(!Array.isArray(ausg))ausg=[]}catch(_){ausg=[]}
+}
+function useLocal(){mode='local';aReady=true;readLocal();analyse();renderAll();renderWiz(false);renderAW(false)}
 async function connect(){
-  let d=null;
-  if(window.claude?.use){try{d=await Promise.race([window.claude.use('db'),sleep(15000).then(()=>'t')])}catch(_){}}
-  if(!d||d==='t')return useLocal();
+  const d=await getDb();
+  if(!d)return useLocal();
   db=d;
   const t=setTimeout(()=>{$('status').textContent='Der Speicher antwortet noch nicht. Bitte kurz warten.';$('status').className='st warn'},10000);
+  const lost=()=>{clearTimeout(t);$('status').textContent='Verbindung zum Speicher verloren. Bitte die Seite neu öffnen.';$('status').className='st warn'};
   db.collection('eintraege').onSnapshot(snap=>{
     if(!snap.metadata.fromCache)clearTimeout(t);
     rows=snap.docs.map(s=>({...s.data(),id:s.id}));
-    const was=mode;mode='db';changed();if(was==='wait')renderWiz(false);
-  },()=>{clearTimeout(t);$('status').textContent='Verbindung zum Speicher verloren. Bitte die Seite neu öffnen.';$('status').className='st warn'});
+    const was=mode;mode='db';changed();if(was==='wait'){renderWiz(false);renderAW(false)}
+  },lost);
+  db.collection('ausgaben').onSnapshot(snap=>{
+    ausg=snap.docs.map(s=>({...s.data(),id:s.id}));
+    const was=aReady;aReady=true;changed();if(!was)renderAW(false);
+  },lost);
 }
+/* Andere Tabs im selben Browser: Zugang und Daten mitbekommen */
+addEventListener('storage',e=>{
+  if(e.key===LSZ||e.key===null)credFromLocal();
+  if(mode==='local'&&(e.key===LS||e.key===LSX||e.key===null)){readLocal();changed()}
+});
 
 /* ---------- Bibliotheken bei Bedarf ---------- */
 function addScript(src,sri){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=res;s.onerror=()=>{s.remove();rej(new Error('load'))};document.head.appendChild(s)})}
@@ -917,7 +1307,7 @@ addEventListener('dragleave',e=>{if(!hasFiles(e))return;dragN=Math.max(0,dragN-1
 addEventListener('drop',e=>{
   if(!hasFiles(e))return;e.preventDefault();dragN=0;$('drop').hidden=true;if(!authed)return;
   const fs=[...e.dataTransfer.files],pdfs=fs.filter(isPdf),xl=fs.find(f=>/\.xlsx$/i.test(f.name));
-  if(pdfs.length)handlePdfs(pdfs);else if(xl)handleXlsx(xl);else toast('Bitte eine Gutschrift-PDF oder eine Excel-Datei ablegen.');
+  if(pdfs.length)handlePdfs(pdfs);else if(xl){if(V.tab==='aus')handleAXlsx(xl);else handleXlsx(xl)}else toast('Bitte eine Gutschrift-PDF oder eine Excel-Datei ablegen.');
 });
 
 /* ---------- Excel ---------- */
@@ -968,6 +1358,7 @@ async function buildWorkbook(){
     ws.getColumn(1).width=22.7;[2,3,4,5].forEach(c=>ws.getColumn(c).width=19);
   };
   const LAB=[['Monat',''],['Gewerbe','DFEDD6'],['Freiberuflich','EBDFF5'],['Privat','DCEFF0'],['Betrieblich gesamt','DCE7F7']];
+  if(ysAsc.length){
   const ms=wb.addWorksheet('Monatsübersicht',{views:[{state:'frozen',xSplit:0,ySplit:2,showGridLines:false}]});
   head2(ms,`Monatsübersicht ${ysAsc[0]}${ysAsc.length>1?'–'+ysAsc.at(-1):''}`,LAB);
   const get=monthSums();let r=3;
@@ -987,6 +1378,8 @@ async function buildWorkbook(){
     ARTS.forEach((a,k)=>{const c=colL(2+k),x=js.getCell(rr,2+k);x.value={formula:`SUMIFS(Monatsübersicht!${c}$3:${c}$${last},Monatsübersicht!$A$3:$A$${last},">="&DATE($A${rr},1,1),Monatsübersicht!$A$3:$A$${last},"<"&DATE($A${rr}+1,1,1))`,result:r2(s[a])};x.numFmt=NF_EUR2;x.font=AR});
     const x=js.getCell(rr,5);x.value={formula:`SUM(B${rr}:C${rr})`,result:r2(s.betr)};x.numFmt=NF_EUR2;x.font={...AR,bold:true};
   });
+  }
+  xlAusgSheet(wb,'Betriebsausgaben',ausg.slice().sort(byDate));
   return wb.xlsx.writeBuffer();
 }
 const cv=v=>{if(v==null)return null;if(v instanceof Date)return v;if(typeof v==='object'){if('result' in v)return cv(v.result);if(Array.isArray(v.richText))return v.richText.map(t=>t.text).join('');if('text' in v)return cv(v.text);return null}return v};
@@ -1019,7 +1412,7 @@ async function parseWorkbook(buf){
       out.push(o);
     }
   });
-  return out;
+  return{inc:out,exp:expFromBook(wb,true).list};
 }
 async function saveFile(buf,name){
   if(window.claude?.use){
@@ -1033,7 +1426,7 @@ async function saveFile(buf,name){
   toast('Excel-Datei wird heruntergeladen');
 }
 $('xlsx').addEventListener('click',async()=>{
-  if(!rows.length)return toast('Noch keine Einträge zum Herunterladen.');
+  if(!rows.length&&!ausg.length)return toast('Noch keine Einträge zum Herunterladen.');
   const b=$('xlsx');b.disabled=true;toast('Excel-Datei wird erstellt…');
   try{await saveFile(await buildWorkbook(),`Gewinn Backup ${today()}.xlsx`)}
   catch(e){console.error(e);toast(e?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen.':'Die Excel-Datei konnte nicht erstellt werden.')}
@@ -1047,30 +1440,736 @@ async function handleXlsx(file){
   pending=null;showImp(`<p>Lese „${esc(file.name)}“…</p>`);
   $('excel').scrollIntoView({behavior:smooth(),block:'nearest'});
   try{
-    const list=await parseWorkbook(await file.arrayBuffer());
-    if(!list.length)return showImp(`<p>In „${esc(file.name)}“ habe ich keine Tabelle mit Datum, Auftrag und Einkunftsart gefunden.</p><div class="row"><button class="btn sm" type="button" id="impNo">Schließen</button></div>`);
+    const{inc:list,exp}=await parseWorkbook(await file.arrayBuffer());
+    if(!list.length&&!exp.length)return showImp(`<p>In „${esc(file.name)}“ habe ich keine Tabelle mit Datum, Auftrag und Einkunftsart gefunden. Ausgaben importierst du unter „Ausgaben“.</p><div class="row"><button class="btn sm" type="button" id="impNo">Schließen</button></div>`);
     const have=new Map();rows.forEach(r=>{const k=keyOf(r);have.set(k,(have.get(k)||0)+1)});
-    const fresh=[];list.forEach(r=>{const k=keyOf(r),n=have.get(k)||0;if(n>0)have.set(k,n-1);else fresh.push(r)});
-    const per={};list.forEach(r=>{const y=r.datum.slice(0,4);per[y]=(per[y]||0)+1});
-    pending=fresh;
-    showImp(`<p><b>${list.length} Einträge</b> in „${esc(file.name)}“ (${Object.keys(per).sort().map(y=>`${y}: ${per[y]}`).join(', ')}).</p><p>${fresh.length?`${fresh.length} davon sind neu`:'Alle stehen schon in der Liste'}${fresh.length&&fresh.length<list.length?`, ${list.length-fresh.length} stehen schon in der Liste`:''}.</p><div class="row">${fresh.length?`<button class="btn pri sm" type="button" id="impGo">${fresh.length} Einträge übernehmen</button>`:''}<button class="btn sm" type="button" id="impNo">${fresh.length?'Abbrechen':'Schließen'}</button></div><p class="mute small" id="impProg"></p>`);
+    const fr=[];list.forEach(r=>{const k=keyOf(r),n=have.get(k)||0;if(n>0)have.set(k,n-1);else fr.push(r)});
+    const afr=newOnly(exp),per={};list.forEach(r=>{const y=r.datum.slice(0,4);per[y]=(per[y]||0)+1});
+    pending={inc:fr,exp:afr};
+    const lab=[fr.length?`${fr.length} ${fr.length===1?'Eintrag':'Einträge'}`:'',afr.length?`${afr.length} ${afr.length===1?'Ausgabe':'Ausgaben'}`:''].filter(Boolean).join(' und ');
+    showImp((list.length?`<p><b>${list.length} Einträge</b> in „${esc(file.name)}“ (${Object.keys(per).sort().map(y=>`${y}: ${per[y]}`).join(', ')}).</p><p>${fr.length?`${fr.length} davon sind neu`:'Alle stehen schon in der Liste'}${fr.length&&fr.length<list.length?`, ${list.length-fr.length} stehen schon in der Liste`:''}.</p>`:`<p>In „${esc(file.name)}“ stehen keine Einnahmen.</p>`)+
+      (exp.length?`<p><b>${exp.length} ${exp.length===1?'Ausgabe':'Ausgaben'}</b> im Blatt Betriebsausgaben, ${afr.length?`${afr.length} davon neu`:'alle schon in der Liste'}.</p>`:'')+
+      `<div class="row">${lab?`<button class="btn pri sm" type="button" id="impGo">${lab} übernehmen</button>`:''}<button class="btn sm" type="button" id="impNo">${lab?'Abbrechen':'Schließen'}</button></div><p class="mute small" id="impProg"></p>`);
   }catch(err){console.error(err);showImp(`<p>${err?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen und es noch einmal versuchen.':`„${esc(file.name)}“ konnte ich nicht lesen. Ist es eine Excel-Datei (.xlsx)?`}</p><div class="row"><button class="btn sm" type="button" id="impNo">Schließen</button></div>`)}
 }
 $('imp').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='impNo'){pending=null;showImp('');return}
   if(b.id!=='impGo'||!pending)return;
-  if(mode==='wait')return toast('Der Speicher wird noch verbunden. Bitte gleich nochmal.');
-  const list=pending;pending=null;b.disabled=true;$('impNo')?.remove();
-  const base=Date.now().toString(36),now=new Date().toISOString(),prog=$('impProg');
-  const items=list.map((r,i)=>({...r,id:'i'+base+'-'+i,saved:now}));
-  if(mode==='local'){rows=rows.concat(items);lsSave();changed();showImp('');toast(`${items.length} Einträge übernommen`);return}
-  let i=0,ok=0,bad=0;
-  const work=async()=>{while(i<items.length){const r=items[i++];try{await retry(()=>db.doc('eintraege/'+r.id).set(r));ok++}catch(_){bad++}prog.textContent=`Übernehme ${ok+bad} von ${items.length}…`}};
-  await Promise.all([work(),work(),work()]);
-  showImp(bad?`<p>${ok} Einträge übernommen, bei ${bad} hat es nicht geklappt. Importiere die Datei einfach noch einmal, schon vorhandene Einträge werden übersprungen.</p><div class="row"><button class="btn sm" type="button" id="impNo">Schließen</button></div>`:'');
-  if(!bad)toast(`${ok} Einträge übernommen`);
+  if(mode==='wait'||!aReady)return toast('Der Speicher wird noch verbunden. Bitte gleich nochmal.');
+  const P=pending;pending=null;b.disabled=true;$('impNo')?.remove();
+  const base=Date.now().toString(36),now=new Date().toISOString(),prog=$('impProg'),N=P.inc.length+P.exp.length;let done=0;
+  const step=()=>{done++;if(prog)prog.textContent=`Übernehme ${done} von ${N}…`};
+  const items=P.inc.map((r,i)=>({...r,id:'i'+base+'-'+i,saved:now}));
+  const aitems=P.exp.map((a,i)=>cleanA({...a,id:'ai'+base+'-'+i,art:a.art||aartDefault(),saved:now}));
+  const q1=await writeMany('eintraege',items,step),q2=await writeMany('ausgaben',aitems,step);
+  const ok=q1.ok+q2.ok,bad=q1.bad+q2.bad;
+  showImp(bad?`<p>${ok} übernommen, bei ${bad} hat es nicht geklappt. Importiere die Datei einfach noch einmal, schon vorhandene werden übersprungen.</p><div class="row"><button class="btn sm" type="button" id="impNo">Schließen</button></div>`:'');
+  if(!bad)toast([q1.ok?`${q1.ok} ${q1.ok===1?'Eintrag':'Einträge'}`:'',q2.ok?`${q2.ok} ${q2.ok===1?'Ausgabe':'Ausgaben'}`:''].filter(Boolean).join(' und ')+' übernommen');
 });
+/* Ausgaben aus Excel: Spalten werden an ihren Überschriften erkannt */
+const HN=t=>String(t??'').toLowerCase().normalize('NFC').replace(/[\s.,:;_\-–()\/€%#*]+/g,'');
+const XCOLS=[
+  ['skip',['absetzbarfinanzamt','absetzbarjobcenter','absetzbar','betrieblichabsetzbar'],[]],
+  ['datum',['datum','belegdatum','rechnungsdatum','zahlungsdatum','kaufdatum','buchungstag','buchungsdatum','date','tag','bezahltam','gekauftam','wertstellung','valuta'],['datum']],
+  ['brutto',['brutto','bruttobetrag','betragbrutto','gesamtbrutto','bruttoeur','bruttoineur'],['brutto']],
+  ['netto',['netto','nettobetrag','betragnetto'],[]],
+  ['mwst',['mwst','ust','umsatzsteuer','mehrwertsteuer','vorsteuer','mwstbetrag','ustbetrag'],[]],
+  ['betrag',['betrag','summe','preis','kosten','gesamt','gesamtbetrag','amount','ausgabe','ausgaben','euro','eur','rechnungsbetrag','zahlbetrag','umsatz','wert','betrageur','betragineur','bezahlt'],['betrag','summe','preis']],
+  ['km',['kilometer','km','strecke','gefahrenekm','gefahrenekilometer'],['kilometer']],
+  ['anteil',['anteilbetrieblich','betrieblicheranteil','anteil','betrieblichinprozent','anteilbetrieb'],['anteil']],
+  ['eks',['anlageeks','eks','ekszeile','zeileeks','zeile'],[]],
+  ['kat',['kategorie','kostenart','konto','gruppe','typ','ausgabenart','art','rubrik'],['kategorie']],
+  ['taet',['tätigkeit','taetigkeit','einkunftsart','zuordnung','bereich','tätigkeitsbereich'],['tätigkeit','taetigkeit']],
+  ['beleg',['belegnr','belegnummer','beleg','rechnungsnr','rechnungsnummer','rechnung','nr','nummer','belegno','quittung'],['belegn','rechnungsn']],
+  ['wer',['händler','haendler','lieferant','empfänger','empfaenger','geschäft','geschaeft','shop','laden','firma','anbieter','zahlungsempfänger','name','begünstigter','beguenstigter'],['zahlungsempf']],
+  ['was',['was','wofür','wofuer','beschreibung','bezeichnung','zweck','artikel','gegenstand','position','posten','text','verwendungszweck','buchungstext','details','notiz','leistung','inhalt','auftrag'],['beschreibung','bezeichnung','verwendungszweck','wofür','wofuer']]
+];
+function expHeader(ws){
+  for(let r=1;r<=Math.min(15,ws.rowCount);r++){
+    const cells=[];ws.getRow(r).eachCell((c,i)=>{const t=HN(cv(c.value));if(t)cells.push([t,i])});
+    if(cells.length<2)continue;
+    const col={},used=new Set();
+    for(const pass of[1,2])for(const[key,ex,pre]of XCOLS){
+      if(col[key])continue;
+      const hit=cells.find(([t,i])=>!used.has(i)&&(pass===1?ex.includes(t):pre.some(p=>t.startsWith(p))));
+      if(hit){col[key]=hit[1];used.add(hit[1])}
+    }
+    if(col.datum&&(col.brutto||col.betrag||col.netto||col.km))return{hr:r,col,names:cells.map(c=>c[0])};
+  }
+  return null;
+}
+const incomeLike=n=>n.some(t=>t.startsWith('einkunf')||['cotasker','paypal','wise','gebührust','gebuehrust','gebühr','gebuehr'].includes(t))||n.includes('auftrag');
+const normArtA=v=>{const s=String(v??'').toLowerCase();return s.includes('gewerb')?'Gewerbe':s.includes('frei')?'Freiberuflich':/beid|hälft|haelft|gemischt|50/.test(s)?'Beides':''};
+const EKSMAP=[['B6.5','fahrt'],['B6','auto'],['B7.3','oev'],['B7','reise'],['B14.3','bank'],['B14','sonst'],['B13','fortbildung'],['B12','beratung'],['B11','telefon'],['B10','buero'],['B9','werkzeug'],['B8','werkzeug'],['B5','werbung'],['B4','versicherung'],['B3','raum'],['B2','sonst'],['B1','material']];
+function katFrom(e,k,was){
+  const es=String(e??'').toUpperCase().replace(/\s/g,'');
+  if(/^B\d/.test(es)){const m=EKSMAP.find(([c])=>es===c||es.startsWith(c+'.')||es.startsWith(c+'/')||(c.length>2&&es.startsWith(c)));if(m)return m[1]}
+  const ks=String(k??'').trim().toLowerCase();
+  if(ks){for(const[key,K]of Object.entries(KATS))if(ks===K[0].toLowerCase()||ks===key)return key;const t=katText(ks);if(t)return t}
+  return katText(was);
+}
+const cellStr=v=>v==null?'':v instanceof Date?fmtD(toISO(v)):String(v).trim();
+function expRows(ws,hc){
+  const{hr,col}=hc,out=[];
+  for(let r=hr+1;r<=ws.rowCount;r++){
+    const row=ws.getRow(r),g=k=>col[k]?cv(row.getCell(col[k]).value):null;
+    const datum=toISO(g('datum'));if(!datum)continue;
+    const num=k=>{const v=g(k);if(typeof v==='number')return v;if(typeof v==='string'&&v.trim()){const p=parseN(v.replace(/%/g,''));return p==null||isNaN(p)?null:p}return null};
+    let betrag=num('brutto');if(betrag==null)betrag=num('betrag');
+    if(betrag==null){const n=num('netto');if(n!=null)betrag=n+(num('mwst')||0)}
+    betrag=betrag==null?null:r2(Math.abs(betrag));
+    const km0=num('km'),km=km0==null?null:r2(Math.abs(km0));
+    const wer=cellStr(g('wer')),wt=cellStr(g('was'));
+    const was=(wt&&wer&&!wt.toLowerCase().includes(wer.toLowerCase())?`${wt}, ${wer}`:wt||wer).slice(0,200);
+    if(/^(summe|gesamt|total|zwischensumme|übertrag|uebertrag|saldo)\b/i.test(was))continue;
+    let kat=katFrom(g('eks'),g('kat'),was);
+    const trip=km>0&&(kat==='fahrt'||!(betrag>0));
+    if(!trip&&!(betrag>0))continue;
+    const unclear=!kat||(kat==='fahrt'&&!trip);
+    if(trip)kat='fahrt';else if(unclear)kat='sonst';
+    const a={datum,was:was||'Ausgabe',kat,art:normArtA(g('taet')),pos:r};
+    if(trip)a.km=km;
+    else{a.betrag=betrag;let p=num('anteil');if(p!=null){if(p>0&&p<=1)p=p*100;p=r2(p);if(p>0&&p<100)a.anteil=p}}
+    const b=cellStr(g('beleg'));if(b)a.beleg=b.slice(0,80);
+    if(unclear)a._unklar=1;
+    out.push(a);
+  }
+  return out;
+}
+/* named: nur Blätter, die nach Ausgaben heißen (beim Import der ganzen Sicherung) */
+function expFromBook(wb,named){
+  const res=[];
+  wb.eachSheet(ws=>{
+    const nm=/ausgab|kosten|beleg/i.test(ws.name);
+    if(named&&!nm)return;
+    if(!nm&&/einnahm|jobcenter|übersicht|uebersicht|gewinn|kategorien/i.test(ws.name))return;
+    const hc=expHeader(ws);if(!hc)return;
+    if(!nm&&incomeLike(hc.names))return;
+    const l=expRows(ws,hc);if(l.length)res.push({name:ws.name,nm,list:l});
+  });
+  const pick=res.some(x=>x.nm)?res.filter(x=>x.nm):res;
+  return{list:pick.flatMap(x=>x.list),sheets:pick.map(x=>x.name)};
+}
+function newOnly(list){
+  const have=new Map();ausg.forEach(a=>{const k=akey(a);have.set(k,(have.get(k)||0)+1)});
+  return list.filter(a=>{const k=akey(a),n=have.get(k)||0;if(n>0){have.set(k,n-1);return false}return true});
+}
+const cleanA=a=>{const o={...a};delete o._unklar;return o};
+let pendingA=null;
+function showAImp(h){const e=$('aimp');e.hidden=!h;e.innerHTML=h||''}
+function aImpHtml(){
+  const P=pendingA,L=P.list,n=L.length,noArt=L.filter(a=>!a.art).length,unk=L.filter(a=>a._unklar).length;
+  const ds=P.all.map(a=>a.datum).sort(),cnt={};L.forEach(a=>{cnt[a.kat]=(cnt[a.kat]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`${KATS[k][0]} ${c}`).join(' · ');
+  return `<p><b>${P.all.length} ${P.all.length===1?'Ausgabe':'Ausgaben'}</b> in „${esc(P.file)}“${P.sheets.length?` (Blatt ${P.sheets.map(s=>`„${esc(s)}“`).join(', ')})`:''}, vom ${esc(fmtD(ds[0]))} bis ${esc(fmtD(ds.at(-1)))}.</p>`+
+    `<p>${n?`${n} davon ${n===1?'ist':'sind'} neu`:'Alle stehen schon in der Liste'}${n&&n<P.all.length?`, ${P.all.length-n} ${P.all.length-n===1?'steht':'stehen'} schon in der Liste`:''}.</p>`+
+    (n?`<p class="small">${esc(top)}</p>`:'')+
+    (unk?`<p class="small">Bei ${unk} ${unk===1?'Zeile':'Zeilen'} war die Kategorie nicht klar, ${unk===1?'sie kommt':'die kommen'} unter „Sonstiges“. Ändern kannst du das danach in der Liste.</p>`:'')+
+    (noArt?`<div class="seg"><span>Tätigkeit für ${noArt} ${noArt===1?'Zeile':'Zeilen'} ohne Angabe</span><div class="segb">${AARTS.map(a=>`<label class="pill ${AAC[a]}"><input type="radio" name="impart" value="${a}"${P.def===a?' checked':''}><span>${a==='Beides'?'Beides, je zur Hälfte':a}</span></label>`).join('')}</div></div>`:'')+
+    `<div class="row">${n?`<button class="btn pri sm" type="button" id="aimpGo">${n} ${n===1?'Ausgabe':'Ausgaben'} übernehmen</button>`:''}<button class="btn sm" type="button" id="aimpNo">${n?'Abbrechen':'Schließen'}</button></div><p class="mute small" id="aimpProg"></p>`;
+}
+async function handleAXlsx(file){
+  pendingA=null;showAImp(`<p>Lese „${esc(file.name)}“…</p>`);
+  $('aexcel').scrollIntoView({behavior:smooth(),block:'nearest'});
+  try{
+    const X=await loadExcel(),wb=new X.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+    const{list,sheets}=expFromBook(wb,false);
+    if(!list.length)return showAImp(`<p>In „${esc(file.name)}“ habe ich keine Tabelle mit Datum und Betrag gefunden. Die erste Zeile der Tabelle braucht Überschriften wie „Datum“ und „Betrag“, die Vorlage hat sie schon.</p><div class="row"><button class="btn sm" type="button" id="aimpNo">Schließen</button></div>`);
+    pendingA={file:file.name,sheets,all:list,list:newOnly(list),def:aartDefault()};
+    showAImp(aImpHtml());
+  }catch(err){console.error(err);showAImp(`<p>${err?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen und es noch einmal versuchen.':`„${esc(file.name)}“ konnte ich nicht lesen. Ist es eine Excel-Datei (.xlsx)?`}</p><div class="row"><button class="btn sm" type="button" id="aimpNo">Schließen</button></div>`)}
+}
+$('aimp').addEventListener('change',e=>{if(e.target.name==='impart'&&pendingA)pendingA.def=e.target.value});
+$('aimp').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='aimpNo'){pendingA=null;showAImp('');return}
+  if(b.id!=='aimpGo'||!pendingA)return;
+  if(mode==='wait'||!aReady)return toast('Der Speicher wird noch verbunden. Bitte gleich nochmal.');
+  const P=pendingA;pendingA=null;b.disabled=true;$('aimpNo')?.remove();
+  const base=Date.now().toString(36),now=new Date().toISOString(),prog=$('aimpProg');
+  const items=P.list.map((a,i)=>cleanA({...a,id:'ai'+base+'-'+i,art:a.art||P.def,saved:now}));
+  const res=await writeMany('ausgaben',items,(d,n)=>{if(prog)prog.textContent=`Übernehme ${d} von ${n}…`});
+  showAImp(res.bad?`<p>${res.ok} Ausgaben übernommen, bei ${res.bad} hat es nicht geklappt. Importiere die Datei einfach noch einmal, schon vorhandene werden übersprungen.</p><div class="row"><button class="btn sm" type="button" id="aimpNo">Schließen</button></div>`:'');
+  const ys=[...new Set(items.map(a=>a.datum.slice(0,4)))].sort();
+  if(ys.length&&!ys.includes(V.year)){V.year=ys.at(-1);renderAll()}
+  if(!res.bad)toast(`${res.ok} ${res.ok===1?'Ausgabe':'Ausgaben'} übernommen`,'Rückgängig',async()=>{const r=await delMany('ausgaben',items.map(a=>a.id));toast(r.bad?'Nicht alle konnten entfernt werden.':'Import rückgängig gemacht')});
+});
+$('aImpBtn').addEventListener('click',()=>$('afile').click());
+$('afile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)handleAXlsx(f)});
+async function buildTpl(){
+  const X=await loadExcel(),wb=new X.Workbook();
+  wb.creator='Einnahmen erfassen';wb.created=new Date();
+  const ws=wb.addWorksheet('Betriebsausgaben',{views:[{state:'frozen',xSplit:0,ySplit:1,showGridLines:false}]});
+  const H=['Datum','Wofür','Kategorie','Tätigkeit','Betrag','Kilometer','Anteil betrieblich','Beleg-Nr.'];
+  [12.7,44,32,16,13,11,12,20].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  H.forEach((h,i)=>{const x=ws.getCell(1,i+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC('F6D5E1');x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.border=bd({bottom:'medium'})});
+  ws.getRow(1).height=30;
+  const nk=Object.keys(KATS).length;
+  for(let r=2;r<=301;r++){
+    ws.getCell(r,1).numFmt='dd\\.mm\\.yyyy';ws.getCell(r,5).numFmt=NF_EUR;ws.getCell(r,6).numFmt='#,##0.0';ws.getCell(r,7).numFmt='0 %';
+    ws.getCell(r,3).dataValidation={type:'list',allowBlank:true,formulae:[`Kategorien!$A$2:$A$${nk+1}`]};
+    ws.getCell(r,4).dataValidation={type:'list',allowBlank:true,formulae:['"Gewerbe,Freiberuflich,Beides"']};
+  }
+  const ks=wb.addWorksheet('Kategorien',{views:[{showGridLines:false}]});
+  [30,52,12].forEach((w,i)=>ks.getColumn(i+1).width=w);
+  ['Kategorie','Beispiele','Anlage EKS'].forEach((h,i)=>{const x=ks.getCell(1,i+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC('DCE7F7');x.border=bd({bottom:'medium'})});
+  Object.values(KATS).forEach((K,i)=>{[K[0],K[1],K[2]].forEach((v,j)=>{const x=ks.getCell(2+i,j+1);x.value=v;x.font=AR})});
+  ['So geht es: In „Betriebsausgaben“ eine Zeile pro Beleg. Datum und Betrag reichen, der Rest hilft.',
+   `Fahrten mit dem eigenen Auto: nur die Kilometer eintragen, ohne Betrag. Finanzamt ${fmtN(KM_FA)} €, Jobcenter ${fmtN(KM_JC)} € pro km.`,
+   'Anteil betrieblich nur, wenn du etwas auch privat nutzt, zum Beispiel 50 % beim Handy.',
+   'Danach auf der Seite unter Ausgaben „Ausgaben aus Excel importieren“ wählen.'].forEach((t,i)=>{const x=ks.getCell(nk+3+i,1);x.value=t;x.font={...AR,color:{argb:'FF555555'}}});
+  return wb.xlsx.writeBuffer();
+}
+$('aTpl').addEventListener('click',async()=>{
+  const b=$('aTpl');if(b.disabled)return;b.disabled=true;
+  try{await saveFile(await buildTpl(),'Ausgaben Vorlage.xlsx')}
+  catch(e){console.error(e);toast(e?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen.':'Die Vorlage konnte nicht erstellt werden.')}
+  finally{b.disabled=false}
+});
+
+/* ---------- Ausgaben ---------- */
+const ablank=()=>({datum:today(),was:'',kat:'',betrag:'',km:'',anteil:'',art:'',beleg:''});
+const afresh=()=>({step:'datum',d:ablank(),ks:'',as:'',share:false});
+let AW=afresh(),AE=null;
+const ai=()=>ASTEPS.indexOf(AW.step);
+const aShareV=d=>{const p=parseN(String(d.anteil??'').replace('%',''));return p==null||isNaN(p)?100:p};
+const aDirty=()=>AW.step!=='datum'||['was','kat','betrag','km','anteil','art','beleg'].some(k=>String(AW.d[k]??'').trim());
+function aErr(s){
+  const d=AW.d;
+  if(s==='datum')return /^\d{4}-\d\d-\d\d$/.test(d.datum||'')?'':'Bitte ein gültiges Datum wählen.';
+  if(s==='was')return String(d.was||'').trim()?'':'Bitte kurz eintragen, wofür das war.';
+  if(s==='kat')return KATS[d.kat]?'':'Bitte eine Kategorie wählen.';
+  if(s==='betrag'){
+    if(d.kat==='fahrt'){const k=parseN(d.km);return k==null?'Bitte die Kilometer eingeben.':isNaN(k)||k<=0?'Bitte eine Zahl größer als 0 eingeben, zum Beispiel 24.':''}
+    const n=parseN(d.betrag);if(n==null)return 'Bitte einen Betrag eingeben.';
+    if(isNaN(n)||n<=0)return 'Bitte einen Betrag größer als 0 eingeben, zum Beispiel 12,90.';
+    if(String(d.anteil??'').trim()){const p=parseN(String(d.anteil).replace('%',''));if(p==null||isNaN(p)||p<=0||p>100)return 'Der betriebliche Anteil muss zwischen 1 und 100 % liegen.'}
+    return '';
+  }
+  if(s==='art')return AARTS.includes(d.art)?'':'Bitte eine Tätigkeit wählen.';
+  return '';
+}
+function toA(d,id){
+  const a={id,datum:d.datum,was:String(d.was||'').trim(),kat:d.kat,art:d.art};
+  if(d.kat==='fahrt')a.km=parseN(d.km);
+  else{a.betrag=parseN(d.betrag);const p=parseN(String(d.anteil??'').replace('%',''));if(p!=null&&!isNaN(p)&&p>0&&p<100)a.anteil=p}
+  const b=String(d.beleg||'').trim();if(b)a.beleg=b;
+  return a;
+}
+function katText(t){const s=String(t||'').toLowerCase();for(const[k,re]of KWR)if(re.test(s))return k;return ''}
+function katSugg(was){
+  const n=String(was||'').trim().toLowerCase();if(!n)return '';
+  const same=ausg.filter(a=>String(a.was||'').trim().toLowerCase()===n&&KATS[a.kat]).sort(byDate).pop();
+  return same?same.kat:katText(n);
+}
+function aartDefault(){
+  const c={Gewerbe:0,Freiberuflich:0,Beides:0};
+  ausg.slice().sort((a,b)=>(a.saved||'').localeCompare(b.saved||'')).slice(-30).forEach(a=>{if(a.art in c)c[a.art]++});
+  const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];if(top[1])return top[0];
+  const s=sums(rows);return s.Freiberuflich>s.Gewerbe?'Freiberuflich':'Gewerbe';
+}
+function aartSugg(was){
+  const n=String(was||'').trim().toLowerCase();
+  const same=ausg.filter(a=>String(a.was||'').trim().toLowerCase()===n&&AARTS.includes(a.art)).sort(byDate).pop();
+  return same?same.art:aartDefault();
+}
+function aNames(){const l=ausg.slice().sort(byDate).reverse().map(a=>a.was).filter(Boolean);return[...new Set(l)].slice(0,400)}
+function aSync(){document.querySelectorAll('#astep input[id^="a-"]').forEach(el=>{AW.d[el.id.slice(2)]=el.value.trim()})}
+function aNorm(){const d=AW.d,n=parseN(d.betrag),k=parseN(d.km);if(n!=null&&!isNaN(n))d.betrag=fmtN(n);if(k!=null&&!isNaN(k))d.km=fmtKm(k)}
+const aNext=()=>{for(let j=ai()+1;j<ASTEPS.length-1;j++)if(aErr(ASTEPS[j]))return ASTEPS[j];return 'fertig'};
+function aGo(to){
+  aSync();
+  const ti=ASTEPS.indexOf(to);if(ti<0)return;
+  if(ti>ai()){for(let j=0;j<ti;j++){const s=ASTEPS[j],e=aErr(s);if(e){if(s!==AW.step){AW.step=s;renderAW(true)}$('aerr').textContent=e;return}}}
+  aNorm();AW.step=to;
+  if(to==='kat'&&!AW.d.kat)AW.ks=katSugg(AW.d.was);
+  if(to==='art'&&!AW.d.art)AW.as=aartSugg(AW.d.was);
+  renderAW(true);keepDraft();
+}
+function aTrail(){
+  const d=AW.d,o=[];
+  if(/^\d{4}-\d\d-\d\d$/.test(d.datum||''))o.push(['datum',fmtD(d.datum)]);
+  if(String(d.was||'').trim())o.push(['was',short(d.was.trim(),30)]);
+  if(KATS[d.kat])o.push(['kat',KATS[d.kat][0]]);
+  if(d.kat==='fahrt'){const k=parseN(d.km);if(k>0)o.push(['betrag',fmtKm(k)+' km'])}
+  else{const n=parseN(d.betrag);if(n>0)o.push(['betrag',eur(n)+(aShareV(d)<100?` · ${fmtN0(aShareV(d))} %`:'')])}
+  if(d.art)o.push(['art',d.art]);
+  return o;
+}
+const kmBrk=()=>{const k=parseN(AW.d.km),v=k>0?k:null;return[['Finanzamt',KM_FA],['Jobcenter',KM_JC]].map(([l,f])=>`<div><span>${l}</span><b>${v?esc(eur(v*f)):'–'}</b></div>`).join('')};
+function aBetragHtml(){
+  const d=AW.d;
+  if(d.kat==='fahrt')return `<label class="lab" for="a-km">Wie viele Kilometer?</label><p class="hint">Hin und zurück zusammen, mit deinem eigenen Auto. Das Finanzamt rechnet ${esc(fmtN(KM_FA))} € pro Kilometer, das Jobcenter ${esc(fmtN(KM_JC))} €.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="a-km" value="${esc(d.km)}" placeholder="0" autocomplete="off"><span>km</span></div><div class="brk two" id="abrk">${kmBrk()}</div>`;
+  const sh=aShareV(d),open=MIXED.has(d.kat)||AW.share||sh<100;
+  return `<label class="lab" for="a-betrag">Wie viel hast du bezahlt?</label><p class="hint">Der Betrag vom Beleg, mit Mehrwertsteuer.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="a-betrag" value="${esc(d.betrag)}" placeholder="0,00" autocomplete="off"><span>€</span></div>`+
+   (open?`<div class="share"><label for="a-anteil">Davon betrieblich</label><div class="segb">${[100,50].map(p=>`<button type="button" class="btn sm" data-share="${p}" aria-pressed="${sh===p}">${p} %</button>`).join('')}<span class="pct"><input type="text" inputmode="decimal" id="a-anteil" value="${esc(d.anteil)}" placeholder="anderer" autocomplete="off" aria-label="Anderer Anteil in Prozent">%</span></div><p class="hint">${d.kat==='telefon'?'Nutzt du den Anschluss auch privat und hast keinen eigenen privaten, zählt nur der betriebliche Teil. Jobcenter rechnen dann oft mit 50 %.':'Nutzt du es auch privat, zählt nur der betriebliche Teil.'}</p></div>`
+   :'<button type="button" class="link" data-act="share">Auch privat genutzt? Anteil eintragen</button>');
+}
+function aWarn(a){
+  const o=[];
+  if(ausg.some(x=>akey(x)===akey(a)))o.push('Genau diese Ausgabe gibt es schon in der Liste.');
+  if(a.kat==='werkzeug'&&a.betrag>952)o.push('Über 800 € netto: Solche Anschaffungen verteilt das Finanzamt über mehrere Jahre (Abschreibung), und viele Jobcenter wollen sie vorher genehmigen.');
+  if(a.kat==='telefon'&&(a.anteil??100)===100)o.push('Nutzt du den Anschluss auch privat? Dann zählt nur der betriebliche Anteil.');
+  if(a.kat==='auto')o.push('„Firmenauto“ heißt, das Auto gehört zum Betrieb. Fährst du mit deinem privaten Auto, trag besser die Kilometer unter „Fahrten mit eigenem Auto“ ein.');
+  return o;
+}
+function aWarnHtml(a){const w=aWarn(a);return w.length?`<div class="warnbox"><b>Bitte kurz prüfen:</b><ul>${w.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+function aSummaryHtml(){
+  const d=AW.d,a=toA(d,null),K=KATS[a.kat]||['–','','',''];
+  const L=[['Datum',fmtD(a.datum)],['Wofür',a.was],['Kategorie',K[0]],['Anlage EKS',`${K[2]} ${K[3]}`]];
+  if(a.kat==='fahrt')L.push(['Strecke',fmtKm(a.km)+' km'],['Finanzamt',`${eur(absA(a,'fa'))} (${fmtN(KM_FA)} € pro km)`],['Jobcenter',`${eur(absA(a,'jc'))} (${fmtN(KM_JC)} € pro km)`]);
+  else{L.push(['Bezahlt',eur(a.betrag)]);if((a.anteil??100)<100)L.push(['Betrieblich',`${fmtN0(a.anteil)} %, also ${eur(absA(a,'fa'))}`])}
+  L.push(['Tätigkeit',a.art==='Beides'?'Beides, je zur Hälfte':a.art||'–']);
+  return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([x,y])=>`<dt>${esc(x)}</dt><dd>${esc(y)}</dd>`).join('')}</dl><div class="fg one"><label for="a-beleg">Beleg-Nr. oder Notiz, optional<input type="text" id="a-beleg" value="${esc(d.beleg)}" autocomplete="off" placeholder="zum Beispiel Rechnung 2026-117"></label></div><div id="awarn">${aWarnHtml(a)}</div>`;
+}
+function updAW(){
+  if(AW.step!=='fertig'||!authed)return;
+  const w=$('awarn');if(w)w.innerHTML=aWarnHtml(toA(AW.d,null));
+  const b=$('asave');if(b)b.disabled=mode==='wait'||!aReady;
+}
+function renderAW(focus){
+  if(!authed)return;
+  const i=ai(),d=AW.d,s=AW.step;
+  $('awSub').textContent=i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
+  $('aprog').innerHTML=ASTEPS.slice(0,5).map((x,j)=>`<i class="${j<i?'done':j===i?'cur':''}"></i>`).join('');
+  $('atrail').innerHTML=aTrail().filter(([x])=>x!==s).map(([x,t])=>`<li><button type="button" data-ago="${x}" title="Ändern">${esc(t)}</button></li>`).join('');
+  let h='';
+  if(s==='datum')h=`<label class="lab" for="a-datum">Wann hast du das bezahlt?</label><p class="hint">Der Tag der Zahlung. Beim Jobcenter zählt eine Ausgabe in dem Monat, in dem du sie bezahlt hast.</p><div class="dline"><input type="date" class="big" id="a-datum" value="${esc(d.datum)}"><button type="button" class="btn sm" data-adate="0">Heute</button><button type="button" class="btn sm" data-adate="1">Gestern</button></div>`;
+  else if(s==='was')h=`<label class="lab" for="a-was">Wofür war das?</label><p class="hint">Zum Beispiel „Schrauben und Dübel, Bauhaus“ oder „Handyvertrag Juni“. Frühere Angaben werden beim Tippen vorgeschlagen.</p><input type="text" class="big" id="a-was" list="awas" autocomplete="off" value="${esc(d.was)}"><datalist id="awas">${aNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+  else if(s==='kat')h=`<span class="lab">Welche Kategorie?</span><p class="hint">${esc(AW.ks&&!d.kat?`Vorschlag: ${KATS[AW.ks][0]}. Enter übernimmt ihn.`:'Danach richtet sich die Zeile beim Finanzamt und in der Anlage EKS.')}</p><div class="tiles kats" role="group" aria-label="Kategorie">${Object.entries(KATS).map(([k,[l,x]])=>{const sg=!d.kat&&AW.ks===k;return `<button type="button" data-akat="${k}" class="${sg?'sugg':''}" aria-pressed="${d.kat===k}">${esc(l)}<small>${sg?'Vorschlag · ':''}${esc(x)}</small></button>`}).join('')}</div>`;
+  else if(s==='betrag')h=aBetragHtml();
+  else if(s==='art')h=`<span class="lab">Für welche Tätigkeit?</span><p class="hint">${esc(AW.as&&!d.art?`Vorschlag: ${AW.as}. Enter übernimmt ihn.`:'Gehört die Ausgabe zu beiden, wird sie je zur Hälfte gerechnet.')}</p><div class="tiles arts" role="group" aria-label="Tätigkeit">${AARTS.map(a=>{const sg=!d.art&&AW.as===a;return `<button type="button" class="${AAC[a]}${sg?' sugg':''}" data-aart="${a}" aria-pressed="${d.art===a}">${a==='Beides'?'Beides, je zur Hälfte':a}${sg?'<small>Vorschlag</small>':''}</button>`}).join('')}</div>`;
+  else h=aSummaryHtml();
+  $('astep').innerHTML=`<div class="qa">${h}<p class="err" id="aerr"></p></div>`;
+  const nav=[],mid=['datum','was','betrag'].includes(s);
+  if(s!=='datum')nav.push('<button class="btn" type="button" id="aback">Zurück</button>');
+  if(mid)nav.push('<button class="btn pri" type="button" id="anext">Weiter</button>');
+  if(s==='fertig')nav.push(`<button class="btn pri" type="button" id="asave"${mode==='wait'||!aReady?' disabled':''}>Speichern</button>`);
+  nav.push('<span class="sp"></span>');
+  if(mid)nav.push('<span class="keys">Enter = Weiter</span>');
+  if(aDirty())nav.push('<button class="link" type="button" id="areset">Verwerfen</button>');
+  $('anav').innerHTML=nav.join('');
+  if(focus){
+    let el=null;
+    if(s==='kat')el=document.querySelector('.kats .sugg')||document.querySelector('.kats [aria-pressed=true]')||document.querySelector('[data-akat]');
+    else if(s==='art')el=document.querySelector('#astep .sugg')||document.querySelector('#astep [aria-pressed=true]')||document.querySelector('[data-aart]');
+    else if(s==='fertig')el=$('asave');
+    else el=$('a-'+(s==='betrag'?(d.kat==='fahrt'?'km':'betrag'):s));
+    el?.focus({preventScroll:true});
+  }
+}
+$('awiz').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const ds=b.dataset;
+  if(ds.ago)return aGo(ds.ago);
+  if(ds.akat){aSync();if(AW.d.kat!==ds.akat){if(ds.akat==='fahrt'||AW.d.kat==='fahrt'){AW.d.betrag='';AW.d.km='';AW.d.anteil=''}AW.d.kat=ds.akat;AW.share=false}return aGo('betrag')}
+  if(ds.aart){AW.d.art=ds.aart;return aGo('fertig')}
+  if(ds.adate!=null){AW.d.datum=ds.adate==='1'?yesterday():today();const el=$('a-datum');if(el)el.value=AW.d.datum;return aGo(aNext())}
+  if(ds.share){aSync();AW.d.anteil=ds.share==='100'?'':ds.share;AW.share=true;renderAW(false);$('a-betrag')?.focus();keepDraft();return}
+  if(ds.act==='share'){aSync();AW.share=true;renderAW(false);$('a-anteil')?.focus();keepDraft();return}
+  if(b.id==='anext')return aGo(aNext());
+  if(b.id==='aback'){aSync();aNorm();AW.step=ASTEPS[Math.max(0,ai()-1)];renderAW(true);keepDraft();return}
+  if(b.id==='asave')return aSave();
+  if(b.id==='areset'){AW=afresh();renderAW(true);keepDraft();return}
+});
+$('awiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(AW.step==='fertig')aSave();else aGo(aNext())}});
+$('awiz').addEventListener('input',e=>{
+  const id=e.target.id||'';if(!id.startsWith('a-'))return;
+  AW.d[id.slice(2)]=e.target.value;
+  if(id==='a-km'&&$('abrk'))$('abrk').innerHTML=kmBrk();
+  if(id==='a-anteil')document.querySelectorAll('[data-share]').forEach(x=>x.setAttribute('aria-pressed',String(aShareV(AW.d)===+x.dataset.share)));
+  if($('aerr'))$('aerr').textContent='';
+  keepDraft();
+});
+async function aSave(){
+  aSync();
+  for(const s of ASTEPS.slice(0,5)){const e=aErr(s);if(e){AW.step=s;renderAW(true);$('aerr').textContent=e;return}}
+  aNorm();
+  const id=newId('a'),a={...toA(AW.d,id),saved:new Date().toISOString()};
+  const b=$('asave');if(b)b.disabled=true;
+  try{
+    await putA(JSON.parse(JSON.stringify(a)));
+    V={...V,year:a.datum.slice(0,4),aq:'',aart:V.aart==='alle'||V.aart===a.art?V.aart:'alle',akat:V.akat&&V.akat!==a.kat?'':V.akat,aall:false,flash:id};$('aq').value='';
+    const dt=a.datum;AW=afresh();AW.d.datum=dt;
+    renderAW(true);renderAll();keepDraft();
+    toast('Ausgabe gespeichert','Rückgängig',()=>delA(id).catch(()=>toast('Das hat nicht geklappt.')));
+    setTimeout(()=>{if(wide())document.querySelector('#arows .item.flash')?.scrollIntoView({block:'nearest'})},200);
+    setTimeout(()=>{if(V.flash===id){V.flash='';document.querySelector('#arows .item.flash')?.classList.remove('flash')}},4000);
+  }catch(e){
+    if(b)b.disabled=false;
+    if($('aerr'))$('aerr').textContent=e?.code==='quota_exceeded'?'Der Speicher ist voll.':'Speichern hat nicht geklappt. Bitte noch einmal versuchen.';
+  }
+}
+
+/* Liste der Ausgaben */
+function aListData(){
+  const q=V.aq.trim().toLowerCase();
+  const base=q?ausg:ausg.filter(a=>a.datum?.startsWith(V.year));
+  const list=base.filter(a=>(V.aart==='alle'||a.art===V.aart)&&(!V.akat||a.kat===V.akat)&&(!q||[a.was,a.beleg,KATS[a.kat]?.[0]].some(s=>String(s||'').toLowerCase().includes(q)))).sort(byDate).reverse();
+  return{m:q?'q':'year',list,base};
+}
+function aItemHtml(a,m){
+  const K=KATS[a.kat],sh=a.anteil??100;
+  const sub=[K?K[0]:'Ohne Kategorie',a.kat==='fahrt'?fmtKm(a.km)+' km':sh<100?`${fmtN0(sh)} % von ${eur(a.betrag)}`:'',a.beleg].filter(Boolean).join(' · ');
+  return `<li><button type="button" class="item${V.flash===a.id?' flash':''}" data-aedit="${esc(a.id)}"><span class="d">${esc(m==='year'?fmtDM(a.datum):fmtD(a.datum))}</span><span class="t"><b>${esc(a.was||'Ohne Angabe')}</b><small>${esc(sub)}</small></span><span class="a"><b>${esc(eur(absA(a,'fa')))}</b><span class="tag ${AAC[a.art]||'x'}">${esc(a.art||'ohne Tätigkeit')}</span></span></button></li>`;
+}
+function renderAList(){
+  if(!authed)return;
+  const{m,list,base}=aListData(),el=$('arows');
+  $('alTitle').textContent=m==='q'?'Suche':`Ausgaben ${V.year}`;
+  $('achips').innerHTML=[['alle','Alle'],...AARTS.map(a=>[a,a])].map(([k,l])=>`<button type="button" data-afilt="${k}" aria-pressed="${V.aart===k}">${k==='alle'?'':`<i class="dot ${AAC[k]}"></i>`}${l}<small>${k==='alle'?base.length:base.filter(a=>a.art===k).length}</small></button>`).join('');
+  const ks=Object.keys(KATS).filter(k=>base.some(a=>a.kat===k)||k===V.akat);
+  $('akat').innerHTML='<option value="">Alle Kategorien</option>'+ks.map(k=>`<option value="${k}">${esc(KATS[k][0])}</option>`).join('');$('akat').value=V.akat;
+  const n=list.length,tot=base.length;
+  $('alSub').textContent=!aReady?'':n===tot?`${n} ${n===1?'Ausgabe':'Ausgaben'}`:`${n} von ${tot}`;
+  el.className='rows '+m;
+  const shown=V.aall?list:list.slice(0,LIMIT);
+  $('amore').hidden=shown.length>=n;$('amoreBtn').textContent=`Alle ${n} Ausgaben zeigen`;
+  if(!aReady){el.innerHTML='<li class="empty">Ausgaben werden geladen…</li>';return}
+  if(!ausg.length){el.innerHTML='<li class="empty"><p>Noch keine Ausgaben.</p><p>Trag die erste bei „Neue Ausgabe“ ein oder hol deine Ausgaben aus einer Excel-Datei.</p><p class="row"><button class="btn sm" type="button" data-act="aImp">Ausgaben aus Excel importieren</button></p></li>';return}
+  if(!n){el.innerHTML=`<li class="empty">${m==='q'||ausg.some(a=>a.datum?.startsWith(V.year))?'Nichts gefunden.':`Für ${esc(V.year)} gibt es noch keine Ausgaben.`}</li>`;return}
+  let h='',cur='';
+  for(const a of shown){
+    const mk=(a.datum||'').slice(0,7);
+    if(mk!==cur){cur=mk;const inM=list.filter(x=>x.datum?.startsWith(mk));h+=`<li class="mh"><span>${MN[+mk.slice(5)-1]||''} ${esc(mk.slice(0,4))}</span><span>${inM.length} ${inM.length===1?'Ausgabe':'Ausgaben'} · ${esc(eur(inM.reduce((t,x)=>t+absA(x,'fa'),0)))}</span></li>`}
+    h+=aItemHtml(a,m);
+  }
+  el.innerHTML=h;
+}
+function renderKats(){
+  if(!authed)return;
+  const y=V.year,tab=$('ktab'),list=ausg.filter(a=>a.datum?.startsWith(y)),W=['Gewerbe','Freiberuflich','Zusammen'];
+  $('akTitle').textContent=`Ausgaben nach Kategorie ${y}`;
+  const fee=r2(rows.filter(r=>r.datum?.startsWith(y)&&isBiz(r)).reduce((t,r)=>t+feeOf(r),0));
+  $('knote').textContent=[`Beträge so, wie das Finanzamt sie zählt; Fahrten mit dem eigenen Auto mit ${fmtN(KM_FA)} € pro Kilometer. Fürs Jobcenter gelten ${fmtN(KM_JC)} €, siehe „Für Ämter“.`,fee?`Die Gebühren von Co-Tasker (${y}: ${eur(fee)}) sind schon von den Auszahlungen abgezogen und stehen deshalb nicht hier.`:''].filter(Boolean).join(' ');
+  if(!list.length){tab.innerHTML=`<tbody><tr><td class="z">${aReady?`Für ${esc(y)} gibt es noch keine Ausgaben.`:'Ausgaben werden geladen…'}</td></tr></tbody>`;return}
+  const per=Object.keys(KATS).map(k=>{const l=list.filter(a=>a.kat===k);return{k,n:l.length,v:W.map(w=>r2(l.reduce((t,a)=>t+aPart(a,'fa',w),0)))}}).filter(x=>x.n).sort((a,b)=>b.v[2]-a.v[2]);
+  const tot=W.map((_,i)=>sumOf(per.map(x=>x.v[i])));
+  tab.innerHTML=`<thead><tr><th>Kategorie</th><th>Anlage EKS</th>${W.map(w=>`<th>${w==='Zusammen'?'Zusammen':`<span class="hd"><i class="dot ${AAC[w]}"></i>${w}</span>`}</th>`).join('')}</tr></thead><tbody>${per.map(x=>`<tr><td><button class="golink" type="button" data-akatgo="${x.k}">${esc(KATS[x.k][0])}</button> <span class="mute small">${x.n}</span></td><td>${esc(KATS[x.k][2])}</td>${x.v.map(zc).join('')}</tr>`).join('')}<tr class="cur"><td><b>Summe</b></td><td></td>${tot.map(v=>`<td><b>${esc(eur(v))}</b></td>`).join('')}</tr></tbody>`;
+}
+$('aq').addEventListener('input',e=>{V.aq=e.target.value;V.aall=false;renderAList();keepDraft()});
+$('akat').addEventListener('change',e=>{V.akat=e.target.value;V.aall=false;renderAList();keepDraft()});
+$('amoreBtn').addEventListener('click',()=>{V.aall=true;renderAList();keepDraft()});
+
+/* Ausgabe bearbeiten */
+const AF=['datum','was','betrag','km','anteil','beleg'];
+function openAEdit(id){
+  const a=ausg.find(x=>x.id===id);if(!a)return;
+  AE={id,f:{datum:a.datum||'',was:a.was||'',kat:KATS[a.kat]?a.kat:'sonst',betrag:a.betrag==null?'':fmtN(a.betrag),km:a.km==null?'':fmtKm(a.km),anteil:fmtN0(a.anteil??100),beleg:a.beleg||'',art:AARTS.includes(a.art)?a.art:''}};
+  fillADlg();
+  if(!$('adlg').open)$('adlg').showModal();
+  keepDraft();
+}
+function aDlgKat(){const f=AE?.f.kat==='fahrt';$('x-betragL').hidden=f;$('x-anteilL').hidden=f;$('x-kmL').hidden=!f}
+function fillADlg(){
+  $('x-kat').innerHTML=Object.entries(KATS).map(([k,[l,,c]])=>`<option value="${k}">${esc(l)} (${esc(c)})</option>`).join('');
+  AF.forEach(k=>{$('x-'+k).value=AE.f[k]??''});$('x-kat').value=AE.f.kat;
+  document.querySelectorAll('[name=xart]').forEach(x=>{x.checked=x.value===AE.f.art});
+  aDlgKat();$('xErr').textContent='';
+}
+function closeADlg(){AE=null;if($('adlg').open)$('adlg').close();keepDraft()}
+$('adlg').addEventListener('close',()=>{AE=null;keepDraft()});
+$('adlg').addEventListener('click',e=>{if(e.target===$('adlg'))closeADlg()});
+$('aform').addEventListener('input',e=>{
+  if(!AE)return;const t=e.target;
+  if(t.name==='xart')AE.f.art=t.value;else if(t.id?.startsWith('x-')){AE.f[t.id.slice(2)]=t.value;if(t.id==='x-kat')aDlgKat()}
+  $('xErr').textContent='';keepDraft();
+});
+$('xClose').addEventListener('click',closeADlg);
+$('xCancel').addEventListener('click',closeADlg);
+const asig=a=>[akey(a),a.kat,a.art,a.anteil??100,a.beleg||''].join('|');
+async function saveADlg(){
+  if(!AE||$('xSave').disabled)return;
+  const f=AE.f,err=t=>{$('xErr').textContent=t};
+  AF.forEach(k=>f[k]=$('x-'+k).value.trim());f.kat=$('x-kat').value;
+  if(!/^\d{4}-\d\d-\d\d$/.test(f.datum))return err('Bitte ein gültiges Datum wählen.');
+  if(!f.was)return err('Bitte eintragen, wofür das war.');
+  if(!KATS[f.kat])return err('Bitte eine Kategorie wählen.');
+  if(f.kat==='fahrt'){const k=parseN(f.km);if(k==null||isNaN(k)||k<=0)return err('Bitte die Kilometer eingeben, zum Beispiel 24.')}
+  else{const n=parseN(f.betrag);if(n==null||isNaN(n)||n<=0)return err('Bitte einen Betrag größer als 0 eingeben, zum Beispiel 12,90.');const p=parseN(String(f.anteil||'100').replace('%',''));if(p==null||isNaN(p)||p<=0||p>100)return err('Der betriebliche Anteil muss zwischen 1 und 100 % liegen.')}
+  if(!AARTS.includes(f.art))return err('Bitte eine Tätigkeit wählen.');
+  const old=ausg.find(x=>x.id===AE.id);if(!old)return err('Diese Ausgabe gibt es nicht mehr.');
+  const a={...toA(f,old.id),saved:old.saved||new Date().toISOString()};
+  if(old.pos!=null)a.pos=old.pos;
+  if(asig(a)!==asig(old))a.geaendert=new Date().toISOString();else if(old.geaendert)a.geaendert=old.geaendert;
+  $('xSave').disabled=true;
+  try{await putA(JSON.parse(JSON.stringify(a)));closeADlg();V.flash=old.id;renderAList();renderKats();toast('Änderungen gespeichert','Rückgängig',()=>putA(old).catch(()=>toast('Das hat nicht geklappt.')))}
+  catch(_){err('Speichern hat nicht geklappt. Bitte noch einmal versuchen.')}
+  finally{$('xSave').disabled=false}
+}
+$('aform').addEventListener('submit',e=>{e.preventDefault();saveADlg()});
+$('xSave').addEventListener('click',e=>{e.preventDefault();saveADlg()});
+$('aform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='radio'){e.preventDefault();saveADlg()}});
+$('xDel').addEventListener('click',async()=>{
+  const a=AE&&ausg.find(x=>x.id===AE.id);if(!a)return closeADlg();
+  try{await delA(a.id);closeADlg();toast(`„${short(a.was||'Ausgabe',36)}“ gelöscht`,'Rückgängig',()=>putA(a).catch(()=>toast('Wiederherstellen hat nicht geklappt.')))}
+  catch(_){$('xErr').textContent='Löschen hat nicht geklappt.'}
+});
+
+/* ---------- Für Ämter ---------- */
+const WHO=['Gewerbe','Freiberuflich','Zusammen'];
+const MN3=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const whoLab=w=>w==='Zusammen'?'Beides zusammen':w;
+const tdv=v=>`<td${v?'':' class="z"'}>${v?esc(eur(v)):'–'}</td>`;
+const tdb=v=>`<td>${esc(eur(v))}</td>`;
+function monthsRange(){
+  const ds=[...rows.map(r=>r.datum),...ausg.map(a=>a.datum)].filter(d=>/^\d{4}-\d\d/.test(d||'')).sort();
+  const last=curM();let k=(ds[0]||last).slice(0,7);if(k>last)k=last;
+  const o=[];for(;k<=last&&o.length<600;k=addM(k,1))o.push(k);return o;
+}
+function noteHtml(N){return N.map(n=>{const[c,t,act]=Array.isArray(n)?n:['',n];return `<li${c?` class="${c}"`:''}>${esc(t)}${act?` <button class="link" type="button" data-act="${act}">Anzeigen</button>`:''}</li>`}).join('')}
+
+const secPad=n=>'<td></td>'.repeat(Math.max(0,n-1));
+/* Finanzamt: Einnahmenüberschussrechnung für ein Jahr */
+function euerModel(y){
+  const R=rows.filter(r=>r.datum?.startsWith(y)),A=ausg.filter(a=>a.datum?.startsWith(y));
+  const inc=f=>WHO.map(w=>r2(R.filter(r=>incFor(r,w)).reduce((t,r)=>t+f(r),0)));
+  const lin=[['Co-Tasker, vereinnahmte Beträge',inc(coIn)],['PayPal',inc(r=>r.paypal||0)],['Wise',inc(r=>r.wise||0)]].filter(l=>l[1].some(v=>v));
+  const km=r2(A.filter(a=>a.kat==='fahrt'&&AARTS.includes(a.art)).reduce((t,a)=>t+(Number(a.km)||0),0));
+  const lout=[['Vermittlungsgebühren Co-Tasker, mit USt.',inc(feeOf)],...Object.keys(KATS).map(k=>[KATS[k][0]+(k==='fahrt'&&km?` (${fmtKm(km)} km × ${fmtN(KM_FA)} €)`:''),WHO.map(w=>r2(A.filter(a=>a.kat===k).reduce((t,a)=>t+aPart(a,'fa',w),0))),k])].filter(l=>l[1].some(v=>v));
+  const se=WHO.map((_,i)=>sumOf(lin.map(l=>l[1][i]))),sa=WHO.map((_,i)=>sumOf(lout.map(l=>l[1][i])));
+  return{y,R,A,lin,lout,se,sa,gew:WHO.map((_,i)=>r2(se[i]-sa[i])),km,
+    priv:r2(R.filter(r=>r.art==='Privat').reduce((t,r)=>t+ein(r),0)),chk:R.filter(r=>issueMap.has(r.id)).length,
+    big:A.filter(a=>a.kat==='werkzeug'&&(Number(a.betrag)||0)>952).length};
+}
+function renderEuer(){
+  if(!authed)return;
+  const M=euerModel(V.year),nc=4;
+  $('euTitle').textContent=`Finanzamt: Einnahmen\u00ADüberschuss\u00ADrechnung ${M.y}`;
+  $('euSub').textContent=mode==='wait'?'':`1. Januar bis 31. Dezember ${M.y}`;
+  const line=(l,v)=>`<tr><td class="l">${esc(l)}</td>${v.map(tdv).join('')}</tr>`;
+  const head=`<thead><tr><th class="l">Position</th>${WHO.map(w=>`<th>${w==='Zusammen'?'Zusammen':`<span class="hd"><i class="dot ${AC[w]}"></i>${w}</span>`}</th>`).join('')}</tr></thead>`;
+  $('eutab').innerHTML=head+'<tbody>'+(!M.R.length&&!M.A.length?`<tr><td class="l z" colspan="${nc}">Für ${esc(M.y)} gibt es noch keine Einträge.</td></tr>`:
+    `<tr class="sec"><td>Betriebseinnahmen</td>${secPad(nc)}</tr>${M.lin.map(([l,v])=>line(l,v)).join('')||`<tr><td class="l z" colspan="${nc}">Keine</td></tr>`}<tr class="tot"><td class="l">Summe Betriebseinnahmen</td>${M.se.map(tdb).join('')}</tr>`+
+    `<tr class="sec"><td>Betriebsausgaben</td>${secPad(nc)}</tr>${M.lout.map(([l,v])=>line(l,v)).join('')||`<tr><td class="l z" colspan="${nc}">Keine</td></tr>`}<tr class="tot"><td class="l">Summe Betriebsausgaben</td>${M.sa.map(tdb).join('')}</tr>`+
+    `<tr class="res"><td class="l">Gewinn</td>${M.gew.map(tdb).join('')}</tr>`)+'</tbody>';
+  const N=['Gerechnet als Kleinunternehmer nach § 19 UStG: alle Beträge brutto, ohne Umsatzsteuer und Vorsteuer.',
+    'Bei Co-Tasker steht die volle vereinnahmte Summe als Einnahme und die Gebühr als Ausgabe. Der Gewinn zusammen ist derselbe wie oben auf der Seite.'];
+  if(M.km)N.push(`Fahrten mit dem eigenen Auto zählen beim Finanzamt mit ${fmtN(KM_FA)} € pro Kilometer.`);
+  if(M.priv)N.push(`Private Einnahmen (${eur(M.priv)}) sind nicht enthalten.`);
+  if(M.big)N.push(['w',`${M.big===1?'Eine Anschaffung':M.big+' Anschaffungen'} über 800 € netto: Die muss das Finanzamt über mehrere Jahre abschreiben. Hier steht der volle Betrag im Jahr des Kaufs.`]);
+  if(M.chk)N.push(['w',`${M.chk} ${M.chk===1?'Eintrag':'Einträge'} aus ${M.y} solltest du noch prüfen.`,'showPruef']);
+  N.push('Der Gewinn aus Gewerbe gehört in die Anlage G, der aus freiberuflicher Arbeit in die Anlage S, jeweils mit eigener Anlage EÜR.');
+  $('euNotes').innerHTML=noteHtml(N);
+}
+
+/* Jobcenter: Anlage EKS für sechs Monate */
+function eksModel(s,who){
+  const ms=[0,1,2,3,4,5].map(i=>addM(s,i)),inM=(l,k)=>l.filter(x=>x.datum?.startsWith(k));
+  const R=ms.map(k=>inM(rows,k).filter(r=>incFor(r,who)).sort(byDate)),A=ms.map(k=>inM(ausg,k).filter(a=>aPart(a,'jc',who)>0).sort(byDate));
+  const a1=R.map(l=>r2(l.reduce((t,r)=>t+vereinn(r),0))),fee=R.map(l=>r2(l.reduce((t,r)=>t+feeOf(r),0)));
+  const bl=EKSORD.map(k=>{
+    if(k==='gebuehr')return{code:'B14.5',label:'Vermittlungsgebühren Co-Tasker',k,v:fee};
+    const K=KATS[k];return{code:K[2],label:K[3]+(k==='fahrt'?` (${fmtN(KM_JC)} € pro km)`:''),k,v:A.map(l=>r2(l.filter(a=>a.kat===k).reduce((t,a)=>t+aPart(a,'jc',who),0)))};
+  }).filter(l=>l.v.some(x=>x));
+  const sb=ms.map((_,i)=>sumOf(bl.map(l=>l.v[i]))),gw=ms.map((_,i)=>r2(a1[i]-sb[i]));
+  const all=ms.flatMap(k=>inM(rows,k));
+  return{s,who,ms,R,A,a1,fee,bl,sb,gw,end:ms[5],open:ms[5]>=curM(),
+    priv:r2(all.filter(r=>r.art==='Privat').reduce((t,r)=>t+ein(r),0)),
+    chk:all.filter(r=>issueMap.has(r.id)&&(who==='Zusammen'?isBiz(r)||!ARTS.includes(r.art):r.art===who||!ARTS.includes(r.art))).length};
+}
+function eksStart(){
+  const R=monthsRange();let s=V.ekFrom;
+  if(!s||!R.includes(s)){s=addM(addM(curM(),-1),-5);if(s<R[0])s=R[0]}
+  return{R,s};
+}
+function renderEks(){
+  if(!authed)return;
+  const{R,s}=eksStart(),who=WHO.includes(V.ekArt)?V.ekArt:'Gewerbe',M=eksModel(s,who);
+  $('ekFrom').innerHTML=R.slice().reverse().map(k=>`<option value="${k}">${esc(mLabel(k))} bis ${esc(mLabel(addM(k,5)))}${addM(k,5)>=curM()?' (läuft noch)':''}</option>`).join('');$('ekFrom').value=s;
+  $('ekArt').innerHTML=WHO.map(w=>`<button type="button" data-ekart="${w}" aria-pressed="${who===w}">${w==='Zusammen'?'':`<i class="dot ${AC[w]}"></i>`}${whoLab(w)}</button>`).join('');
+  $('ekSub').textContent=`${whoLab(who)} · ${mLabel(M.ms[0])} bis ${mLabel(M.end)}`;
+  const cross=M.ms[0].slice(0,4)!==M.end.slice(0,4),mh=k=>cross?`${MN3[+k.slice(5)-1]} ${k.slice(0,4)}`:MN[+k.slice(5)-1];
+  const nc=M.ms.length+3,tail=v=>`<td class="s">${esc(eur(sumOf(v)))}</td><td class="s">${esc(eur(r2(sumOf(v)/6)))}</td>`;
+  const vals=v=>v.map(tdv).join('')+tail(v),bold=v=>v.map(tdb).join('')+tail(v);
+  $('ektab').innerHTML=`<thead><tr><th class="l">Zeile</th>${M.ms.map(k=>`<th>${esc(mh(k))}</th>`).join('')}<th>Summe</th><th>Monatsdurchschnitt</th></tr></thead><tbody>`+
+    `<tr class="sec"><td>A Betriebseinnahmen</td>${secPad(nc)}</tr><tr><td class="l"><span class="code">A1</span>Betriebseinnahmen</td>${vals(M.a1)}</tr><tr class="tot"><td class="l">Summe Betriebseinnahmen</td>${bold(M.a1)}</tr>`+
+    `<tr class="sec"><td>B Betriebsausgaben</td>${secPad(nc)}</tr>${M.bl.map(l=>`<tr><td class="l"><span class="code">${esc(l.code)}</span>${esc(l.label)}</td>${vals(l.v)}</tr>`).join('')||`<tr><td class="l z" colspan="${nc}">Keine Ausgaben in diesem Zeitraum</td></tr>`}<tr class="tot"><td class="l">Summe Betriebsausgaben</td>${bold(M.sb)}</tr>`+
+    `<tr class="res"><td class="l">Gewinn</td>${bold(M.gw)}</tr></tbody>`;
+  const N=[];
+  if(M.open)N.push(['w',`Der Zeitraum läuft noch bis Ende ${mLabel(M.end)}. Für eine vorläufige Angabe kannst du die Durchschnittswerte als Schätzung nehmen.`]);
+  N.push('Abschließende Angaben nach Zufluss: Einnahmen zählen im Monat, in dem das Geld ankam, Ausgaben im Monat der Zahlung.');
+  N.push('Gerechnet als Kleinunternehmer: alle Beträge brutto, die Umsatzsteuer-Zeilen A5, B17 und B18 bleiben leer.');
+  if(M.bl.some(l=>l.k==='fahrt'))N.push(`Fahrten mit dem eigenen Auto rechnet das Jobcenter mit ${fmtN(KM_JC)} € pro Kilometer.`);
+  if(M.bl.some(l=>l.k==='werkzeug'))N.push('Abschreibungen gibt es beim Jobcenter nicht, Anschaffungen stehen im Monat des Kaufs. Größere Anschaffungen wollen viele Jobcenter vorher genehmigen.');
+  if(M.priv)N.push(`Private Einnahmen im Zeitraum (${eur(M.priv)}) sind nicht enthalten.`);
+  if(M.chk)N.push(['w',`${M.chk} ${M.chk===1?'Eintrag':'Einträge'} aus diesem Zeitraum solltest du noch prüfen.`,'showPruef']);
+  N.push('Leg dem Jobcenter Kopien deiner Belege bei, die Originale behältst du.');
+  $('ekNotes').innerHTML=noteHtml(N);
+  const open=new Set([...document.querySelectorAll('#ekDet details[open]')].map(d=>d.dataset.m));
+  $('ekDet').innerHTML=M.ms.map((k,i)=>{
+    const R=M.R[i],A=M.A[i];
+    if(!R.length&&!A.length)return `<details class="mon" data-m="${k}"><summary><span>${esc(mLabel(k))}</span><span>Keine Einträge</span></summary></details>`;
+    const inc=R.length?`<div class="scroll"><table class="num det"><caption>Einnahmen</caption><thead><tr><th>Datum</th><th class="l">Auftrag</th><th>Auszahlung</th><th>Gebühr netto</th><th>Gebühr-USt.</th><th>Summe</th></tr></thead><tbody>${R.map(r=>{const kn=kanalOf(r);return `<tr><td>${esc(fmtD(r.datum))}</td><td class="l">${esc(r.auftrag||'Ohne Namen')}${kn!=='co'?` <small>(${esc(KAN[kn]?.[0]||'')})</small>`:''}${who==='Zusammen'?` <span class="tag ${AC[r.art]}">${esc(r.art)}</span>`:''}</td>${tdv(ein(r))}${tdv(r.gebuehr)}${tdv(r.ust)}${tdb(vereinn(r))}</tr>`}).join('')}<tr class="tot"><td></td><td class="l">Summe</td>${tdb(sumOf(R.map(ein)))}${tdb(sumOf(R.map(r=>r.gebuehr||0)))}${tdb(sumOf(R.map(r=>r.ust||0)))}${tdb(M.a1[i])}</tr></tbody></table></div>`:'';
+    const ex=A.map(a=>{const K=KATS[a.kat]||KATS.sonst,sh=a.anteil??100,x=[a.kat==='fahrt'?`${fmtKm(a.km)} km`:sh<100?`${fmtN0(sh)} % von ${eur(a.betrag)}`:'',a.art==='Beides'&&who!=='Zusammen'?'die Hälfte':''].filter(Boolean).join(', ');return `<tr><td>${esc(fmtD(a.datum))}</td><td class="l">${esc(a.was||'Ohne Angabe')}${x?` <small>(${esc(x)})</small>`:''}</td><td class="l">${esc(K[2])}</td>${tdb(aPart(a,'jc',who))}</tr>`});
+    if(M.fee[i])ex.push(`<tr><td></td><td class="l">Vermittlungsgebühren Co-Tasker</td><td class="l">B14.5</td>${tdb(M.fee[i])}</tr>`);
+    const exp=ex.length?`<div class="scroll"><table class="num det"><caption>Ausgaben</caption><thead><tr><th>Datum</th><th class="l">Wofür</th><th class="l">Zeile</th><th>Betrag</th></tr></thead><tbody>${ex.join('')}<tr class="tot"><td></td><td class="l">Summe</td><td></td>${tdb(M.sb[i])}</tr></tbody></table></div>`:'';
+    return `<details class="mon" data-m="${k}"${open.has(k)?' open':''}><summary><span>${esc(mLabel(k))}</span><span>Einnahmen ${esc(eur(M.a1[i]))} · Ausgaben ${esc(eur(M.sb[i]))} · Gewinn ${esc(eur(M.gw[i]))}</span></summary>${inc}${exp}</details>`;
+  }).join('');
+}
+
+/* Andere Stellen: zwölf Monate */
+function nachModel(to){
+  const ms=[...Array(12)].map((_,i)=>addM(to,i-11));
+  const per=ms.map(k=>{const s=sums(rows.filter(r=>r.datum?.startsWith(k))),ax=r2(ausg.filter(a=>a.datum?.startsWith(k)).reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0));return{k,g:r2(s.Gewerbe),f:r2(s.Freiberuflich),a:ax,gw:r2(s.betr-ax)}});
+  const tot=['g','f','a','gw'].map(x=>sumOf(per.map(p=>p[x])));
+  return{to,ms,per,tot};
+}
+function renderNach(){
+  if(!authed)return;
+  const R=monthsRange();let to=V.naTo;if(!to||!R.includes(to)){to=addM(curM(),-1);if(!R.includes(to))to=R.at(-1)}
+  $('naTo').innerHTML=R.slice().reverse().map(k=>`<option value="${k}">${esc(mLabel(k))}${k===curM()?' (läuft noch)':''}</option>`).join('');$('naTo').value=to;
+  const M=nachModel(to);
+  $('naSub').textContent=`${mLabel(M.ms[0])} bis ${mLabel(to)}`;
+  $('natab').innerHTML=`<thead><tr><th class="l">Monat</th><th><span class="hd"><i class="dot g"></i>Gewerbe</span></th><th><span class="hd"><i class="dot f"></i>Freiberuflich</span></th><th>Ausgaben</th><th>Gewinn</th></tr></thead><tbody>${M.per.map(p=>`<tr><td class="l">${esc(mLabel(p.k))}</td>${tdv(p.g)}${tdv(p.f)}${tdv(p.a)}${tdv(p.gw)}</tr>`).join('')}<tr class="tot"><td class="l">Summe</td>${M.tot.map(tdb).join('')}</tr><tr class="res"><td class="l">Im Monat durchschnittlich</td>${M.tot.map(v=>tdb(r2(v/12))).join('')}</tr></tbody>`;
+  $('naNotes').innerHTML=noteHtml(['Einnahmen, wie sie bei dir ankamen, also nach Abzug der Co-Tasker-Gebühren. Ausgaben wie beim Finanzamt, Fahrten mit '+fmtN(KM_FA)+' € pro Kilometer. Private Einnahmen sind nicht enthalten.']);
+}
+$('ekFrom').addEventListener('change',e=>{V.ekFrom=e.target.value;renderEks();keepDraft()});
+$('naTo').addEventListener('change',e=>{V.naTo=e.target.value;renderNach();keepDraft()});
+
+/* Drucken geht nur, wenn die Seite nicht in einem Rahmen läuft */
+let wasOpen=[];
+function printRep(id){document.body.dataset.print=id;try{window.print()}catch(_){delete document.body.dataset.print;toast('Drucken geht hier nicht. Lade die Excel-Datei herunter und drucke sie dort.')}}
+addEventListener('beforeprint',()=>{wasOpen=[...document.querySelectorAll('#ekDet details')].map(d=>d.open);document.querySelectorAll('#ekDet details').forEach(d=>{d.open=true})});
+addEventListener('afterprint',()=>{delete document.body.dataset.print;document.querySelectorAll('#ekDet details').forEach((d,i)=>{d.open=!!wasOpen[i]})});
+$('euPrint').addEventListener('click',()=>printRep('euer'));
+$('ekPrint').addEventListener('click',()=>printRep('eks'));
+$('naPrint').addEventListener('click',()=>printRep('nach'));
+
+/* Excel für die Ämter */
+function xlTitle(ws,t,sub,n){
+  ws.getRow(1).height=28;
+  for(let c=1;c<=n;c++){const x=ws.getCell(1,c);x.fill=fillC('20365B');x.alignment={horizontal:'centerContinuous',vertical:'middle'}}
+  const a=ws.getCell(1,1);a.value=t;a.font={name:'Arial',size:13,bold:true,color:{argb:'FFFFFFFF'}};
+  const b=ws.getCell(2,1);b.value=sub;b.font={...AR,italic:true,color:{argb:'FF555555'}};
+}
+function xlHead(ws,r,labels,fill='DCE7F7'){labels.forEach((h,i)=>{const x=ws.getCell(r,i+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC(fill);x.alignment={horizontal:i?'center':'left',vertical:'middle',wrapText:true};x.border=bd({bottom:'medium'})});ws.getRow(r).height=30}
+function xlRow(ws,r,label,vals,kind){
+  const a=ws.getCell(r,1);a.value=label;a.font={...AR,bold:kind==='tot'||kind==='res'||kind==='sec'};
+  if(kind==='sec'){a.fill=fillC('EEF2F8');for(let c=2;c<=vals;c++)ws.getCell(r,c).fill=fillC('EEF2F8');return}
+  vals.forEach((v,i)=>{const x=ws.getCell(r,2+i);x.value=v;x.numFmt=NF_EUR2;x.font={...AR,bold:kind==='tot'||kind==='res',color:kind==='res'?{argb:'FFC90F55'}:undefined};if(kind==='tot'||kind==='res')x.border=bd({top:'thin'})});
+}
+const stand=()=>`Stand ${fmtD(today())}. Gerechnet als Kleinunternehmer nach § 19 UStG, alle Beträge brutto in Euro.`;
+function xlAusgSheet(wb,name,list){
+  const ws=wb.addWorksheet(name,{views:[{state:'frozen',xSplit:0,ySplit:1,showGridLines:false}]});
+  const H=['Datum','Wofür','Kategorie','Anlage EKS','Tätigkeit','Betrag','Kilometer','Anteil betrieblich','Absetzbar Finanzamt','Absetzbar Jobcenter','Beleg-Nr.'];
+  [12.7,44,30,11,14,13,11,11,14,14,20].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  H.forEach((h,i)=>{const x=ws.getCell(1,i+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC('F6D5E1');x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.border=bd({bottom:'medium'})});
+  ws.getRow(1).height=30;
+  list.forEach((a,j)=>{
+    const r=2+j,K=KATS[a.kat]||KATS.sonst,fz=a.kat==='fahrt',c=i=>ws.getCell(r,i);
+    c(1).value=xd(a.datum);c(1).numFmt='dd\\.mm\\.yyyy';c(1).alignment={horizontal:'center'};
+    c(2).value=a.was||'';c(3).value=K[0];c(4).value=K[2];c(4).alignment={horizontal:'center'};c(5).value=a.art||'';
+    if(!fz){c(6).value=a.betrag??0;c(8).value=(a.anteil??100)/100}else c(7).value=a.km??0;
+    c(6).numFmt=NF_EUR;c(7).numFmt='#,##0.0';c(8).numFmt='0 %';
+    c(9).value={formula:`IF(N(G${r})>0,G${r}*${KM_FA},F${r}*H${r})`,result:absA(a,'fa')};c(9).numFmt=NF_EUR;
+    c(10).value={formula:`IF(N(G${r})>0,G${r}*${KM_JC},F${r}*H${r})`,result:absA(a,'jc')};c(10).numFmt=NF_EUR;
+    if(a.beleg)c(11).value=String(a.beleg);
+    for(let i=1;i<=11;i++)c(i).font=AR;
+  });
+  if(list.length){const r=list.length+2;ws.getCell(r,2).value='Summe';ws.getCell(r,2).font={...AR,bold:true};[6,9,10].forEach(i=>{const x=ws.getCell(r,i);x.value={formula:`SUM(${colL(i)}2:${colL(i)}${r-1})`,result:sumOf(list.map(a=>i===6?(a.kat==='fahrt'?0:Number(a.betrag)||0):absA(a,i===9?'fa':'jc')))};x.numFmt=NF_EUR;x.font={...AR,bold:true};x.border=bd({top:'thin'})})}
+  return ws;
+}
+async function xlEuer(){
+  const M=euerModel(V.year),X=await loadExcel(),wb=new X.Workbook();
+  wb.creator='Einnahmen erfassen';wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
+  const ws=wb.addWorksheet('EÜR '+M.y,{views:[{showGridLines:false}],pageSetup:{orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.getColumn(1).width=50;[2,3,4].forEach(c=>ws.getColumn(c).width=17);
+  xlTitle(ws,`Einnahmenüberschussrechnung ${M.y}`,stand(),4);
+  xlHead(ws,4,['Position','Gewerbe','Freiberuflich','Zusammen']);
+  let r=5;const block=(t,L,sl)=>{xlRow(ws,r++,t,4,'sec');const r0=r;L.forEach(([l,v])=>{xlRow(ws,r,l,[v[0],v[1]]);const z=ws.getCell(r,4);z.value={formula:`B${r}+C${r}`,result:v[2]};z.numFmt=NF_EUR2;z.font=AR;r++});const rt=r;xlRow(ws,r,sl,[0,0,0],'tot');[2,3,4].forEach(c=>{ws.getCell(r,c).value={formula:L.length?`SUM(${colL(c)}${r0}:${colL(c)}${r-1})`:'0',result:L.length?sumOf(L.map(l=>l[1][c-2])):0}});r+=2;return rt};
+  const te=block('Betriebseinnahmen',M.lin,'Summe Betriebseinnahmen'),ta=block('Betriebsausgaben',M.lout,'Summe Betriebsausgaben');
+  xlRow(ws,r,'Gewinn',[0,0,0],'res');[2,3,4].forEach((c,i)=>{ws.getCell(r,c).value={formula:`${colL(c)}${te}-${colL(c)}${ta}`,result:M.gew[i]}});
+  r+=2;['Gewerbe und Freiberuflich sind zwei Betriebe: jeweils eine eigene Anlage EÜR, der Gewinn kommt in die Anlage G (Gewerbe) bzw. Anlage S (freiberuflich).',
+    'Bei Co-Tasker steht die volle vereinnahmte Summe als Einnahme, die Vermittlungsgebühr als Betriebsausgabe.',
+    M.km?`Fahrten mit dem eigenen Auto: ${fmtN(KM_FA)} € pro Kilometer.`:'',M.priv?`Private Einnahmen (${eur(M.priv)}) sind nicht enthalten.`:'',
+    M.big?'Anschaffungen über 800 € netto stehen hier voll im Jahr des Kaufs; fürs Finanzamt müssen sie abgeschrieben werden.':''].filter(Boolean).forEach(t=>{const x=ws.getCell(r++,1);x.value=t;x.font={...AR,color:{argb:'FF555555'}}});
+  const ei=wb.addWorksheet('Einnahmen '+M.y,{views:[{state:'frozen',xSplit:0,ySplit:1,showGridLines:false}]});
+  const EH=['Datum','Auftrag','Bezahlt über','Tätigkeit','Vereinnahmt','Gebühr Co-Tasker','Auszahlung','Beleg-Nr.'];
+  [12.7,46,13,14,14,14,14,18].forEach((w,i)=>ei.getColumn(i+1).width=w);
+  EH.forEach((h,i)=>{const x=ei.getCell(1,i+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC('DCE7F7');x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.border=bd({bottom:'medium'})});
+  const bl=M.R.filter(isBiz).sort(byDate);
+  bl.forEach((x,j)=>{const rr=2+j,c=i=>ei.getCell(rr,i);c(1).value=xd(x.datum);c(1).numFmt='dd\\.mm\\.yyyy';c(2).value=x.auftrag||'';c(3).value=KAN[kanalOf(x)]?.[0]||'';c(4).value=x.art;[[5,vereinn(x)],[6,feeOf(x)],[7,ein(x)]].forEach(([i,v])=>{c(i).value=r2(v);c(i).numFmt=NF_EUR});if(x.beleg)c(8).value=x.beleg;for(let i=1;i<=8;i++)c(i).font=AR});
+  if(bl.length){const rr=bl.length+2;ei.getCell(rr,2).value='Summe';ei.getCell(rr,2).font={...AR,bold:true};[5,6,7].forEach(i=>{const x=ei.getCell(rr,i);x.value={formula:`SUM(${colL(i)}2:${colL(i)}${rr-1})`,result:sumOf(bl.map(z=>i===5?vereinn(z):i===6?feeOf(z):ein(z)))};x.numFmt=NF_EUR;x.font={...AR,bold:true};x.border=bd({top:'thin'})})}
+  xlAusgSheet(wb,'Ausgaben '+M.y,M.A.slice().sort(byDate));
+  return wb.xlsx.writeBuffer();
+}
+async function xlEks(){
+  const{s}=eksStart(),who=WHO.includes(V.ekArt)?V.ekArt:'Gewerbe',M=eksModel(s,who),X=await loadExcel(),wb=new X.Workbook();
+  wb.creator='Einnahmen erfassen';wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
+  const ws=wb.addWorksheet('Anlage EKS',{views:[{state:'frozen',xSplit:2,ySplit:4,showGridLines:false}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.getColumn(1).width=10;ws.getColumn(2).width=44;for(let c=3;c<=10;c++)ws.getColumn(c).width=c===10?19:14;
+  xlTitle(ws,`Anlage EKS: ${whoLab(who)}, ${mLabel(M.ms[0])} bis ${mLabel(M.end)}`,'Abschließende Angaben. '+stand(),10);
+  xlHead(ws,4,['Zeile','Bezeichnung',...M.ms.map(mLabel),'Summe','Monatsdurchschnitt']);
+  let r=5;const put=(code,label,v,kind)=>{
+    ws.getCell(r,1).value=code;ws.getCell(r,1).font={...AR,bold:true,color:{argb:'FF555555'}};ws.getCell(r,2).value=label;ws.getCell(r,2).font={...AR,bold:!!kind};
+    v.forEach((x,i)=>{const c=ws.getCell(r,3+i);c.value=x;c.numFmt=NF_EUR2;c.font={...AR,bold:!!kind}});
+    const S=ws.getCell(r,9);S.value={formula:`SUM(C${r}:H${r})`,result:sumOf(v)};S.numFmt=NF_EUR2;S.font={...AR,bold:true};
+    const D=ws.getCell(r,10);D.value={formula:`I${r}/6`,result:r2(sumOf(v)/6)};D.numFmt=NF_EUR2;D.font={...AR,bold:true};
+    if(kind){for(let c=1;c<=10;c++){ws.getCell(r,c).border=bd({top:'thin'})}}
+    if(kind==='res')for(let c=2;c<=10;c++)ws.getCell(r,c).font={...ws.getCell(r,c).font,color:{argb:'FFC90F55'}};
+    return r++;
+  };
+  const sec=t=>{ws.getCell(r,1).value=t;ws.getCell(r,1).font={...AR,bold:true};for(let c=1;c<=10;c++)ws.getCell(r,c).fill=fillC('EEF2F8');r++};
+  sec('A Betriebseinnahmen');const ra=put('A1','Betriebseinnahmen',M.a1);const rsa=put('','Summe Betriebseinnahmen',M.a1,'tot');
+  for(let c=3;c<=8;c++)ws.getCell(rsa,c).value={formula:`${colL(c)}${ra}`,result:M.a1[c-3]};
+  r++;sec('B Betriebsausgaben');const r0=r;M.bl.forEach(l=>put(l.code,l.label,l.v));const r1=r-1;
+  const rsb=put('','Summe Betriebsausgaben',M.sb,'tot');
+  for(let c=3;c<=8;c++)ws.getCell(rsb,c).value={formula:M.bl.length?`SUM(${colL(c)}${r0}:${colL(c)}${r1})`:'0',result:M.sb[c-3]};
+  r++;const rg=put('','Gewinn',M.gw,'res');
+  for(let c=3;c<=8;c++)ws.getCell(rg,c).value={formula:`${colL(c)}${rsa}-${colL(c)}${rsb}`,result:M.gw[c-3]};
+  r+=2;['Einnahmen zählen im Monat, in dem das Geld ankam, Ausgaben im Monat der Zahlung.','Als Kleinunternehmer bleiben die Umsatzsteuer-Zeilen A5, B17 und B18 leer.',
+    M.bl.some(l=>l.k==='fahrt')?`Fahrten mit dem eigenen Auto: ${fmtN(KM_JC)} € pro Kilometer.`:'',M.priv?`Private Einnahmen im Zeitraum (${eur(M.priv)}) sind nicht enthalten.`:'',
+    M.open?'Der Zeitraum ist noch nicht vorbei.':''].filter(Boolean).forEach(t=>{const x=ws.getCell(r++,2);x.value=t;x.font={...AR,color:{argb:'FF555555'}}});
+  const ez=wb.addWorksheet('Einzelaufstellung',{views:[{showGridLines:false}],pageSetup:{orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  [12.7,50.7,14.7,14.7,14.7,14.7,13].forEach((w,i)=>ez.getColumn(i+1).width=w);
+  let q=1;
+  M.ms.forEach((k,i)=>{
+    const R=M.R[i],A=M.A[i];
+    for(let c=1;c<=7;c++){const x=ez.getCell(q,c);x.fill=fillC('203864');x.alignment={horizontal:'centerContinuous',vertical:'middle'}}
+    const t=ez.getCell(q,1);t.value=mLabel(k);t.font={name:'Arial',size:12,bold:true,color:{argb:'FFFFFFFF'}};ez.getRow(q).height=24;q++;
+    ['Datum','Auftrag','Auszahlung','Gebühr netto','Gebühr-USt.','Summe','Bezahlt über'].forEach((h,j)=>{const x=ez.getCell(q,j+1);x.value=h;x.font={...AR,bold:true};x.fill=fillC('B4C7E7');x.alignment={horizontal:'center'};x.border=bd({bottom:'medium'})});q++;
+    const q0=q;
+    R.forEach(x=>{const c=j=>ez.getCell(q,j);c(1).value=xd(x.datum);c(1).numFmt='dd\\.mm\\.yyyy';c(2).value=x.auftrag||'';c(3).value=r2(ein(x));if(x.gebuehr!=null)c(4).value=x.gebuehr;if(x.ust!=null)c(5).value=x.ust;c(6).value=r2(vereinn(x));c(7).value=KAN[kanalOf(x)]?.[0]||'';for(let j=3;j<=6;j++)c(j).numFmt=NF_EUR;for(let j=1;j<=7;j++)c(j).font=AR;q++});
+    ez.getCell(q,2).value='Summe';ez.getCell(q,2).font={...AR,bold:true};
+    [3,4,5,6].forEach(j=>{const x=ez.getCell(q,j);x.value={formula:R.length?`SUM(${colL(j)}${q0}:${colL(j)}${q-1})`:'0',result:sumOf(R.map(z=>j===3?ein(z):j===4?z.gebuehr||0:j===5?z.ust||0:vereinn(z)))};x.numFmt=NF_EUR;x.font={...AR,bold:true};x.border=bd({top:'thin'})});q+=2;
+    if(A.length||M.fee[i]){
+      ['Datum','Ausgabe','Zeile EKS','','','Betrag'].forEach((h,j)=>{const x=ez.getCell(q,j+1);x.value=h||null;x.font={...AR,bold:true};x.fill=fillC('F6D5E1');x.border=bd({bottom:'medium'})});q++;
+      const p0=q;
+      A.forEach(a=>{const c=j=>ez.getCell(q,j),K=KATS[a.kat]||KATS.sonst;c(1).value=xd(a.datum);c(1).numFmt='dd\\.mm\\.yyyy';c(2).value=(a.was||'')+(a.kat==='fahrt'?` (${fmtKm(a.km)} km)`:'');c(3).value=K[2];c(6).value=aPart(a,'jc',who);c(6).numFmt=NF_EUR;for(let j=1;j<=6;j++)c(j).font=AR;q++});
+      if(M.fee[i]){ez.getCell(q,2).value='Vermittlungsgebühren Co-Tasker';ez.getCell(q,3).value='B14.5';ez.getCell(q,6).value=M.fee[i];ez.getCell(q,6).numFmt=NF_EUR;for(let j=1;j<=6;j++)ez.getCell(q,j).font=AR;q++}
+      ez.getCell(q,2).value='Summe Ausgaben';ez.getCell(q,2).font={...AR,bold:true};const x=ez.getCell(q,6);x.value={formula:`SUM(F${p0}:F${q-1})`,result:M.sb[i]};x.numFmt=NF_EUR;x.font={...AR,bold:true};x.border=bd({top:'thin'});q+=2;
+    }
+    q++;
+  });
+  return wb.xlsx.writeBuffer();
+}
+async function xlNach(){
+  const R=monthsRange();let to=V.naTo;if(!to||!R.includes(to)){to=addM(curM(),-1);if(!R.includes(to))to=R.at(-1)}
+  const M=nachModel(to),X=await loadExcel(),wb=new X.Workbook();
+  wb.creator='Einnahmen erfassen';wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
+  const ws=wb.addWorksheet('Einkommen 12 Monate',{views:[{showGridLines:false}],pageSetup:{orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.getColumn(1).width=22;[2,3,4,5].forEach(c=>ws.getColumn(c).width=17);
+  xlTitle(ws,`Einkommen ${mLabel(M.ms[0])} bis ${mLabel(to)}`,`Stand ${fmtD(today())}. Einnahmen nach Abzug der Co-Tasker-Gebühren, ohne private Einnahmen.`,5);
+  xlHead(ws,4,['Monat','Gewerbe','Freiberuflich','Ausgaben','Gewinn']);
+  M.per.forEach((p,i)=>{const r=5+i;ws.getCell(r,1).value=mLabel(p.k);ws.getCell(r,1).font=AR;[p.g,p.f,p.a].forEach((v,j)=>{const x=ws.getCell(r,2+j);x.value=v;x.numFmt=NF_EUR2;x.font=AR});const g=ws.getCell(r,5);g.value={formula:`B${r}+C${r}-D${r}`,result:p.gw};g.numFmt=NF_EUR2;g.font={...AR,bold:true}});
+  const rs=17,rd=18;ws.getCell(rs,1).value='Summe';ws.getCell(rd,1).value='Im Monat durchschnittlich';
+  [2,3,4,5].forEach((c,j)=>{const x=ws.getCell(rs,c);x.value={formula:`SUM(${colL(c)}5:${colL(c)}16)`,result:M.tot[j]};x.numFmt=NF_EUR2;x.font={...AR,bold:true};x.border=bd({top:'thin'});const y=ws.getCell(rd,c);y.value={formula:`${colL(c)}${rs}/12`,result:r2(M.tot[j]/12)};y.numFmt=NF_EUR2;y.font={...AR,bold:true}});
+  [rs,rd].forEach(r=>ws.getCell(r,1).font={...AR,bold:true});
+  return wb.xlsx.writeBuffer();
+}
+async function xlRun(btn,fn,name){
+  const b=$(btn);if(b.disabled)return;
+  if(mode==='wait')return toast('Der Speicher wird noch verbunden. Bitte gleich nochmal.');
+  b.disabled=true;toast('Excel-Datei wird erstellt…');
+  try{await saveFile(await fn(),name)}
+  catch(e){console.error(e);toast(e?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen.':'Die Excel-Datei konnte nicht erstellt werden.')}
+  finally{b.disabled=false}
+}
+$('euXlsx').addEventListener('click',()=>xlRun('euXlsx',xlEuer,`EÜR ${V.year}.xlsx`));
+$('ekXlsx').addEventListener('click',()=>{const{s}=eksStart(),w=WHO.includes(V.ekArt)?V.ekArt:'Gewerbe';xlRun('ekXlsx',xlEks,`Anlage EKS ${w==='Zusammen'?'zusammen':w} ${s} bis ${addM(s,5)}.xlsx`)});
+$('naXlsx').addEventListener('click',()=>{xlRun('naXlsx',xlNach,`Einkommen 12 Monate bis ${V.naTo||addM(curM(),-1)}.xlsx`)});
 
 /* ---------- Hinweis-Leiste ---------- */
 function toast(t,btn,fn){
@@ -1081,11 +2180,17 @@ function toast(t,btn,fn){
 }
 
 /* ---------- Anmeldung ---------- */
-/* Ein Zugang für eine Person. Im Code steht nur ein PBKDF2-Hash (SHA-256) aus Benutzername und Passwort,
-   nicht die Zugangsdaten selbst. Das hält andere von der Seite fern, ist aber kein Tresor: Der Code ist
-   öffentlich lesbar, und ein kurzes Passwort lässt sich durchprobieren. */
-const AUTH={salt:'0TqBgH0393ajHtgtJmRVrA==',it:600000,hash:'howRlvB/mLuUHzyxte78FYSG5Ainp7GGC6rzpc+vDFo='};
-const LSA='einnahmen.auth',TAG=AUTH.hash.slice(0,12);
+/* Ein Zugang für eine Person. Gespeichert wird nur ein PBKDF2-Hash (SHA-256) aus Benutzername und Passwort,
+   nie die Zugangsdaten selbst. Bis ein eigener Zugang festgelegt ist, gilt der Start-Zugang, dessen Hash hier
+   steht. Wer sich damit anmeldet, muss zuerst einen eigenen Zugang festlegen; danach geht nur noch dieser.
+   In der Claude-Version liegt er im Konto und gilt auf allen Geräten, sonst in diesem Browser. Das hält andere
+   von der Seite fern, ist aber kein Tresor: Wer an das Gerät oder den Speicher kommt, kann die Daten lesen. */
+const DEF={salt:'0TqBgH0393ajHtgtJmRVrA==',it:600000,hash:'howRlvB/mLuUHzyxte78FYSG5Ainp7GGC6rzpc+vDFo='};
+const LSA='einnahmen.auth',LSZ='einnahmen.zugang',BAD={bad:true};
+let CRED=null,credMode='',credState='wait',credWait=[],credP=null,sessTag='',curUser='',keepOn=false,expectTag='',setupOk=false,busy=false,view='';
+const tagOf=c=>(c&&c!==BAD?c:DEF).hash.slice(0,12);
+const normU=s=>String(s??'').trim().normalize('NFC').toLowerCase();
+const normP=s=>String(s??'').normalize('NFC');
 const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 /* Falls der Browser kein crypto.subtle hat: dasselbe PBKDF2-HMAC-SHA256 in JavaScript */
 const K32=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
@@ -1121,68 +2226,246 @@ function pbkdf2js(pw,salt,it){
   }
   return w2b(T);
 }
-async function derive(u,p){
-  const pw=new TextEncoder().encode(u+'\n'+p),salt=unb64(AUTH.salt);
-  try{const k=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:AUTH.it,hash:'SHA-256'},k,256)))}
-  catch(_){await sleep(30);return b64(pbkdf2js(pw,salt,AUTH.it))}
+async function derive(u,p,c){
+  const pw=new TextEncoder().encode(normU(u)+'\n'+normP(p)),salt=unb64(c.salt);
+  try{const k=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:c.it,hash:'SHA-256'},k,256)))}
+  catch(_){await sleep(30);return b64(pbkdf2js(pw,salt,c.it))}
 }
-const stores=()=>{const o=[];for(const f of[()=>sessionStorage,()=>localStorage])try{o.push(f())}catch(_){}return o};
-const tok=h=>JSON.stringify({h:TAG,exp:Date.now()+h*36e5});
-function hasTok(){return stores().some(s=>{try{const t=JSON.parse(s.getItem(LSA)||'null');return t?.h===TAG&&t.exp>Date.now()}catch(_){return false}})}
-function remember(keep){try{sessionStorage.setItem(LSA,tok(12))}catch(_){}if(keep)try{localStorage.setItem(LSA,tok(24*30))}catch(_){}}
-function forget(){stores().forEach(s=>{try{s.removeItem(LSA)}catch(_){}})}
-function showLogin(focus){
-  $('app').hidden=true;$('login').hidden=false;
-  if(focus)$('l-user').focus();
+function validCred(c){try{return!!c&&typeof c.hash==='string'&&unb64(c.hash).length===32&&typeof c.salt==='string'&&unb64(c.salt).length>=16&&Number.isInteger(c.it)&&c.it>=100000&&c.it<=10000000}catch(_){return false}}
+function credDone(st){if(credState==='wait'){credState=st;credWait.splice(0).forEach(f=>f())}}
+function applyCred(c){
+  CRED=c==null?null:validCred(c)?c:BAD;
+  credDone('ok');if(credState==='err')credState='ok';
+  if(authed&&(CRED===BAD||tagOf(CRED)!==sessTag&&tagOf(CRED)!==expectTag))lock(CRED?'Der Zugang wurde geändert. Bitte melde dich mit dem neuen Zugang an.':'Der Zugang wurde zurückgesetzt. Melde dich mit dem Start-Zugang an und lege einen neuen fest.');
+}
+function credFromLocal(){
+  if(credMode!=='local')return;
+  let s=null;try{s=localStorage.getItem(LSZ)}catch(_){}
+  let c=null;if(s){try{c=JSON.parse(s)}catch(_){c={}}}
+  applyCred(c);
+}
+function loadCred(){
+  return credP||(credP=(async()=>{
+    const d=await getDb();
+    credMode=d?'db':'local';
+    if(!d)return credFromLocal();
+    d.collection('einstellungen').onSnapshot(snap=>{
+      const doc=snap.docs.find(x=>x.id==='zugang');
+      if(!doc&&snap.metadata?.fromCache)return;
+      applyCred(doc?{...doc.data()}:null);
+    },e=>{console.error(e);credDone('err')});
+  })());
+}
+function credReady(ms){
+  if(credState!=='wait')return Promise.resolve(credState);
+  return new Promise(res=>{const t=setTimeout(()=>res(credState),ms);credWait.push(()=>{clearTimeout(t);res(credState)})});
+}
+const sStore=()=>{try{return sessionStorage}catch(_){return null}},lStore=()=>{try{return localStorage}catch(_){return null}};
+const tokOf=s=>{try{const t=JSON.parse(s?.getItem(LSA)||'null');return t&&typeof t.h==='string'&&t.exp>Date.now()?t.h:''}catch(_){return ''}};
+const tokTags=()=>({s:tokOf(sStore()),l:tokOf(lStore())});
+function remember(t,keep){
+  const v=h=>JSON.stringify({h:t,exp:Date.now()+h*36e5});
+  try{sStore()?.setItem(LSA,v(12))}catch(_){}
+  try{if(keep)lStore()?.setItem(LSA,v(24*30));else lStore()?.removeItem(LSA)}catch(_){}
+}
+function forget(){for(const s of[sStore(),lStore()])try{s?.removeItem(LSA)}catch(_){}}
+function hideHelp(){$('lHelp').hidden=true;$('lHelp').innerHTML='';$('lForgot').setAttribute('aria-expanded','false')}
+function loginView(v,msg){
+  view=v;$('app').hidden=true;$('login').hidden=false;
+  $('lform').hidden=v!=='login';$('sform').hidden=v!=='setup';
+  $('lTitle').textContent=v==='setup'?'Eigener Zugang':'Einnahmen und Ausgaben';
+  $('lSub').textContent=v==='wait'?'Einen Moment…':v==='setup'?'Damit nur du an deine Zahlen kommst, lege jetzt deinen eigenen Benutzernamen und ein Passwort fest. Danach funktioniert der Start-Zugang nicht mehr.':'Melde dich an, um deine Einnahmen und Ausgaben zu sehen.';
+  if(v==='login'){$('lErr').textContent=msg||'';hideHelp()}
+  if(v==='setup'){$('sErr').textContent='';$('sNote').textContent=credMode==='db'?'Der Zugang gilt überall, wo du diese Seite mit deinem Claude-Konto öffnest.':'Der Zugang gilt für diese Seite in diesem Browser, genau wie deine Einträge. Auf einem anderen Gerät legst du beim ersten Mal dort einen eigenen fest.'}
+}
+function showLogin(focus,msg){loginView('login',msg);if(focus)$('l-user').focus()}
+function showSetup(){setupOk=true;loginView('setup');$('s-keep').checked=keepOn;$('s-show').checked=false;showPw('s',false);$('s-user').focus()}
+function showPw(p,on){(p==='s'?['s-pass','s-pass2']:['z-op','z-np','z-np2']).forEach(i=>{$(i).type=on?'text':'password'})}
+function decide(){
+  if(authed||view==='setup')return;
+  const t=tokTags();
+  if(credState==='ok'&&CRED!==BAD){
+    const tag=tagOf(CRED),has=t.s===tag||t.l===tag;
+    if(has&&CRED){keepOn=t.l===tag;sessTag=tag;remember(tag,keepOn);return unlock()}
+    if(has&&!CRED){keepOn=t.l===tag;return showSetup()}
+  }
+  if(view!=='login')showLogin(window.top===window);
 }
 function unlock(){
-  authed=true;$('login').hidden=true;$('app').hidden=false;$('lErr').textContent='';scrollTo(0,0);
-  if(!started){started=true;start(hot0)}else{renderAll();renderWiz(false)}
+  authed=true;setupOk=false;view='app';$('login').hidden=true;$('app').hidden=false;$('lErr').textContent='';scrollTo(0,0);
+  if(!started){started=true;start(hot0)}else{if(mode==='local'){readLocal();analyse()}renderAll();renderWiz(false);renderAW(false)}
 }
-function lock(){
+function lock(msg){
   forget();
-  if($('dlg').open)$('dlg').close();
-  pending=null;showImp('');
-  authed=false;
+  for(const d of['dlg','adlg','zdlg'])if($(d).open)$(d).close();
+  pending=null;showImp('');pendingA=null;showAImp('');
+  authed=false;sessTag='';curUser='';setupOk=false;busy=false;
   $('toast').classList.remove('on');$('drop').hidden=true;dragN=0;
   $('status').textContent='Verbinde mit dem Speicher…';
-  ['wizSub','listSub','listTitle'].forEach(i=>$(i).textContent='');
-  ['years','figs','prog','trail','step','nav','pruef','chips','rows','mon','mtab','jtab'].forEach(i=>$(i).innerHTML='');
-  document.querySelectorAll('#dform input').forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''});
-  $('l-user').value='';$('l-pass').value='';$('l-keep').checked=false;$('lErr').textContent='';
-  showLogin(true);
+  ['wizSub','listSub','listTitle','awSub','alSub','alTitle','euSub','ekSub','naSub','knote'].forEach(i=>$(i).textContent='');
+  ['years','figs','prog','trail','step','nav','pruef','chips','rows','mon','mtab','jtab','aprog','atrail','astep','anav','achips','arows','akat','ktab','eutab','euNotes','ektab','ekNotes','ekDet','ekFrom','ekArt','natab','naNotes','naTo','x-kat'].forEach(i=>$(i).innerHTML='');
+  document.querySelectorAll('#dform input,#aform input,#zform input,#sform input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false;else x.value=''});
+  $('l-user').value='';$('l-pass').value='';$('l-keep').checked=false;
+  for(const b of[$('lGo'),$('sGo'),$('zSave')])b.disabled=false;
+  $('lGo').textContent='Anmelden';$('sGo').textContent='Zugang speichern';$('zSave').textContent='Zugang speichern';
+  showLogin(true,typeof msg==='string'?msg:'');
 }
-let busy=false;
 async function login(){
   if(busy)return;
-  const u=$('l-user').value.trim(),p=$('l-pass').value,err=$('lErr'),b=$('lGo');
-  if(!u||!p){err.textContent='Bitte Benutzername und Passwort eingeben.';$(u?'l-pass':'l-user').focus();return}
+  const u=$('l-user').value,p=$('l-pass').value,err=$('lErr'),b=$('lGo');
+  if(!normU(u)||!p){err.textContent='Bitte Benutzername und Passwort eingeben.';$(normU(u)?'l-pass':'l-user').focus();return}
   busy=true;b.disabled=true;b.textContent='Wird geprüft…';err.textContent='';
-  let ok=false;try{ok=await derive(u,p)===AUTH.hash}catch(x){console.error(x)}
+  let ok=false,c=null,st='';
+  try{
+    if(credState==='err'){credP=null;credState='wait'}
+    await loadCred();st=await credReady(15000);
+    if(st==='ok'&&CRED!==BAD){c=CRED||DEF;ok=await derive(u,p,c)===c.hash&&(CRED||DEF)===c}
+  }catch(x){console.error(x)}
   busy=false;b.disabled=false;b.textContent='Anmelden';
+  if(st!=='ok'){err.textContent=st==='wait'?'Der Speicher antwortet gerade nicht. Bitte gleich noch einmal versuchen.':'Der Zugang konnte nicht geladen werden. Bitte die Seite neu öffnen.';return}
+  if(CRED===BAD){err.textContent='Der gespeicherte Zugang ist beschädigt. Tipp auf „Zugang vergessen?“.';return}
   if(!ok){err.textContent='Benutzername oder Passwort stimmt nicht.';$('l-pass').value='';$('l-pass').focus();return}
-  remember($('l-keep').checked);$('l-pass').value='';
-  unlock();
+  curUser=normU(u);keepOn=$('l-keep').checked;$('l-pass').value='';
+  if(c===DEF)return showSetup();
+  sessTag=tagOf(c);remember(sessTag,keepOn);unlock();
 }
+const WEAK=new Set(['12345678','123456789','1234567890','87654321','11111111','00000000','passwort','password','passwort1','password1','qwertz12','qwertzui','qwertyui','abcdefgh','iloveyou','einnahmen','ausgaben']);
+function checkNew(u,p,p2,setup){
+  const nu=normU(u),np=normP(p);
+  if(nu.length<3)return['user','Der Benutzername braucht mindestens 3 Zeichen.'];
+  if(setup&&curUser&&nu===curUser)return['user','Bitte einen neuen Benutzernamen wählen, nicht den vom Start-Zugang.'];
+  if(p.length<8)return['pass','Das Passwort braucht mindestens 8 Zeichen.'];
+  if(WEAK.has(np.toLowerCase())||/^(.)\1+$/.test(p))return['pass','Dieses Passwort ist zu leicht zu erraten. Bitte ein anderes nehmen.'];
+  if(np.toLowerCase()===nu)return['pass','Passwort und Benutzername dürfen nicht gleich sein.'];
+  if(p!==p2)return['pass2','Die beiden Passwörter sind nicht gleich.'];
+  return null;
+}
+async function makeCred(u,p){const c={v:1,salt:b64(crypto.getRandomValues(new Uint8Array(16))),it:600000};c.hash=await derive(u,p,c);c.set=new Date().toISOString();return c}
+async function storeCred(c){
+  expectTag=tagOf(c);
+  try{
+    if(credMode==='db'){const d=await getDb();if(!d)throw new Error('db');await retry(()=>d.doc('einstellungen/zugang').set(c))}
+    else if(canLS)localStorage.setItem(LSZ,JSON.stringify(c));
+    CRED=c;sessTag=tagOf(c);
+  }finally{expectTag=''}
+}
+async function saveSetup(){
+  if(busy)return;
+  const err=$('sErr'),b=$('sGo');
+  if(!setupOk)return showLogin(true);
+  const e=checkNew($('s-user').value,$('s-pass').value,$('s-pass2').value,true);
+  if(e){err.textContent=e[1];$({user:'s-user',pass:'s-pass',pass2:'s-pass2'}[e[0]]).focus();return}
+  busy=true;b.disabled=true;b.textContent='Wird gespeichert…';err.textContent='';
+  try{
+    await credReady(15000);
+    if(CRED){setupOk=false;view='';busy=false;return showLogin(true,'Inzwischen wurde schon ein eigener Zugang festgelegt. Bitte melde dich damit an.')}
+    const c=await makeCred($('s-user').value,$('s-pass').value);
+    await storeCred(c);
+    curUser=normU($('s-user').value);keepOn=$('s-keep').checked;remember(sessTag,keepOn);
+    $('s-pass').value='';$('s-pass2').value='';
+    busy=false;unlock();toast(credMode==='local'&&!canLS?'Dieser Browser lässt hier nichts speichern. Zugang und Einträge gelten nur, solange die Seite offen ist.':'Dein Zugang ist gespeichert. Der Start-Zugang funktioniert jetzt nicht mehr.');
+  }catch(x){console.error(x);err.textContent=credMode==='local'?'Dieser Browser lässt hier nichts speichern. Bitte einen anderen Browser nehmen.':'Speichern hat nicht geklappt. Bitte noch einmal versuchen.'}
+  finally{busy=false;b.disabled=false;b.textContent='Zugang speichern'}
+}
+function openZ(){
+  if(!authed)return;
+  ['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''});
+  $('z-ou').value=curUser;$('z-nu').value=curUser;$('z-show').checked=false;showPw('z',false);$('zErr').textContent='';
+  $('zNote').textContent=credMode==='db'?'Der neue Zugang gilt sofort auf allen Geräten. Wo die Seite sonst noch offen ist, meldest du dich neu an.':'Der neue Zugang gilt für diese Seite in diesem Browser.';
+  $('zdlg').showModal();$(curUser?'z-op':'z-ou').focus();
+}
+async function saveZ(){
+  if(busy||!authed)return;
+  const err=t=>{$('zErr').textContent=t},b=$('zSave');
+  const ou=$('z-ou').value,op=$('z-op').value,nu=$('z-nu').value,np=$('z-np').value;
+  if(!normU(ou)||!op){err('Bitte zuerst deinen bisherigen Benutzernamen und dein Passwort eingeben.');$(normU(ou)?'z-op':'z-ou').focus();return}
+  const e=checkNew(nu,np,$('z-np2').value,false);
+  if(e){err(e[1]);$({user:'z-nu',pass:'z-np',pass2:'z-np2'}[e[0]]).focus();return}
+  const c=CRED;if(!c||c===BAD){err('Bitte melde dich neu an.');return}
+  busy=true;b.disabled=true;b.textContent='Wird geprüft…';err('');
+  let clear=true;
+  try{
+    if(await derive(ou,op,c)!==c.hash){err('Der bisherige Benutzername oder das Passwort stimmt nicht.');$('z-op').value='';$('z-op').focus();clear=false;return}
+    if(normU(nu)===normU(ou)&&normP(np)===normP(op)){err('Der neue Zugang ist derselbe wie der bisherige.');return}
+    if(CRED!==c){err('Der Zugang wurde inzwischen geändert. Bitte melde dich neu an.');return}
+    b.textContent='Wird gespeichert…';
+    await storeCred(await makeCred(nu,np));
+    curUser=normU(nu);remember(sessTag,keepOn);
+    $('zdlg').close();toast('Neuer Zugang gespeichert');
+  }catch(x){console.error(x);err('Speichern hat nicht geklappt. Bitte noch einmal versuchen.')}
+  finally{busy=false;b.disabled=false;b.textContent='Zugang speichern';if(clear)['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''})}
+}
+function resetLocal(){
+  if(credMode!=='local')return;
+  for(const k of[LS,LSX,LSD,LSZ,LSA])try{localStorage.removeItem(k)}catch(_){}
+  forget();rows=[];ausg=[];S=fresh();AW=afresh();E=null;AE=null;V={...V,q:'',aq:'',pruef:false,flash:''};
+  credFromLocal();
+  showLogin(true,'Auf diesem Gerät ist jetzt alles gelöscht. Melde dich mit dem Start-Zugang an und lege einen neuen fest.');
+}
+$('lForgot').addEventListener('click',async()=>{
+  if(!$('lHelp').hidden)return hideHelp();
+  await loadCred();
+  $('lHelp').innerHTML=credMode==='db'?'<p>Bitte Claude, deinen Zugang zurückzusetzen. Deine Einträge und Ausgaben bleiben dabei erhalten. Danach meldest du dich mit dem Start-Zugang an und legst einen neuen fest.</p>'
+    :'<p>Ohne Zugang geht es nur, wenn du auf diesem Gerät neu anfängst. Dabei werden der Zugang und alle Einträge und Ausgaben in diesem Browser gelöscht. Mit einer Excel-Sicherung holst du sie danach zurück.</p><div class="row"><button class="btn danger sm" type="button" id="lReset">Alles löschen und neu anfangen</button><button class="btn sm" type="button" id="lHelpNo">Abbrechen</button></div>';
+  $('lHelp').hidden=false;$('lForgot').setAttribute('aria-expanded','true');
+});
+$('lHelp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();if(b.id==='lHelpNo')return hideHelp();if(b.id==='lReset')resetLocal()});
 /* Klick und Enter direkt behandeln, damit es auch in Rahmen ohne Formular-Versand geht */
 $('lform').addEventListener('submit',e=>{e.preventDefault();login()});
 $('lGo').addEventListener('click',e=>{e.preventDefault();login()});
 $('lform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();login()}});
-$('logout').addEventListener('click',lock);
+$('sform').addEventListener('submit',e=>{e.preventDefault();saveSetup()});
+$('sGo').addEventListener('click',e=>{e.preventDefault();saveSetup()});
+$('sform').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;
+  e.preventDefault();const nx={'s-user':'s-pass','s-pass':'s-pass2'}[e.target.id];
+  if(nx&&!$(nx).value)$(nx).focus();else saveSetup();
+});
+$('s-show').addEventListener('change',e=>showPw('s',e.target.checked));
+$('z-show').addEventListener('change',e=>showPw('z',e.target.checked));
+$('logout').addEventListener('click',()=>lock());
+$('zugang').addEventListener('click',openZ);
+$('zform').addEventListener('submit',e=>{e.preventDefault();saveZ()});
+$('zSave').addEventListener('click',e=>{e.preventDefault();saveZ()});
+$('zform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();saveZ()}});
+$('zClose').addEventListener('click',()=>$('zdlg').close());
+$('zCancel').addEventListener('click',()=>$('zdlg').close());
+$('zdlg').addEventListener('click',e=>{if(e.target===$('zdlg'))$('zdlg').close()});
+$('zdlg').addEventListener('close',()=>{['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''});$('zErr').textContent=''});
+
+/* ---------- Bereiche ---------- */
+const TABS=['ein','aus','amt'];
+function renderTabs(){TABS.forEach(t=>{const b=$('t-'+t),on=V.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('p-'+t).hidden=!on})}
+function setTab(t,focus){if(!TABS.includes(t))return;if(V.tab!==t){V.tab=t;renderTabs();if(authed)renderPane();keepDraft()}if(focus)$('t-'+t).focus()}
+$('tabs').addEventListener('keydown',e=>{
+  const i=TABS.indexOf(V.tab);let j=-1;
+  if(e.key==='ArrowRight')j=(i+1)%TABS.length;else if(e.key==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TABS.length-1;
+  if(j<0)return;e.preventDefault();setTab(TABS[j],true);
+});
 
 /* ---------- Start ---------- */
 function start(d){
-  let st=d&&d.S?d:null;
+  let st=d&&(d.S||d.AW||d.V)?d:null;
   if(!st){try{st=JSON.parse(localStorage.getItem(LSD)||'null')}catch(_){}}
   if(st?.S&&STEPS.includes(st.S.step)){S={...fresh(),...st.S,draft:{...blank(),...(st.S.draft||{})},auto:{...AUTO(),...(st.S.auto||{})},queue:Array.isArray(st.S.queue)?st.S.queue:[]}}
+  if(st?.AW&&ASTEPS.includes(st.AW.step)){AW={...afresh(),...st.AW,d:{...ablank(),...(st.AW.d||{})}}}
   if(st?.V)V={...V,...st.V,flash:''};
+  if(!TABS.includes(V.tab))V.tab='ein';
   if(S.step==='kanal'&&!S.kanal)S.draft.datum=today();
-  $('q').value=V.q||'';
-  renderWiz(false);renderAll();connect();
+  if(!aDirty())AW.d.datum=today();
+  $('q').value=V.q||'';$('aq').value=V.aq||'';
+  ['euPrint','ekPrint','naPrint'].forEach(i=>{$(i).hidden=window.top!==window});
+  renderTabs();renderWiz(false);renderAW(false);renderAll();connect();
   if(st?.E?.id&&st.E.f){E=st.E;fillDlg();try{$('dlg').showModal()}catch(_){}}
+  else if(st?.AE?.id&&st.AE.f){AE=st.AE;fillADlg();try{$('adlg').showModal()}catch(_){}}
 }
-function boot(d){hot0=d||{};if(hasTok())unlock();else showLogin(window.top===window)}
-window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;syncInput();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E}))});
+function boot(d){
+  hot0=d||{};
+  const t=tokTags();
+  if(t.s||t.l)loginView('wait');else showLogin(window.top===window);
+  loadCred().then(()=>credReady(15000)).then(decide,decide);
+}
+window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;syncInput();aSync();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E,AW,AE}))});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
