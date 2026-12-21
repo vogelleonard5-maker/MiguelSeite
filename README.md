@@ -13,6 +13,12 @@ Eingabe-Webseite für die Einnahmenliste, aufgebaut wie die Excel-Datei „Gewin
 - „Excel-Datei herunterladen“ erzeugt eine .xlsx im Aufbau von „Gewinn Backup“: Jahresblätter mit den Blöcken Gesamt, Gewerbe, Freiberuflich und Privat sowie Monats- und Jahresübersicht mit Formeln. Beleg-Nr. und Kunde stehen als Notiz an der Auftragszelle.
 - „Excel-Datei importieren“ liest so eine Datei ein. Einträge, die schon da sind, werden übersprungen.
 
+## Anmeldung
+
+Vor der Seite steht eine Anmeldung für eine Person, mit einem Benutzernamen und einem Passwort. Im Code steht nur ein PBKDF2-Hash (SHA-256, 600.000 Runden) der Zugangsdaten, nicht die Zugangsdaten selbst. Nach der Anmeldung bleibt man in diesem Tab angemeldet, mit „Auf diesem Gerät angemeldet bleiben“ 30 Tage lang auf dem Gerät. „Abmelden“ oben rechts beendet das.
+
+Das ist ein Sichtschutz, kein Tresor: Die Seite läuft komplett im Browser, und ihr Code ist öffentlich. Wer ihn liest, kann ein kurzes Passwort durchprobieren. Deshalb liegen die Einnahmen weiterhin nicht in diesem Repository.
+
 ## Wo die Daten liegen
 
 Die Einträge werden nur im Browser des jeweiligen Geräts gespeichert (localStorage). Nichts wird hochgeladen, auch nicht in dieses Repository.

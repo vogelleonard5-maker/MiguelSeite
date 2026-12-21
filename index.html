@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einnahmen erfassen</title>
-<meta name="claude:search" content="Eingabe-Assistent und Übersicht für eine Einnahmenliste im Aufbau einer Excel-Datei „Gewinn Backup“. Man wählt Co-Tasker, PayPal oder Wise und beantwortet wenige kurze Fragen, oder legt eine Co-Tasker-Gutschrift als PDF ab; Gebühr, USt. und Auszahlung werden ausgerechnet und die Einkunftsart vorgeschlagen. Daneben die Einträge nach Monaten, darunter Monats- und Jahresübersicht sowie Excel-Export und -Import. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent, ähnlich einem Kassenbuch.">
+<meta name="claude:search" content="Eingabe-Assistent und Übersicht für eine Einnahmenliste im Aufbau einer Excel-Datei „Gewinn Backup“, mit Anmeldung für eine Person. Man wählt Co-Tasker, PayPal oder Wise und beantwortet wenige kurze Fragen, oder legt eine Co-Tasker-Gutschrift als PDF ab; Gebühr, USt. und Auszahlung werden ausgerechnet und die Einkunftsart vorgeschlagen. Daneben die Einträge nach Monaten, darunter Monats- und Jahresübersicht sowie Excel-Export und -Import. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent, ähnlich einem Kassenbuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +44,10 @@ button,input,select{font:inherit}
 .top :focus-visible,.over>h2 :focus-visible{outline-color:#fff}
 
 /* Kopf */
-.top{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(20px,2.6vw,32px)}
+.top{padding-top:clamp(8px,1.4vw,18px);padding-bottom:clamp(20px,2.6vw,32px)}
+.acct{display:flex;justify-content:flex-end;margin-bottom:clamp(0px,.8vw,8px)}
+.out{background:none;border:0;color:var(--onm);font-weight:600;font-size:15px;min-height:40px;padding:6px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.out:hover{color:#fff;text-decoration-color:#fff}
 .tl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
 .st{margin:6px 0 0;color:var(--onm);font-size:15px}
 .st.warn{color:#ffc9b8}
@@ -89,8 +92,8 @@ button,input,select{font:inherit}
 .trail button:hover{border-color:var(--ink)}
 .lab{display:block;font:700 clamp(22px,2.4vw,28px)/1.15 var(--fd);margin:0 0 6px}
 .hint{color:var(--mute);margin:0 0 16px;max-width:60ch}
-input[type=text],input[type=date],input[type=search],select{font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px}
-input[type=text]:focus,input[type=date]:focus,input[type=search]:focus,select:focus{border-color:var(--ink)}
+input[type=text],input[type=password],input[type=date],input[type=search],select{font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px}
+input[type=text]:focus,input[type=password]:focus,input[type=date]:focus,input[type=search]:focus,select:focus{border-color:var(--ink)}
 input.big{font-size:22px;width:100%;max-width:520px;border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:8px 2px;background:transparent}
 input.big:focus{outline:none;border-bottom-color:var(--acc)}
 .dline{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
@@ -227,6 +230,18 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 .dfoot .sp{flex:1}
 @media(max-width:560px){.fg,.fg.m3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Anmeldung */
+.login{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding-block:40px}
+.login h1,.login .st{text-align:center}
+.login .st{margin:10px 0 24px}
+.lform{width:min(400px,100%);display:grid;gap:6px}
+.lform label{font-size:14px;color:var(--mute);font-weight:600}
+.lform input[type=text],.lform input[type=password]{width:100%;margin-bottom:10px}
+.lform .keep{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
+.lform .err{margin:0}
+.lform .btn{width:100%;margin-top:4px}
+
 #drop{position:fixed;inset:0;background:rgba(4,10,28,.74);display:grid;place-items:center;z-index:20;pointer-events:none;padding:16px}
 #drop div{border:3px dashed #fff;border-radius:22px;padding:40px 48px;color:#fff;font:700 clamp(22px,3vw,32px)/1.2 var(--fd);text-align:center;max-width:560px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 12px 10px 18px;font-weight:600;display:none;align-items:center;gap:14px;max-width:calc(100% - 32px);border-radius:14px;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -236,7 +251,23 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 </style>
 </head>
 <body>
+<section class="login in" id="login" aria-labelledby="lTitle" hidden>
+  <h1 id="lTitle">Einnahmen</h1>
+  <p class="st">Melde dich an, um deine Einnahmen zu sehen.</p>
+  <form class="panel lform" id="lform" novalidate>
+    <label for="l-user">Benutzername</label>
+    <input type="text" id="l-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <label for="l-pass">Passwort</label>
+    <input type="password" id="l-pass" name="password" autocomplete="current-password">
+    <label class="keep"><input type="checkbox" id="l-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn pri" type="submit" id="lGo">Anmelden</button>
+  </form>
+</section>
+
+<div id="app" hidden>
 <header class="top in">
+  <div class="acct"><button type="button" class="out" id="logout">Abmelden</button></div>
   <div class="tl">
     <div><h1>Einnahmen</h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
     <div class="years" id="years" role="group" aria-label="Jahr"></div>
@@ -289,6 +320,7 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
   <div class="panel"><div class="scroll"><table class="num" id="jtab"></table></div></div>
 </section>
 <footer class="in">Beleg-Nr. und Kunde aus Gutschriften stehen in der Excel-Datei als Notiz an der Auftragszelle.</footer>
+</div>
 
 <input type="file" id="file" class="sr" tabindex="-1" aria-hidden="true" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
 <input type="file" id="pdf" class="sr" tabindex="-1" aria-hidden="true" accept="application/pdf,.pdf" multiple>
@@ -369,6 +401,7 @@ const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'
 
 /* ---------- Daten, Prüfung, Vorschläge ---------- */
 let rows=[],mode='wait',db=null,dupes=new Map(),issueMap=new Map(),rate=0.17,model=null;
+let authed=false,started=false,hot0={};
 
 function issues(r,dup){
   if(r.geprueft)return[];
@@ -507,6 +540,7 @@ function summaryHtml(){
   return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${warn.length?`<div class="warnbox"><b>Bitte kurz prüfen:</b><ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}`;
 }
 function renderWiz(focus){
+  if(!authed)return;
   const i=si(),d=S.draft,k=S.kanal;
   $('wizTitle').textContent=S.src==='pdf'?'Gutschrift übernehmen':'Neuer Eintrag';
   $('wizSub').textContent=S.qn>1?`Gutschrift ${S.qn-S.queue.length} von ${S.qn}`:i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
@@ -633,8 +667,8 @@ $('dCalc').addEventListener('click',()=>{
   [['gebuehr',g],['ust',u],['cotasker',c]].forEach(([k,v])=>{$('e-'+k).value=fmtN(v);E.f[k]=fmtN(v)});
   keepDraft();
 });
-$('dform').addEventListener('submit',async e=>{
-  e.preventDefault();if(!E)return;
+async function saveDlg(){
+  if(!E||$('dSave').disabled)return;
   const f=E.f,err=t=>{$('dErr').textContent=t};
   EF.forEach(k=>f[k]=$('e-'+k).value.trim());
   if(!/^\d{4}-\d\d-\d\d$/.test(f.datum))return err('Bitte ein gültiges Datum wählen.');
@@ -650,7 +684,10 @@ $('dform').addEventListener('submit',async e=>{
   try{await putRow(JSON.parse(JSON.stringify(r)));closeDlg();V.flash=old.id;renderList();toast('Änderungen gespeichert','Rückgängig',()=>putRow(old).catch(()=>toast('Das hat nicht geklappt.')))}
   catch(_){err('Speichern hat nicht geklappt. Bitte noch einmal versuchen.')}
   finally{$('dSave').disabled=false}
-});
+}
+$('dform').addEventListener('submit',e=>{e.preventDefault();saveDlg()});
+$('dSave').addEventListener('click',e=>{e.preventDefault();saveDlg()});
+$('dform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='radio'){e.preventDefault();saveDlg()}});
 $('dDel').addEventListener('click',async()=>{
   const r=E&&rows.find(x=>x.id===E.id);if(!r)return closeDlg();
   try{await delRow(r.id);closeDlg();toast(`„${short(r.auftrag||'Eintrag',36)}“ gelöscht`,'Rückgängig',()=>putRow(r).catch(()=>toast('Wiederherstellen hat nicht geklappt.')))}
@@ -667,7 +704,7 @@ function years(){const s=new Set(rows.map(r=>(r.datum||'').slice(0,4)).filter(y=
 function sums(list){const o={Gewerbe:0,Freiberuflich:0,Privat:0};list.forEach(r=>{if(r.art in o)o[r.art]+=ein(r)});o.betr=o.Gewerbe+o.Freiberuflich;return o}
 let rt=0;
 function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();if(S.step==='fertig')renderWiz(false);dlgIssues()},40)}
-function renderAll(){renderStatus();renderYears();renderFigs();renderList();renderMonths();renderYearTable()}
+function renderAll(){if(!authed)return;renderStatus();renderYears();renderFigs();renderList();renderMonths();renderYearTable()}
 function renderStatus(){
   if(mode==='wait')return;
   const n=rows.length;
@@ -697,6 +734,7 @@ function itemHtml(r,m){
   return m==='pruef'?`<li class="pi">${btn}<button class="btn sm" type="button" data-ok="${esc(r.id)}">Passt so</button></li>`:`<li>${btn}</li>`;
 }
 function renderList(){
+  if(!authed)return;
   const{m,list,base}=listData(),pc=issueMap.size,el=$('rows');
   $('listTitle').textContent=m==='pruef'?'Zu prüfen':m==='q'?'Suche':`Einträge ${V.year}`;
   $('pruef').innerHTML=m==='pruef'?`<div class="pbar"><span>Tippe auf einen Eintrag, um ihn zu ändern, oder auf „Passt so“.</span><button class="btn sm" type="button" data-act="pruef">Alle Einträge zeigen</button></div>`
@@ -760,7 +798,7 @@ $('copy').addEventListener('click',async()=>{
   const tsv=list.map(r=>[fmtD(r.datum),String(r.auftrag||'').replace(/[\t\n\r]/g,' '),...NUMK.map(k=>fmtN(r[k])),r.art||''].join('\t')).join('\n');
   try{await navigator.clipboard.writeText(tsv);toast(`${list.length} Zeilen kopiert, jetzt in Excel einfügen`)}catch(_){toast('Kopieren wurde vom Browser blockiert.')}
 });
-addEventListener('claude:export',e=>e.detail?.setRows?.('#rows',rows.slice().sort(byDate).map(r=>({Datum:fmtD(r.datum),Auftrag:r.auftrag||'',Summe:fmtN(r.summe),Gebühr:fmtN(r.gebuehr),'Gebühr-USt.':fmtN(r.ust),'Co-Tasker':fmtN(r.cotasker),PayPal:fmtN(r.paypal),Wise:fmtN(r.wise),Einkunftsart:r.art||'','Beleg-Nr.':r.beleg||'',Kunde:r.kunde||''}))));
+addEventListener('claude:export',e=>authed&&e.detail?.setRows?.('#rows',rows.slice().sort(byDate).map(r=>({Datum:fmtD(r.datum),Auftrag:r.auftrag||'',Summe:fmtN(r.summe),Gebühr:fmtN(r.gebuehr),'Gebühr-USt.':fmtN(r.ust),'Co-Tasker':fmtN(r.cotasker),PayPal:fmtN(r.paypal),Wise:fmtN(r.wise),Einkunftsart:r.art||'','Beleg-Nr.':r.beleg||'',Kunde:r.kunde||''}))));
 
 /* ---------- Speicher ---------- */
 async function retry(fn){for(let i=0;;i++){try{return await fn()}catch(e){if(i<5&&(e?.code==='resource_exhausted'||e?.code==='unavailable')){await sleep(400*2**i+Math.random()*300);continue}throw e}}}
@@ -873,11 +911,11 @@ $('pdfBtn').addEventListener('click',()=>$('pdf').click());
 /* ---------- Ziehen und Ablegen ---------- */
 let dragN=0;
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
-addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();dragN++;$('drop').hidden=false});
-addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault()});
+addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();if(!authed)return;dragN++;$('drop').hidden=false});
+addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();if(!authed)e.dataTransfer.dropEffect='none'});
 addEventListener('dragleave',e=>{if(!hasFiles(e))return;dragN=Math.max(0,dragN-1);if(!dragN)$('drop').hidden=true});
 addEventListener('drop',e=>{
-  if(!hasFiles(e))return;e.preventDefault();dragN=0;$('drop').hidden=true;
+  if(!hasFiles(e))return;e.preventDefault();dragN=0;$('drop').hidden=true;if(!authed)return;
   const fs=[...e.dataTransfer.files],pdfs=fs.filter(isPdf),xl=fs.find(f=>/\.xlsx$/i.test(f.name));
   if(pdfs.length)handlePdfs(pdfs);else if(xl)handleXlsx(xl);else toast('Bitte eine Gutschrift-PDF oder eine Excel-Datei ablegen.');
 });
@@ -1036,10 +1074,101 @@ $('imp').addEventListener('click',async e=>{
 
 /* ---------- Hinweis-Leiste ---------- */
 function toast(t,btn,fn){
+  if(!authed)return;
   const e=$('toast'),b=$('toastBtn');$('toastText').textContent=t;
   if(btn){b.hidden=false;b.textContent=btn;b.onclick=()=>{e.classList.remove('on');fn()}}else{b.hidden=true;b.onclick=null}
   e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),btn?7000:3200);
 }
+
+/* ---------- Anmeldung ---------- */
+/* Ein Zugang für eine Person. Im Code steht nur ein PBKDF2-Hash (SHA-256) aus Benutzername und Passwort,
+   nicht die Zugangsdaten selbst. Das hält andere von der Seite fern, ist aber kein Tresor: Der Code ist
+   öffentlich lesbar, und ein kurzes Passwort lässt sich durchprobieren. */
+const AUTH={salt:'0TqBgH0393ajHtgtJmRVrA==',it:600000,hash:'howRlvB/mLuUHzyxte78FYSG5Ainp7GGC6rzpc+vDFo='};
+const LSA='einnahmen.auth',TAG=AUTH.hash.slice(0,12);
+const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* Falls der Browser kein crypto.subtle hat: dasselbe PBKDF2-HMAC-SHA256 in JavaScript */
+const K32=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const IV32=new Int32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+function blk(H,M,W){
+  for(let i=0;i<16;i++)W[i]=M[i];
+  for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16]|0}
+  let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(let i=0;i<64;i++){
+    const t=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&g)+K32[i]+W[i]|0,u=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;
+    h=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0;
+  }
+  H[0]=H[0]+a|0;H[1]=H[1]+b|0;H[2]=H[2]+c|0;H[3]=H[3]+d|0;H[4]=H[4]+e|0;H[5]=H[5]+f|0;H[6]=H[6]+g|0;H[7]=H[7]+h|0;
+}
+function sha(bytes,H0=IV32,pre=0){
+  const H=Int32Array.from(H0),W=new Int32Array(64),M=new Int32Array(16),n=bytes.length,L=(n+72)>>6<<6,buf=new Uint8Array(L),dv=new DataView(buf.buffer),bits=(n+pre)*8;
+  buf.set(bytes);buf[n]=128;dv.setUint32(L-8,Math.floor(bits/2**32));dv.setUint32(L-4,bits>>>0);
+  for(let o=0;o<L;o+=64){for(let i=0;i<16;i++)M[i]=dv.getInt32(o+i*4);blk(H,M,W)}
+  return H;
+}
+const w2b=H=>{const o=new Uint8Array(32),dv=new DataView(o.buffer);for(let i=0;i<8;i++)dv.setInt32(i*4,H[i]);return o};
+function pbkdf2js(pw,salt,it){
+  const kp=new Uint8Array(64),W=new Int32Array(64),M=new Int32Array(16),IS=Int32Array.from(IV32),OS=Int32Array.from(IV32),H=new Int32Array(8);
+  kp.set(pw.length>64?w2b(sha(pw)):pw);
+  const pad=(x,S)=>{const dv=new DataView(kp.map(v=>v^x).buffer);for(let i=0;i<16;i++)M[i]=dv.getInt32(i*4);blk(S,M,W)};
+  pad(0x36,IS);pad(0x5c,OS);
+  const s1=new Uint8Array(salt.length+4);s1.set(salt);s1[salt.length+3]=1;
+  const U=sha(w2b(sha(s1,IS,64)),OS,64),T=Int32Array.from(U);
+  for(let k=1;k<it;k++){
+    H.set(IS);M.set(U);M[8]=-2147483648;M.fill(0,9,15);M[15]=768;blk(H,M,W);
+    U.set(OS);M.set(H);blk(U,M,W);
+    for(let j=0;j<8;j++)T[j]^=U[j];
+  }
+  return w2b(T);
+}
+async function derive(u,p){
+  const pw=new TextEncoder().encode(u+'\n'+p),salt=unb64(AUTH.salt);
+  try{const k=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:AUTH.it,hash:'SHA-256'},k,256)))}
+  catch(_){await sleep(30);return b64(pbkdf2js(pw,salt,AUTH.it))}
+}
+const stores=()=>{const o=[];for(const f of[()=>sessionStorage,()=>localStorage])try{o.push(f())}catch(_){}return o};
+const tok=h=>JSON.stringify({h:TAG,exp:Date.now()+h*36e5});
+function hasTok(){return stores().some(s=>{try{const t=JSON.parse(s.getItem(LSA)||'null');return t?.h===TAG&&t.exp>Date.now()}catch(_){return false}})}
+function remember(keep){try{sessionStorage.setItem(LSA,tok(12))}catch(_){}if(keep)try{localStorage.setItem(LSA,tok(24*30))}catch(_){}}
+function forget(){stores().forEach(s=>{try{s.removeItem(LSA)}catch(_){}})}
+function showLogin(focus){
+  $('app').hidden=true;$('login').hidden=false;
+  if(focus)$('l-user').focus();
+}
+function unlock(){
+  authed=true;$('login').hidden=true;$('app').hidden=false;$('lErr').textContent='';scrollTo(0,0);
+  if(!started){started=true;start(hot0)}else{renderAll();renderWiz(false)}
+}
+function lock(){
+  forget();
+  if($('dlg').open)$('dlg').close();
+  pending=null;showImp('');
+  authed=false;
+  $('toast').classList.remove('on');$('drop').hidden=true;dragN=0;
+  $('status').textContent='Verbinde mit dem Speicher…';
+  ['wizSub','listSub','listTitle'].forEach(i=>$(i).textContent='');
+  ['years','figs','prog','trail','step','nav','pruef','chips','rows','mon','mtab','jtab'].forEach(i=>$(i).innerHTML='');
+  document.querySelectorAll('#dform input').forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''});
+  $('l-user').value='';$('l-pass').value='';$('l-keep').checked=false;$('lErr').textContent='';
+  showLogin(true);
+}
+let busy=false;
+async function login(){
+  if(busy)return;
+  const u=$('l-user').value.trim(),p=$('l-pass').value,err=$('lErr'),b=$('lGo');
+  if(!u||!p){err.textContent='Bitte Benutzername und Passwort eingeben.';$(u?'l-pass':'l-user').focus();return}
+  busy=true;b.disabled=true;b.textContent='Wird geprüft…';err.textContent='';
+  let ok=false;try{ok=await derive(u,p)===AUTH.hash}catch(x){console.error(x)}
+  busy=false;b.disabled=false;b.textContent='Anmelden';
+  if(!ok){err.textContent='Benutzername oder Passwort stimmt nicht.';$('l-pass').value='';$('l-pass').focus();return}
+  remember($('l-keep').checked);$('l-pass').value='';
+  unlock();
+}
+/* Klick und Enter direkt behandeln, damit es auch in Rahmen ohne Formular-Versand geht */
+$('lform').addEventListener('submit',e=>{e.preventDefault();login()});
+$('lGo').addEventListener('click',e=>{e.preventDefault();login()});
+$('lform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();login()}});
+$('logout').addEventListener('click',lock);
 
 /* ---------- Start ---------- */
 function start(d){
@@ -1052,8 +1181,9 @@ function start(d){
   renderWiz(false);renderAll();connect();
   if(st?.E?.id&&st.E.f){E=st.E;fillDlg();try{$('dlg').showModal()}catch(_){}}
 }
-window.claude?.hot?.snapshot?.(()=>{syncInput();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E}))});
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+function boot(d){hot0=d||{};if(hasTok())unlock();else showLogin(window.top===window)}
+window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;syncInput();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E}))});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
 </body>
