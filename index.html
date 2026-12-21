@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einnahmen erfassen</title>
-<meta name="claude:search" content="Kassenbuch für eine Person mit eigenem Zugang: Die erste Anmeldung legt Benutzername und Passwort fest. Einnahmen über Co-Tasker, PayPal oder Wise und Ausgaben werden Schritt für Schritt erfasst. Ein Ablagefeld liest Gutschriften, Rechnungen, Kassenbon-Fotos und Excel-Dateien und schlägt Einträge vor. Listen nach Monaten, Monats- und Jahresübersicht mit Gewinn, dazu ein Bereich für Ämter: Einnahmenüberschussrechnung fürs Finanzamt, Anlage EKS fürs Jobcenter über sechs Monate und zwölf Monate für andere Stellen, jeweils als Excel. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent.">
+<meta name="claude:search" content="Kassenbuch für eine Person. Einnahmen über Co-Tasker, PayPal oder Wise und Ausgaben werden Schritt für Schritt erfasst. Ein Ablagefeld liest Gutschriften, Rechnungen, Kassenbon-Fotos und Excel-Dateien und schlägt Einträge vor. Listen nach Monaten, Monats- und Jahresübersicht mit Gewinn, dazu ein Bereich für Ämter: Einnahmenüberschussrechnung fürs Finanzamt, Anlage EKS fürs Jobcenter über sechs Monate und zwölf Monate für andere Stellen, jeweils als Excel. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,9 +45,6 @@ button,input,select{font:inherit}
 
 /* Kopf */
 .top{padding-top:clamp(8px,1.4vw,18px);padding-bottom:clamp(20px,2.6vw,32px)}
-.acct{display:flex;justify-content:flex-end;gap:20px;margin-bottom:clamp(0px,.8vw,8px)}
-.out{background:none;border:0;color:var(--onm);font-weight:600;font-size:15px;min-height:40px;padding:6px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
-.out:hover{color:#fff;text-decoration-color:#fff}
 .tl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
 .st{margin:6px 0 0;color:var(--onm);font-size:15px}
 .st.warn{color:#ffc9b8}
@@ -230,24 +227,6 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 .dfoot .sp{flex:1}
 @media(max-width:560px){.fg,.fg.m3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Anmeldung */
-.login{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding-block:40px}
-.login h1,.login .st{text-align:center}
-.login .st{margin:10px 0 24px}
-.lform{width:min(400px,100%);display:grid;gap:6px}
-.lform label{font-size:14px;color:var(--mute);font-weight:600}
-.lform input[type=text],.lform input[type=password]{width:100%;margin-bottom:10px}
-.lform .keep{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
-.keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
-.lform .err{margin:0}
-.lform .btn{width:100%;margin-top:4px}
-.lform .lfg{justify-self:center;width:auto;font-size:15px;margin-top:2px}
-.lhelp{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}
-.lhelp p{margin:0}
-.lhelp .row{margin:10px 0 0}
-.lhelp .btn{width:auto;margin:0}
-.fhint{font-size:13px;color:var(--mute);margin:-6px 0 8px}
-#sNote{margin:8px 0 0}
 
 /* Bereiche */
 .tabbar{margin-bottom:clamp(18px,2.4vw,28px)}
@@ -287,7 +266,6 @@ dialog::backdrop{background:rgba(4,10,28,.62)}
 @media(max-width:560px){.fg .w2{grid-column:1/-1}}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font:700 17px var(--fd);padding:0;margin-bottom:10px}
-.dlg .keep{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer;margin-top:4px}
 .knote{margin:14px 0 0;max-width:80ch}
 
 /* Für Ämter */
@@ -366,7 +344,7 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
 @media print{
   :root{color-scheme:light;--on:#000;--onm:#333;--hot:#c90f55}
   body{background:#fff;color:#000;font-size:11pt}
-  .acct,.tabbar,.years,#toast,#drop,dialog,.noprint,.wz,.xl,.more,.tools,.chips,#pruef,#apruef,#login,.inbox{display:none!important}
+  .tabbar,.years,#toast,#drop,dialog,.noprint,.wz,.xl,.more,.tools,.chips,#pruef,#apruef,.inbox{display:none!important}
   .in{width:auto;padding-inline:0}
   .panel{box-shadow:none;border-radius:0;padding:0;background:#fff;color:#000}
   .scroll{overflow:visible;background:none!important}
@@ -383,39 +361,8 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
 </style>
 </head>
 <body>
-<section class="login in" id="login" aria-labelledby="lTitle" hidden>
-  <h1 id="lTitle">Einnahmen und Ausgaben</h1>
-  <p class="st" id="lSub">Melde dich an, um deine Einnahmen und Ausgaben zu sehen.</p>
-  <form class="panel lform" id="lform" novalidate>
-    <label for="l-user">Benutzername</label>
-    <input type="text" id="l-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-    <label for="l-pass">Passwort</label>
-    <input type="password" id="l-pass" name="password" autocomplete="current-password">
-    <label class="keep"><input type="checkbox" id="l-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
-    <p class="err" id="lErr" role="alert"></p>
-    <button class="btn pri" type="submit" id="lGo">Anmelden</button>
-    <button class="link lfg" type="button" id="lForgot" aria-expanded="false" aria-controls="lHelp">Zugang vergessen?</button>
-    <div class="lhelp" id="lHelp" hidden></div>
-  </form>
-  <form class="panel lform" id="sform" novalidate hidden>
-    <label for="s-user">Neuer Benutzername</label>
-    <input type="text" id="s-user" name="new-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-    <label for="s-pass">Neues Passwort</label>
-    <input type="password" id="s-pass" name="new-password" autocomplete="new-password" aria-describedby="sHint">
-    <p class="fhint" id="sHint">Mindestens 8 Zeichen. Gut merken lässt sich ein kurzer Satz.</p>
-    <label for="s-pass2">Passwort wiederholen</label>
-    <input type="password" id="s-pass2" name="new-password-2" autocomplete="new-password">
-    <label class="keep"><input type="checkbox" id="s-show"><span>Passwort anzeigen</span></label>
-    <label class="keep"><input type="checkbox" id="s-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
-    <p class="err" id="sErr" role="alert"></p>
-    <button class="btn pri" type="submit" id="sGo">Zugang speichern</button>
-    <p class="fhint" id="sNote"></p>
-  </form>
-</section>
-
-<div id="app" hidden>
+<div id="app">
 <header class="top in">
-  <div class="acct"><button type="button" class="out" id="zugang">Zugang ändern</button><button type="button" class="out" id="logout">Abmelden</button></div>
   <div class="tl">
     <div><h1>Einnahmen und Ausgaben</h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
     <div class="years" id="years" role="group" aria-label="Jahr"></div>
@@ -643,28 +590,6 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
   </form>
 </dialog>
 
-<dialog id="zdlg" aria-labelledby="zTitle">
-  <form class="dlg" id="zform" novalidate>
-    <div class="ph"><h2 id="zTitle">Zugang ändern</h2><button type="button" class="x" id="zClose" aria-label="Schließen">×</button></div>
-    <fieldset><legend>Bisheriger Zugang</legend>
-      <div class="fg two">
-        <label>Benutzername<input type="text" id="z-ou" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
-        <label>Passwort<input type="password" id="z-op" autocomplete="current-password"></label>
-      </div>
-    </fieldset>
-    <fieldset><legend>Neuer Zugang</legend>
-      <div class="fg two">
-        <label class="w">Benutzername<input type="text" id="z-nu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
-        <label>Neues Passwort<input type="password" id="z-np" autocomplete="new-password"></label>
-        <label>Wiederholen<input type="password" id="z-np2" autocomplete="new-password"></label>
-      </div>
-      <label class="keep"><input type="checkbox" id="z-show"><span>Passwörter anzeigen</span></label>
-    </fieldset>
-    <p class="mute small" id="zNote"></p>
-    <p class="err" id="zErr" role="alert"></p>
-    <div class="dfoot"><span class="sp"></span><button type="button" class="btn" id="zCancel">Abbrechen</button><button type="submit" class="btn pri" id="zSave">Zugang speichern</button></div>
-  </form>
-</dialog>
 <div id="drop" hidden><div>Loslassen: PDF, Foto oder Excel wird gelesen</div></div>
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 <script>
@@ -779,7 +704,7 @@ const canLS=(()=>{try{const k='einnahmen.probe';localStorage.setItem(k,'1');loca
 
 /* ---------- Daten, Prüfung, Vorschläge ---------- */
 let rows=[],ausg=[],aReady=false,mode='wait',db=null,dupes=new Map(),issueMap=new Map(),rate=0.17,model=null;
-let authed=false,started=false,hot0={};
+let started=false,hot0={};
 
 function issues(r,dup){
   if(r.geprueft)return[];
@@ -918,7 +843,7 @@ function summaryHtml(){
   return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${warn.length?`<div class="warnbox"><b>Bitte kurz prüfen:</b><ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}`;
 }
 function renderWiz(focus){
-  if(!authed)return;
+  if(!started)return;
   const i=si(),d=S.draft,k=S.kanal;
   $('wizTitle').textContent=S.src==='pdf'?'Gutschrift übernehmen':'Neuer Eintrag';
   $('wizSub').textContent=S.qn>1?`Gutschrift ${S.qn-S.queue.length} von ${S.qn}`:i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
@@ -1084,15 +1009,15 @@ function sums(list){const o={Gewerbe:0,Freiberuflich:0,Privat:0};list.forEach(r=
 const aSum=pre=>r2(ausg.filter(a=>a.datum?.startsWith(pre)).reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0));
 let rt=0;
 function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();if(S.step==='fertig')renderWiz(false);updAW();dlgIssues()},40)}
-function renderAll(){if(!authed)return;renderStatus();renderYears();renderFigs();renderTabs();renderPane()}
+function renderAll(){if(!started)return;renderStatus();renderYears();renderFigs();renderTabs();renderPane()}
 function renderPane(){
-  if(!authed)return;
+  if(!started)return;
   if(V.tab==='aus'){renderAList();renderKats()}
   else if(V.tab==='amt'){renderEuer();renderEks();renderNach()}
   else{renderList();renderMonths();renderYearTable()}
 }
 function renderStatus(){
-  if(mode==='wait')return;
+  if(mode==='wait'||dbLost)return;
   const n=rows.length,m=ausg.length;
   $('status').textContent=(mode==='db'?'Gespeichert in deinem Claude-Konto':canLS?'Gespeichert in diesem Browser auf diesem Gerät':'Nicht gespeichert: Dieser Browser lässt hier nichts speichern')+` · ${n.toLocaleString('de-DE')} ${n===1?'Eintrag':'Einträge'} · ${m.toLocaleString('de-DE')} ${m===1?'Ausgabe':'Ausgaben'}`;
   $('status').className='st'+(mode==='db'?'':' warn');
@@ -1121,7 +1046,7 @@ function itemHtml(r,m){
   return m==='pruef'?`<li class="pi">${btn}<button class="btn sm" type="button" data-ok="${esc(r.id)}">Passt so</button></li>`:`<li>${btn}</li>`;
 }
 function renderList(){
-  if(!authed)return;
+  if(!started)return;
   const{m,list,base}=listData(),pc=issueMap.size,el=$('rows');
   $('listTitle').textContent=m==='pruef'?'Zu prüfen':m==='q'?'Suche':`Einträge ${V.year}`;
   $('pruef').innerHTML=m==='pruef'?`<div class="pbar"><span>Tippe auf einen Eintrag, um ihn zu ändern, oder auf „Passt so“.</span><button class="btn sm" type="button" data-act="pruef">Alle Einträge zeigen</button></div>`
@@ -1168,7 +1093,7 @@ function renderYearTable(){
   setBars(tab);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.closest('#wiz')||b.closest('#awiz')||b.closest('dialog')||b.closest('#login'))return;
+  const b=e.target.closest('button');if(!b||b.closest('#wiz')||b.closest('#awiz')||b.closest('dialog'))return;
   const d=b.dataset;
   if(d.tab)return setTab(d.tab);
   if(d.year){V.year=d.year;V.mon='';V.all=false;V.aall=false;V.pruef=false;V.apruef=false;renderAll();keepDraft();return}
@@ -1198,7 +1123,7 @@ $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(tsv);toast(`${list.length} Zeilen kopiert, jetzt in Excel einfügen`)}catch(_){toast('Kopieren wurde vom Browser blockiert.')}
 });
 addEventListener('claude:export',e=>{
-  if(!authed)return;
+  if(!started)return;
   e.detail?.setRows?.('#rows',rows.slice().sort(byDate).map(r=>({Datum:fmtD(r.datum),Auftrag:r.auftrag||'',Summe:fmtN(r.summe),Gebühr:fmtN(r.gebuehr),'Gebühr-USt.':fmtN(r.ust),'Co-Tasker':fmtN(r.cotasker),PayPal:fmtN(r.paypal),Wise:fmtN(r.wise),Einkunftsart:r.art||'','Beleg-Nr.':r.beleg||'',Kunde:r.kunde||''})));
   e.detail?.setRows?.('#arows',ausg.slice().sort(byDate).map(a=>({Datum:fmtD(a.datum),Wofür:a.was||'',Kategorie:KATS[a.kat]?.[0]||'','Anlage EKS':KATS[a.kat]?.[2]||'',Tätigkeit:a.art||'',Betrag:fmtN(a.betrag),Kilometer:a.km==null?'':fmtKm(a.km),'Anteil betrieblich':a.kat==='fahrt'?'':fmtN0(a.anteil??100)+' %','Absetzbar Finanzamt':fmtN(absA(a,'fa')),'Absetzbar Jobcenter':fmtN(absA(a,'jc')),'Beleg-Nr.':a.beleg||''})));
 });
@@ -1251,7 +1176,7 @@ async function delMany(coll,ids){
   await Promise.all([work(),work(),work()]);
   return{ok,bad};
 }
-let dbP=null;
+let dbP=null,dbLost=false;
 const getDb=()=>dbP||(dbP=(async()=>{if(!window.claude?.use)return null;try{return(await Promise.race([window.claude.use('db'),sleep(15000).then(()=>null)]))||null}catch(_){return null}})());
 function readLocal(){
   try{rows=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(rows))rows=[]}catch(_){rows=[]}
@@ -1263,20 +1188,22 @@ async function connect(){
   if(!d)return useLocal();
   db=d;
   const t=setTimeout(()=>{$('status').textContent='Der Speicher antwortet noch nicht. Bitte kurz warten.';$('status').className='st warn'},10000);
-  const lost=()=>{clearTimeout(t);$('status').textContent='Verbindung zum Speicher verloren. Bitte die Seite neu öffnen.';$('status').className='st warn'};
+  const lost=()=>{clearTimeout(t);dbLost=true;$('status').textContent='Verbindung zum Speicher verloren. Bitte die Seite neu öffnen.';$('status').className='st warn'};
+  /* Ein leerer Stand aus dem Zwischenspeicher heißt nicht, dass nichts gespeichert ist: auf die Antwort warten */
   db.collection('eintraege').onSnapshot(snap=>{
-    if(!snap.metadata.fromCache)clearTimeout(t);
+    if(snap.metadata.fromCache&&!snap.docs.length&&mode==='wait')return;
+    if(!snap.metadata.fromCache){clearTimeout(t);dbLost=false}
     rows=snap.docs.map(s=>({...s.data(),id:s.id}));
     const was=mode;mode='db';changed();if(was==='wait'){renderWiz(false);renderAW(false)}
   },lost);
   db.collection('ausgaben').onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&!snap.docs.length&&!aReady)return;
     ausg=snap.docs.map(s=>({...s.data(),id:s.id}));
     const was=aReady;aReady=true;changed();if(!was)renderAW(false);
   },lost);
 }
-/* Andere Tabs im selben Browser: Zugang und Daten mitbekommen */
+/* Andere Tabs im selben Browser: Daten mitbekommen */
 addEventListener('storage',e=>{
-  if(e.key===LSZ||e.key===null)credFromLocal();
   if(mode==='local'&&(e.key===LS||e.key===LSX||e.key===null)){readLocal();changed()}
 });
 
@@ -1359,11 +1286,11 @@ $('pdfBtn').addEventListener('click',()=>$('pdf').click());
 /* ---------- Ziehen und Ablegen ---------- */
 let dragN=0;
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
-addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();if(!authed)return;dragN++;$('drop').hidden=false});
-addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();if(!authed)e.dataTransfer.dropEffect='none'});
+addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();if(!started)return;dragN++;$('drop').hidden=false});
+addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();if(!started)e.dataTransfer.dropEffect='none'});
 addEventListener('dragleave',e=>{if(!hasFiles(e))return;dragN=Math.max(0,dragN-1);if(!dragN)$('drop').hidden=true});
 addEventListener('drop',e=>{
-  if(!hasFiles(e))return;e.preventDefault();dragN=0;$('drop').hidden=true;if(!authed)return;
+  if(!hasFiles(e))return;e.preventDefault();dragN=0;$('drop').hidden=true;if(!started)return;
   takeFiles([...e.dataTransfer.files]);
 });
 
@@ -1934,12 +1861,12 @@ function aSummaryHtml(){
   return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([x,y])=>`<dt>${esc(x)}</dt><dd>${esc(y)}</dd>`).join('')}</dl><div class="fg one"><label for="a-beleg">Beleg-Nr. oder Notiz, optional<input type="text" id="a-beleg" value="${esc(d.beleg)}" autocomplete="off" placeholder="zum Beispiel Rechnung 2026-117"></label></div><div id="awarn">${aWarnHtml(a)}</div>`;
 }
 function updAW(){
-  if(AW.step!=='fertig'||!authed)return;
+  if(AW.step!=='fertig'||!started)return;
   const w=$('awarn');if(w)w.innerHTML=aWarnHtml(toA(AW.d,null));
   const b=$('asave');if(b)b.disabled=mode==='wait'||!aReady;
 }
 function renderAW(focus){
-  if(!authed)return;
+  if(!started)return;
   const i=ai(),d=AW.d,s=AW.step;
   $('awSub').textContent=i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
   $('aprog').innerHTML=ASTEPS.slice(0,5).map((x,j)=>`<i class="${j<i?'done':j===i?'cur':''}"></i>`).join('');
@@ -2028,7 +1955,7 @@ function aItemHtml(a,m){
   return pr?`<li class="pi">${btn}<button class="btn sm" type="button" data-aok="${esc(a.id)}">Passt so</button></li>`:`<li>${btn}</li>`;
 }
 function renderAList(){
-  if(!authed)return;
+  if(!started)return;
   const{m,list,base}=aListData(),el=$('arows'),pc=ausg.filter(a=>a.pruefen).length;
   $('alTitle').textContent=m==='pruef'?'Ausgaben zu prüfen':m==='q'?'Suche':`Ausgaben ${V.year}`;
   $('apruef').innerHTML=m==='pruef'?`<div class="pbar"><span>Tippe auf eine Ausgabe, um sie zu ändern, oder auf „Passt so“.</span><button class="btn sm" type="button" data-act="apruef">Alle Ausgaben zeigen</button></div>`
@@ -2054,7 +1981,7 @@ function renderAList(){
   el.innerHTML=h;
 }
 function renderKats(){
-  if(!authed)return;
+  if(!started)return;
   const y=V.year,tab=$('ktab'),list=ausg.filter(a=>a.datum?.startsWith(y)),W=['Gewerbe','Freiberuflich','Zusammen'];
   $('akTitle').textContent=`Ausgaben nach Kategorie ${y}`;
   const fee=r2(rows.filter(r=>r.datum?.startsWith(y)&&isBiz(r)).reduce((t,r)=>t+feeOf(r),0));
@@ -2159,7 +2086,7 @@ function euerModel(y){
     big:A.filter(a=>a.kat==='werkzeug'&&(Number(a.betrag)||0)>952).length,achk:A.filter(a=>a.pruefen&&AARTS.includes(a.art)).length};
 }
 function renderEuer(){
-  if(!authed)return;
+  if(!started)return;
   const M=euerModel(V.year),nc=4;
   $('euTitle').textContent=`Finanzamt: Einnahmen\u00ADüberschuss\u00ADrechnung ${M.y}`;
   $('euSub').textContent=mode==='wait'?'':`1. Januar bis 31. Dezember ${M.y}`;
@@ -2205,7 +2132,7 @@ function eksStart(){
   return{R,s};
 }
 function renderEks(){
-  if(!authed)return;
+  if(!started)return;
   const{R,s}=eksStart(),who=WHO.includes(V.ekArt)?V.ekArt:'Gewerbe',M=eksModel(s,who);
   $('ekFrom').innerHTML=R.slice().reverse().map(k=>`<option value="${k}">${esc(mLabel(k))} bis ${esc(mLabel(addM(k,5)))}${addM(k,5)>=curM()?' (läuft noch)':''}</option>`).join('');$('ekFrom').value=s;
   $('ekArt').innerHTML=WHO.map(w=>`<button type="button" data-ekart="${w}" aria-pressed="${who===w}">${w==='Zusammen'?'':`<i class="dot ${AC[w]}"></i>`}${whoLab(w)}</button>`).join('');
@@ -2249,7 +2176,7 @@ function nachModel(to){
   return{to,ms,per,tot};
 }
 function renderNach(){
-  if(!authed)return;
+  if(!started)return;
   const R=monthsRange();let to=V.naTo;if(!to||!R.includes(to)){to=addM(curM(),-1);if(!R.includes(to))to=R.at(-1)}
   $('naTo').innerHTML=R.slice().reverse().map(k=>`<option value="${k}">${esc(mLabel(k))}${k===curM()?' (läuft noch)':''}</option>`).join('');$('naTo').value=to;
   const M=nachModel(to);
@@ -2419,7 +2346,7 @@ const inMsg=(it,st,msg,extra)=>Object.assign(it,{st,msg},extra||{});
 const bump=it=>{it.v++;renderInq()};
 
 function takeFiles(files){
-  if(!authed)return;
+  if(!started)return;
   const fs=[...files].filter(Boolean);if(!fs.length)return;
   for(const f of fs.slice(0,30)){const it={id:'in'+(++inSeq),name:String(f.name||'Datei'),kind:inKind(f),st:'warte',v:0};INQ.push(it);inWait.push([it,f])}
   if(fs.length>30)toast('Höchstens 30 Dateien auf einmal. Den Rest bitte danach ablegen.');
@@ -2635,7 +2562,7 @@ function inLi(it){
 }
 function renderInq(){
   const box=$('inq'),ul=$('inList');if(!box||!ul)return;
-  if(!INQ.length||!authed){box.hidden=true;ul.innerHTML='';return}
+  if(!INQ.length||!started){box.hidden=true;ul.innerHTML='';return}
   box.hidden=false;
   const n=INQ.filter(x=>x.st==='vor').length,busy=INQ.filter(x=>x.st in IST).length,done=INQ.filter(x=>x.st==='info'||x.st==='fehler').length;
   $('inSub').textContent=[busy?`${busy} in Arbeit`:'',n?`${n} ${n===1?'Vorschlag':'Vorschläge'}`:''].filter(Boolean).join(' · ');
@@ -2725,7 +2652,7 @@ $('dzPick').addEventListener('click',()=>$('dzFile').click());
 $('dzFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';takeFiles(fs)});
 /* Bildschirmfoto oder Datei einfügen (Strg+V), wenn gerade kein Eingabefeld aktiv ist */
 addEventListener('paste',e=>{
-  if(!authed)return;const t=e.target;
+  if(!started)return;const t=e.target;
   if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
   const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();takeFiles(fs)}
 });
@@ -2737,271 +2664,18 @@ getSample().then(async S=>{
 
 /* ---------- Hinweis-Leiste ---------- */
 function toast(t,btn,fn){
-  if(!authed)return;
+  if(!started)return;
   const e=$('toast'),b=$('toastBtn');$('toastText').textContent=t;
   if(btn){b.hidden=false;b.textContent=btn;b.onclick=()=>{e.classList.remove('on');fn()}}else{b.hidden=true;b.onclick=null}
   e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),btn?7000:3200);
 }
 
-/* ---------- Anmeldung ---------- */
-/* Ein Zugang für eine Person. Gespeichert wird nur ein PBKDF2-Hash (SHA-256) aus Benutzername und Passwort,
-   nie die Zugangsdaten selbst. Bis ein eigener Zugang festgelegt ist, gilt der Start-Zugang, dessen Hash hier
-   steht. Wer sich damit anmeldet, muss zuerst einen eigenen Zugang festlegen; danach geht nur noch dieser.
-   In der Claude-Version liegt er im Konto und gilt auf allen Geräten, sonst in diesem Browser. Das hält andere
-   von der Seite fern, ist aber kein Tresor: Wer an das Gerät oder den Speicher kommt, kann die Daten lesen. */
-const DEF={salt:'0TqBgH0393ajHtgtJmRVrA==',it:600000,hash:'howRlvB/mLuUHzyxte78FYSG5Ainp7GGC6rzpc+vDFo='};
-const LSA='einnahmen.auth',LSZ='einnahmen.zugang',BAD={bad:true};
-let CRED=null,credMode='',credState='wait',credWait=[],credP=null,sessTag='',curUser='',keepOn=false,expectTag='',setupOk=false,busy=false,view='';
-const tagOf=c=>(c&&c!==BAD?c:DEF).hash.slice(0,12);
-const normU=s=>String(s??'').trim().normalize('NFC').toLowerCase();
-const normP=s=>String(s??'').normalize('NFC');
-const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-/* Falls der Browser kein crypto.subtle hat: dasselbe PBKDF2-HMAC-SHA256 in JavaScript */
-const K32=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
-const IV32=new Int32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
-function blk(H,M,W){
-  for(let i=0;i<16;i++)W[i]=M[i];
-  for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16]|0}
-  let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
-  for(let i=0;i<64;i++){
-    const t=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&g)+K32[i]+W[i]|0,u=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;
-    h=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0;
-  }
-  H[0]=H[0]+a|0;H[1]=H[1]+b|0;H[2]=H[2]+c|0;H[3]=H[3]+d|0;H[4]=H[4]+e|0;H[5]=H[5]+f|0;H[6]=H[6]+g|0;H[7]=H[7]+h|0;
-}
-function sha(bytes,H0=IV32,pre=0){
-  const H=Int32Array.from(H0),W=new Int32Array(64),M=new Int32Array(16),n=bytes.length,L=(n+72)>>6<<6,buf=new Uint8Array(L),dv=new DataView(buf.buffer),bits=(n+pre)*8;
-  buf.set(bytes);buf[n]=128;dv.setUint32(L-8,Math.floor(bits/2**32));dv.setUint32(L-4,bits>>>0);
-  for(let o=0;o<L;o+=64){for(let i=0;i<16;i++)M[i]=dv.getInt32(o+i*4);blk(H,M,W)}
-  return H;
-}
-const w2b=H=>{const o=new Uint8Array(32),dv=new DataView(o.buffer);for(let i=0;i<8;i++)dv.setInt32(i*4,H[i]);return o};
-function pbkdf2js(pw,salt,it){
-  const kp=new Uint8Array(64),W=new Int32Array(64),M=new Int32Array(16),IS=Int32Array.from(IV32),OS=Int32Array.from(IV32),H=new Int32Array(8);
-  kp.set(pw.length>64?w2b(sha(pw)):pw);
-  const pad=(x,S)=>{const dv=new DataView(kp.map(v=>v^x).buffer);for(let i=0;i<16;i++)M[i]=dv.getInt32(i*4);blk(S,M,W)};
-  pad(0x36,IS);pad(0x5c,OS);
-  const s1=new Uint8Array(salt.length+4);s1.set(salt);s1[salt.length+3]=1;
-  const U=sha(w2b(sha(s1,IS,64)),OS,64),T=Int32Array.from(U);
-  for(let k=1;k<it;k++){
-    H.set(IS);M.set(U);M[8]=-2147483648;M.fill(0,9,15);M[15]=768;blk(H,M,W);
-    U.set(OS);M.set(H);blk(U,M,W);
-    for(let j=0;j<8;j++)T[j]^=U[j];
-  }
-  return w2b(T);
-}
-async function derive(u,p,c){
-  const pw=new TextEncoder().encode(normU(u)+'\n'+normP(p)),salt=unb64(c.salt);
-  try{const k=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:c.it,hash:'SHA-256'},k,256)))}
-  catch(_){await sleep(30);return b64(pbkdf2js(pw,salt,c.it))}
-}
-function validCred(c){try{return!!c&&typeof c.hash==='string'&&unb64(c.hash).length===32&&typeof c.salt==='string'&&unb64(c.salt).length>=16&&Number.isInteger(c.it)&&c.it>=100000&&c.it<=10000000}catch(_){return false}}
-function credDone(st){if(credState==='wait'){credState=st;credWait.splice(0).forEach(f=>f())}}
-function applyCred(c){
-  CRED=c==null?null:validCred(c)?c:BAD;
-  credDone('ok');if(credState==='err')credState='ok';
-  if(authed&&(CRED===BAD||tagOf(CRED)!==sessTag&&tagOf(CRED)!==expectTag))lock(CRED?'Der Zugang wurde geändert. Bitte melde dich mit dem neuen Zugang an.':'Der Zugang wurde zurückgesetzt. Melde dich mit dem Start-Zugang an und lege einen neuen fest.');
-}
-function credFromLocal(){
-  if(credMode!=='local')return;
-  let s=null;try{s=localStorage.getItem(LSZ)}catch(_){}
-  let c=null;if(s){try{c=JSON.parse(s)}catch(_){c={}}}
-  applyCred(c);
-}
-function loadCred(){
-  return credP||(credP=(async()=>{
-    const d=await getDb();
-    credMode=d?'db':'local';
-    if(!d)return credFromLocal();
-    d.collection('einstellungen').onSnapshot(snap=>{
-      const doc=snap.docs.find(x=>x.id==='zugang');
-      if(!doc&&snap.metadata?.fromCache)return;
-      applyCred(doc?{...doc.data()}:null);
-    },e=>{console.error(e);credDone('err')});
-  })());
-}
-function credReady(ms){
-  if(credState!=='wait')return Promise.resolve(credState);
-  return new Promise(res=>{const t=setTimeout(()=>res(credState),ms);credWait.push(()=>{clearTimeout(t);res(credState)})});
-}
-const sStore=()=>{try{return sessionStorage}catch(_){return null}},lStore=()=>{try{return localStorage}catch(_){return null}};
-const tokOf=s=>{try{const t=JSON.parse(s?.getItem(LSA)||'null');return t&&typeof t.h==='string'&&t.exp>Date.now()?t.h:''}catch(_){return ''}};
-const tokTags=()=>({s:tokOf(sStore()),l:tokOf(lStore())});
-function remember(t,keep){
-  const v=h=>JSON.stringify({h:t,exp:Date.now()+h*36e5});
-  try{sStore()?.setItem(LSA,v(12))}catch(_){}
-  try{if(keep)lStore()?.setItem(LSA,v(24*30));else lStore()?.removeItem(LSA)}catch(_){}
-}
-function forget(){for(const s of[sStore(),lStore()])try{s?.removeItem(LSA)}catch(_){}}
-function hideHelp(){$('lHelp').hidden=true;$('lHelp').innerHTML='';$('lForgot').setAttribute('aria-expanded','false')}
-function loginView(v,msg){
-  view=v;$('app').hidden=true;$('login').hidden=false;
-  $('lform').hidden=v!=='login';$('sform').hidden=v!=='setup';
-  $('lTitle').textContent=v==='setup'?'Eigener Zugang':'Einnahmen und Ausgaben';
-  $('lSub').textContent=v==='wait'?'Einen Moment…':v==='setup'?'Damit nur du an deine Zahlen kommst, lege jetzt deinen eigenen Benutzernamen und ein Passwort fest. Danach funktioniert der Start-Zugang nicht mehr.':'Melde dich an, um deine Einnahmen und Ausgaben zu sehen.';
-  if(v==='login'){$('lErr').textContent=msg||'';hideHelp()}
-  if(v==='setup'){$('sErr').textContent='';$('sNote').textContent=credMode==='db'?'Der Zugang gilt überall, wo du diese Seite mit deinem Claude-Konto öffnest.':'Der Zugang gilt für diese Seite in diesem Browser, genau wie deine Einträge. Auf einem anderen Gerät legst du beim ersten Mal dort einen eigenen fest.'}
-}
-function showLogin(focus,msg){loginView('login',msg);if(focus)$('l-user').focus()}
-function showSetup(){setupOk=true;loginView('setup');$('s-keep').checked=keepOn;$('s-show').checked=false;showPw('s',false);$('s-user').focus()}
-function showPw(p,on){(p==='s'?['s-pass','s-pass2']:['z-op','z-np','z-np2']).forEach(i=>{$(i).type=on?'text':'password'})}
-function decide(){
-  if(authed||view==='setup')return;
-  const t=tokTags();
-  if(credState==='ok'&&CRED!==BAD){
-    const tag=tagOf(CRED),has=t.s===tag||t.l===tag;
-    if(has&&CRED){keepOn=t.l===tag;sessTag=tag;remember(tag,keepOn);return unlock()}
-    if(has&&!CRED){keepOn=t.l===tag;return showSetup()}
-  }
-  if(view!=='login')showLogin(window.top===window);
-}
-function unlock(){
-  authed=true;setupOk=false;view='app';$('login').hidden=true;$('app').hidden=false;$('lErr').textContent='';scrollTo(0,0);
-  if(!started){started=true;start(hot0)}else{if(mode==='local'){readLocal();analyse()}renderAll();renderWiz(false);renderAW(false)}
-}
-function lock(msg){
-  forget();
-  for(const d of['dlg','adlg','zdlg'])if($(d).open)$(d).close();
-  pending=null;showImp('');pendingA=null;showAImp('');
-  authed=false;sessTag='';curUser='';setupOk=false;busy=false;
-  INQ=[];inWait.length=0;renderInq();
-  $('toast').classList.remove('on');$('drop').hidden=true;dragN=0;
-  $('status').textContent='Verbinde mit dem Speicher…';
-  ['wizSub','listSub','listTitle','awSub','alSub','alTitle','euSub','ekSub','naSub','knote'].forEach(i=>$(i).textContent='');
-  ['years','figs','prog','trail','step','nav','pruef','chips','rows','mon','mtab','jtab','aprog','atrail','astep','anav','achips','apruef','arows','inList','akat','ktab','eutab','euNotes','ektab','ekNotes','ekDet','ekFrom','ekArt','natab','naNotes','naTo','x-kat'].forEach(i=>$(i).innerHTML='');
-  document.querySelectorAll('#dform input,#aform input,#zform input,#sform input').forEach(x=>{if(x.type==='radio'||x.type==='checkbox')x.checked=false;else x.value=''});
-  $('l-user').value='';$('l-pass').value='';$('l-keep').checked=false;
-  for(const b of[$('lGo'),$('sGo'),$('zSave')])b.disabled=false;
-  $('lGo').textContent='Anmelden';$('sGo').textContent='Zugang speichern';$('zSave').textContent='Zugang speichern';
-  showLogin(true,typeof msg==='string'?msg:'');
-}
-async function login(){
-  if(busy)return;
-  const u=$('l-user').value,p=$('l-pass').value,err=$('lErr'),b=$('lGo');
-  if(!normU(u)||!p){err.textContent='Bitte Benutzername und Passwort eingeben.';$(normU(u)?'l-pass':'l-user').focus();return}
-  busy=true;b.disabled=true;b.textContent='Wird geprüft…';err.textContent='';
-  let ok=false,c=null,st='';
-  try{
-    if(credState==='err'){credP=null;credState='wait'}
-    await loadCred();st=await credReady(15000);
-    if(st==='ok'&&CRED!==BAD){c=CRED||DEF;ok=await derive(u,p,c)===c.hash&&(CRED||DEF)===c}
-  }catch(x){console.error(x)}
-  busy=false;b.disabled=false;b.textContent='Anmelden';
-  if(st!=='ok'){err.textContent=st==='wait'?'Der Speicher antwortet gerade nicht. Bitte gleich noch einmal versuchen.':'Der Zugang konnte nicht geladen werden. Bitte die Seite neu öffnen.';return}
-  if(CRED===BAD){err.textContent='Der gespeicherte Zugang ist beschädigt. Tipp auf „Zugang vergessen?“.';return}
-  if(!ok){err.textContent='Benutzername oder Passwort stimmt nicht.';$('l-pass').value='';$('l-pass').focus();return}
-  curUser=normU(u);keepOn=$('l-keep').checked;$('l-pass').value='';
-  if(c===DEF)return showSetup();
-  sessTag=tagOf(c);remember(sessTag,keepOn);unlock();
-}
-const WEAK=new Set(['12345678','123456789','1234567890','87654321','11111111','00000000','passwort','password','passwort1','password1','qwertz12','qwertzui','qwertyui','abcdefgh','iloveyou','einnahmen','ausgaben']);
-function checkNew(u,p,p2,setup){
-  const nu=normU(u),np=normP(p);
-  if(nu.length<3)return['user','Der Benutzername braucht mindestens 3 Zeichen.'];
-  if(setup&&curUser&&nu===curUser)return['user','Bitte einen neuen Benutzernamen wählen, nicht den vom Start-Zugang.'];
-  if(p.length<8)return['pass','Das Passwort braucht mindestens 8 Zeichen.'];
-  if(WEAK.has(np.toLowerCase())||/^(.)\1+$/.test(p))return['pass','Dieses Passwort ist zu leicht zu erraten. Bitte ein anderes nehmen.'];
-  if(np.toLowerCase()===nu)return['pass','Passwort und Benutzername dürfen nicht gleich sein.'];
-  if(p!==p2)return['pass2','Die beiden Passwörter sind nicht gleich.'];
-  return null;
-}
-async function makeCred(u,p){const c={v:1,salt:b64(crypto.getRandomValues(new Uint8Array(16))),it:600000};c.hash=await derive(u,p,c);c.set=new Date().toISOString();return c}
-async function storeCred(c){
-  expectTag=tagOf(c);
-  try{
-    if(credMode==='db'){const d=await getDb();if(!d)throw new Error('db');await retry(()=>d.doc('einstellungen/zugang').set(c))}
-    else if(canLS)localStorage.setItem(LSZ,JSON.stringify(c));
-    CRED=c;sessTag=tagOf(c);
-  }finally{expectTag=''}
-}
-async function saveSetup(){
-  if(busy)return;
-  const err=$('sErr'),b=$('sGo');
-  if(!setupOk)return showLogin(true);
-  const e=checkNew($('s-user').value,$('s-pass').value,$('s-pass2').value,true);
-  if(e){err.textContent=e[1];$({user:'s-user',pass:'s-pass',pass2:'s-pass2'}[e[0]]).focus();return}
-  busy=true;b.disabled=true;b.textContent='Wird gespeichert…';err.textContent='';
-  try{
-    await credReady(15000);
-    if(CRED){setupOk=false;view='';busy=false;return showLogin(true,'Inzwischen wurde schon ein eigener Zugang festgelegt. Bitte melde dich damit an.')}
-    const c=await makeCred($('s-user').value,$('s-pass').value);
-    await storeCred(c);
-    curUser=normU($('s-user').value);keepOn=$('s-keep').checked;remember(sessTag,keepOn);
-    $('s-pass').value='';$('s-pass2').value='';
-    busy=false;unlock();toast(credMode==='local'&&!canLS?'Dieser Browser lässt hier nichts speichern. Zugang und Einträge gelten nur, solange die Seite offen ist.':'Dein Zugang ist gespeichert. Der Start-Zugang funktioniert jetzt nicht mehr.');
-  }catch(x){console.error(x);err.textContent=credMode==='local'?'Dieser Browser lässt hier nichts speichern. Bitte einen anderen Browser nehmen.':'Speichern hat nicht geklappt. Bitte noch einmal versuchen.'}
-  finally{busy=false;b.disabled=false;b.textContent='Zugang speichern'}
-}
-function openZ(){
-  if(!authed)return;
-  ['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''});
-  $('z-ou').value=curUser;$('z-nu').value=curUser;$('z-show').checked=false;showPw('z',false);$('zErr').textContent='';
-  $('zNote').textContent=credMode==='db'?'Der neue Zugang gilt sofort auf allen Geräten. Wo die Seite sonst noch offen ist, meldest du dich neu an.':'Der neue Zugang gilt für diese Seite in diesem Browser.';
-  $('zdlg').showModal();$(curUser?'z-op':'z-ou').focus();
-}
-async function saveZ(){
-  if(busy||!authed)return;
-  const err=t=>{$('zErr').textContent=t},b=$('zSave');
-  const ou=$('z-ou').value,op=$('z-op').value,nu=$('z-nu').value,np=$('z-np').value;
-  if(!normU(ou)||!op){err('Bitte zuerst deinen bisherigen Benutzernamen und dein Passwort eingeben.');$(normU(ou)?'z-op':'z-ou').focus();return}
-  const e=checkNew(nu,np,$('z-np2').value,false);
-  if(e){err(e[1]);$({user:'z-nu',pass:'z-np',pass2:'z-np2'}[e[0]]).focus();return}
-  const c=CRED;if(!c||c===BAD){err('Bitte melde dich neu an.');return}
-  busy=true;b.disabled=true;b.textContent='Wird geprüft…';err('');
-  let clear=true;
-  try{
-    if(await derive(ou,op,c)!==c.hash){err('Der bisherige Benutzername oder das Passwort stimmt nicht.');$('z-op').value='';$('z-op').focus();clear=false;return}
-    if(normU(nu)===normU(ou)&&normP(np)===normP(op)){err('Der neue Zugang ist derselbe wie der bisherige.');return}
-    if(CRED!==c){err('Der Zugang wurde inzwischen geändert. Bitte melde dich neu an.');return}
-    b.textContent='Wird gespeichert…';
-    await storeCred(await makeCred(nu,np));
-    curUser=normU(nu);remember(sessTag,keepOn);
-    $('zdlg').close();toast('Neuer Zugang gespeichert');
-  }catch(x){console.error(x);err('Speichern hat nicht geklappt. Bitte noch einmal versuchen.')}
-  finally{busy=false;b.disabled=false;b.textContent='Zugang speichern';if(clear)['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''})}
-}
-function resetLocal(){
-  if(credMode!=='local')return;
-  for(const k of[LS,LSX,LSD,LSZ,LSA])try{localStorage.removeItem(k)}catch(_){}
-  forget();rows=[];ausg=[];S=fresh();AW=afresh();E=null;AE=null;V={...V,q:'',aq:'',pruef:false,apruef:false,flash:''};INQ=[];inWait.length=0;renderInq();
-  credFromLocal();
-  showLogin(true,'Auf diesem Gerät ist jetzt alles gelöscht. Melde dich mit dem Start-Zugang an und lege einen neuen fest.');
-}
-$('lForgot').addEventListener('click',async()=>{
-  if(!$('lHelp').hidden)return hideHelp();
-  await loadCred();
-  $('lHelp').innerHTML=credMode==='db'?'<p>Bitte Claude, deinen Zugang zurückzusetzen. Deine Einträge und Ausgaben bleiben dabei erhalten. Danach meldest du dich mit dem Start-Zugang an und legst einen neuen fest.</p>'
-    :'<p>Ohne Zugang geht es nur, wenn du auf diesem Gerät neu anfängst. Dabei werden der Zugang und alle Einträge und Ausgaben in diesem Browser gelöscht. Mit einer Excel-Sicherung holst du sie danach zurück.</p><div class="row"><button class="btn danger sm" type="button" id="lReset">Alles löschen und neu anfangen</button><button class="btn sm" type="button" id="lHelpNo">Abbrechen</button></div>';
-  $('lHelp').hidden=false;$('lForgot').setAttribute('aria-expanded','true');
-});
-$('lHelp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();if(b.id==='lHelpNo')return hideHelp();if(b.id==='lReset')resetLocal()});
-/* Klick und Enter direkt behandeln, damit es auch in Rahmen ohne Formular-Versand geht */
-$('lform').addEventListener('submit',e=>{e.preventDefault();login()});
-$('lGo').addEventListener('click',e=>{e.preventDefault();login()});
-$('lform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();login()}});
-$('sform').addEventListener('submit',e=>{e.preventDefault();saveSetup()});
-$('sGo').addEventListener('click',e=>{e.preventDefault();saveSetup()});
-$('sform').addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;
-  e.preventDefault();const nx={'s-user':'s-pass','s-pass':'s-pass2'}[e.target.id];
-  if(nx&&!$(nx).value)$(nx).focus();else saveSetup();
-});
-$('s-show').addEventListener('change',e=>showPw('s',e.target.checked));
-$('z-show').addEventListener('change',e=>showPw('z',e.target.checked));
-$('logout').addEventListener('click',()=>lock());
-$('zugang').addEventListener('click',openZ);
-$('zform').addEventListener('submit',e=>{e.preventDefault();saveZ()});
-$('zSave').addEventListener('click',e=>{e.preventDefault();saveZ()});
-$('zform').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();saveZ()}});
-$('zClose').addEventListener('click',()=>$('zdlg').close());
-$('zCancel').addEventListener('click',()=>$('zdlg').close());
-$('zdlg').addEventListener('click',e=>{if(e.target===$('zdlg'))$('zdlg').close()});
-$('zdlg').addEventListener('close',()=>{['z-op','z-np','z-np2'].forEach(i=>{$(i).value=''});$('zErr').textContent=''});
-
+/* ---------- Start ohne Anmeldung ---------- */
+/* Die Anmeldung ist seit 21.12.2026 auf Wunsch wieder entfernt: Die Seite startet direkt. */
 /* ---------- Bereiche ---------- */
 const TABS=['ein','aus','amt'];
 function renderTabs(){TABS.forEach(t=>{const b=$('t-'+t),on=V.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('p-'+t).hidden=!on})}
-function setTab(t,focus){if(!TABS.includes(t))return;if(V.tab!==t){V.tab=t;renderTabs();if(authed)renderPane();keepDraft()}if(focus)$('t-'+t).focus()}
+function setTab(t,focus){if(!TABS.includes(t))return;if(V.tab!==t){V.tab=t;renderTabs();if(started)renderPane();keepDraft()}if(focus)$('t-'+t).focus()}
 $('tabs').addEventListener('keydown',e=>{
   const i=TABS.indexOf(V.tab);let j=-1;
   if(e.key==='ArrowRight')j=(i+1)%TABS.length;else if(e.key==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TABS.length-1;
@@ -3025,10 +2699,8 @@ function start(d){
   else if(st?.AE?.id&&st.AE.f){AE=st.AE;fillADlg();try{$('adlg').showModal()}catch(_){}}
 }
 function boot(d){
-  hot0=d||{};
-  const t=tokTags();
-  if(t.s||t.l)loginView('wait');else showLogin(window.top===window);
-  loadCred().then(()=>credReady(15000)).then(decide,decide);
+  if(started)return;
+  hot0=d||{};started=true;start(hot0);
 }
 window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;syncInput();aSync();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E,AW,AE}))});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});

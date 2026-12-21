@@ -52,19 +52,10 @@ Kassenbuch für eine Person, aufgebaut wie die Excel-Datei „Gewinn Backup“: 
 
 Die Übersichten sind eine Hilfe zum Ausfüllen. Vor dem Abgeben die Zahlen prüfen, im Zweifel mit einer Steuerberatung.
 
-## Anmeldung
-
-Vor der Seite steht eine Anmeldung für eine Person. Bei der ersten Anmeldung mit dem Start-Zugang verlangt die Seite einen eigenen Benutzernamen und ein eigenes Passwort (mindestens 8 Zeichen). Danach funktioniert nur noch dieser Zugang, der Start-Zugang nicht mehr. Ändern geht oben rechts unter „Zugang ändern“.
-
-Gespeichert wird nur ein PBKDF2-Hash (SHA-256, 600.000 Runden), nie Benutzername oder Passwort selbst. Nach der Anmeldung bleibt man in diesem Tab angemeldet, mit „Auf diesem Gerät angemeldet bleiben“ 30 Tage lang. „Abmelden“ beendet das.
-
-Auf dieser GitHub-Seite gilt der Zugang je Browser und Gerät, genau wie die Daten: Auf einem anderen Gerät legt man beim ersten Mal dort einen Zugang fest. „Zugang vergessen?“ setzt den Browser zurück und löscht dabei Zugang und Daten auf diesem Gerät. Mit der Excel-Sicherung kommen die Daten zurück.
-
-Das ist ein Sichtschutz, kein Tresor: Die Seite läuft komplett im Browser, und die Daten im Browser sind nicht verschlüsselt.
-
 ## Wo die Daten liegen
 
 Einnahmen und Ausgaben werden nur im Browser des jeweiligen Geräts gespeichert (localStorage). Nichts wird hochgeladen, auch nicht in dieses Repository.
+Eine Anmeldung gibt es zurzeit nicht. Fremde sehen auf dieser Seite trotzdem nichts von dir, weil die Daten nur in deinem Browser liegen. Wer an deinem Gerät sitzt, sieht sie aber.
 Auf einem neuen Gerät die Excel-Datei einmal importieren. Die heruntergeladene Excel-Datei ist die Sicherung.
 Belege im Ablagefeld liest die Seite im Browser. Die Dateien werden weder hochgeladen noch gespeichert, nur die eingetragenen Werte und der Dateiname als Notiz.
 
