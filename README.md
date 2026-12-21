@@ -4,6 +4,14 @@ Kassenbuch für eine Person, aufgebaut wie die Excel-Datei „Gewinn Backup“: 
 
 ## Was die Seite macht
 
+**Belege ablegen**
+
+- Oben auf der Seite ist ein Ablagefeld. PDFs, Fotos von Kassenbons und Excel-Dateien hineinziehen, auswählen oder mit Strg+V einfügen, bis zu 30 auf einmal.
+- Die Seite liest daraus Datum, Betrag, Firma, Beleg-Nr. und Kategorie und zeigt einen Vorschlag. Den prüfst du kurz und trägst ihn mit einem Klick ein, einzeln oder alle auf einmal.
+- Co-Tasker-Gutschriften werden genau erkannt und bei den Einnahmen eingetragen. Bei anderen Rechnungen als PDF sucht die Seite selbst nach Rechnungsdatum, Gesamtbetrag und Rechnungsnummer. Fotos und eingescannte PDFs liest nur die Claude-Version: Dort liest Claude die Belege, nachdem du einmal zugestimmt hast.
+- Excel-Dateien landen automatisch bei Einnahmen oder Ausgaben, je nachdem, was drinsteht.
+- Was schon eingetragen ist, wird erkannt und nicht doppelt übernommen. Trägst du alle auf einmal ein, werden unsichere Vorschläge zum Prüfen markiert.
+
 **Einnahmen**
 
 - Fragt zuerst, wie bezahlt wurde (Co-Tasker, PayPal oder Wise), danach nur noch, was dazu passt: Datum, Auftrag, Betrag und Einkunftsart (Privat, Freiberuflich, Gewerbe).
@@ -16,14 +24,16 @@ Kassenbuch für eine Person, aufgebaut wie die Excel-Datei „Gewinn Backup“: 
 **Ausgaben**
 
 - Fragt Schritt für Schritt Datum, wofür, Kategorie, Betrag und Tätigkeit (Gewerbe, Freiberuflich oder beides je zur Hälfte). Beleg-Nr. oder Notiz sind freiwillig.
-- Die Kategorien folgen den Zeilen der Anlage EKS (zum Beispiel B1 Material, B6.5 Fahrten mit dem eigenen Auto, B11 Telefon). Fahrten werden in Kilometern erfasst, beim Handy und anderen gemischt genutzten Dingen gibt es einen betrieblichen Anteil in Prozent.
-- „Ausgaben aus Excel importieren“ liest eine Tabelle mit mindestens Datum und Betrag ein. Spalten wie Wofür, Kategorie, Tätigkeit, Kilometer, Anteil und Beleg-Nr. werden erkannt, Summenzeilen und Einnahmen-Blätter übersprungen, schon vorhandene Ausgaben nicht doppelt übernommen. Eine passende Vorlage mit Auswahllisten gibt es zum Herunterladen.
+- Die Kategorien folgen den Zeilen der Anlage EKS (zum Beispiel B1 Material, B6.5 Fahrten mit dem eigenen Auto, B11 Telefon, B14.1 Reparaturen, B14.4 Entsorgung, B14.5 Arbeitskleidung und Helfer). Fahrten werden in Kilometern erfasst, beim Handy und anderen gemischt genutzten Dingen gibt es einen betrieblichen Anteil in Prozent.
+- „Ausgaben aus Excel importieren“ liest eine Tabelle mit mindestens Datum und Betrag ein. Spalten wie Wofür, Kategorie, Tätigkeit, Kilometer, Anteil und Beleg-Nr. werden erkannt, Summenzeilen und Einnahmen-Blätter übersprungen, schon vorhandene Ausgaben nicht doppelt übernommen. Spalten wie Brutto, Netto, Kostenart und Hinweis werden ebenfalls erkannt; gibt es eine Brutto-Spalte, zählt nur diese. Zeilen ohne Datum oder Betrag werden übersprungen und nach dem Einlesen aufgelistet. Auch Excel-Dateien aus Buchhaltungsprogrammen, die etwas anders gespeichert sind, lassen sich lesen. Eine passende Vorlage mit Auswahllisten gibt es zum Herunterladen.
+- Erstattungen mit Minus eintragen (zum Beispiel -12,90), sie verringern die Ausgaben.
+- Ausgaben, bei denen etwas offen ist (zum Beispiel Tätigkeit in der Datei ungeklärt oder Kategorie unklar), sind mit „prüfen“ markiert. „Anzeigen“ zeigt nur diese, „Passt so“ oder Speichern im Dialog nimmt die Markierung weg. Bis dahin zählt eine ungeklärte Tätigkeit je zur Hälfte für Gewerbe und freiberuflich.
 - Liste nach Monaten mit Suche, Filter nach Tätigkeit und Kategorie, Bearbeiten und Löschen mit Rückgängig, dazu eine Übersicht nach Kategorien.
 
 **Für Ämter**
 
 - Finanzamt: Einnahmenüberschussrechnung für ein Jahr, getrennt nach Gewerbe (Anlage G) und freiberuflich (Anlage S).
-- Jobcenter: Anlage EKS für sechs Monate mit den Zeilen des Formulars (A1, B1 bis B14.5), Summe, Monatsdurchschnitt und Einzelaufstellung je Monat. Gewerbe, freiberuflich oder beides zusammen.
+- Jobcenter: Anlage EKS für sechs Monate mit den Zeilen des Formulars (A1, B1 bis B14.5), Summe, Monatsdurchschnitt und Einzelaufstellung je Monat. Gewerbe, freiberuflich oder beides zusammen. Arbeitskleidung, Helfer, Co-Tasker-Gebühren und Sonstiges stehen zusammen in B14.5.
 - Andere Stellen (Krankenkasse, Wohngeld, Kita, Bank): Einkommen der letzten 12 Monate.
 - Jede Übersicht als Excel-Datei mit Formeln und zum Drucken.
 
@@ -56,13 +66,14 @@ Das ist ein Sichtschutz, kein Tresor: Die Seite läuft komplett im Browser, und 
 
 Einnahmen und Ausgaben werden nur im Browser des jeweiligen Geräts gespeichert (localStorage). Nichts wird hochgeladen, auch nicht in dieses Repository.
 Auf einem neuen Gerät die Excel-Datei einmal importieren. Die heruntergeladene Excel-Datei ist die Sicherung.
+Belege im Ablagefeld liest die Seite im Browser. Die Dateien werden weder hochgeladen noch gespeichert, nur die eingetragenen Werte und der Dateiname als Notiz.
 
 ## Technik
 
 Eine einzelne Datei `index.html`, ohne Build-Schritt. Die Bibliotheken werden erst geladen, wenn sie gebraucht werden, zuerst von jsDelivr (mit Integritätsprüfung), sonst aus den lokalen Kopien:
 
 - ExcelJS 4.4.0 für Excel (`exceljs.min.js`, MIT-Lizenz, siehe `exceljs-LICENSE.txt`)
-- PDF.js 3.11.174 für Gutschriften (`pdf.min.js` und `pdf.worker.min.js`, Apache-2.0-Lizenz, siehe `pdfjs-LICENSE.txt`)
+- PDF.js 3.11.174 für Gutschriften und Rechnungen (`pdf.min.js` und `pdf.worker.min.js`, Apache-2.0-Lizenz, siehe `pdfjs-LICENSE.txt`)
 
 ## Veröffentlichen
 
