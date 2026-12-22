@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einnahmen erfassen</title>
-<meta name="claude:search" content="Kassenbuch für eine Person. Einnahmen über Co-Tasker, PayPal oder Wise und Ausgaben werden Schritt für Schritt erfasst. Ein Ablagefeld liest Gutschriften, Rechnungen, Kassenbon-Fotos und Excel-Dateien und schlägt Einträge vor. Listen nach Monaten, Monats- und Jahresübersicht mit Gewinn, dazu ein Bereich für Ämter: Einnahmenüberschussrechnung fürs Finanzamt, Anlage EKS fürs Jobcenter über sechs Monate und zwölf Monate für andere Stellen, jeweils als Excel. Dunkelblauer Grund mit weißen Karten und Magenta als Akzent.">
+<meta name="claude:search" content="Kassenbuch, Version 2.0.0.1, mit Registrieren und Anmelden. Belege werden nur noch abgelegt: Ein Ablagefeld liest Co-Tasker-Gutschriften, Rechnungen, Kassenbon-Fotos und Excel-Dateien und schlägt Einnahmen und Ausgaben vor. Die Startseite zeigt Monatsdurchschnitt, Vorjahresvergleich, Einnahmen nach Zahlungsweg, größte Aufträge, Ausgaben nach Kategorie, offene Prüfungen und die letzten Einträge, dazu Monats- und Jahrestabelle. Bereich für Ämter mit EÜR, Anlage EKS und zwölf Monaten als Excel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -358,20 +358,116 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
   details.mon summary>span:first-child::before{content:none}
   tr,details.mon summary{break-inside:avoid}
 }
+/* Version 2: Anmeldung */
+.login{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding-block:40px}
+.login h1,.login .st{text-align:center}
+.login .st{margin:10px 0 24px;max-width:46ch}
+.lbox{width:min(420px,100%)}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:18px}
+.ltabs button{border:0;background:none;border-radius:999px;min-height:42px;font-weight:600;color:var(--mute);cursor:pointer}
+.ltabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.3)}
+.lform{display:grid;gap:6px}
+.lform label{font-size:14px;color:var(--mute);font-weight:600}
+.lform input[type=text],.lform input[type=password]{width:100%;margin-bottom:10px}
+.lform .keep{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
+.lform .err{margin:0}
+.lform .btn{width:100%;margin-top:4px}
+.fhint{font-size:13px;color:var(--mute);margin:-6px 0 8px}
+.lver,.ver{color:var(--onm);font-size:13px;font-weight:600;letter-spacing:.02em}
+.lver{margin-top:18px}
+.ver{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 9px;border:1px solid rgba(255,255,255,.3);border-radius:999px}
+.acct{display:flex;justify-content:flex-end;align-items:center;gap:14px;color:var(--onm);font-size:15px;margin-bottom:clamp(0px,.8vw,8px)}
+.acct b{color:var(--on)}
+.out{background:none;border:0;color:var(--onm);font-weight:600;font-size:15px;min-height:40px;padding:6px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.out:hover{color:#fff;text-decoration-color:#fff}
+/* Version 2: Ablagefeld mit Knöpfen */
+.dz .dzb{display:flex;flex-wrap:wrap;gap:10px}
+.xlp{margin-top:14px}
+.xlp .impbox{margin:0}.xlp .impbox+.impbox{margin-top:12px}
+/* Version 2: Startseite */
+.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(18px,2.4vw,26px)}
+.dc h3{margin-bottom:14px}
+.dc h4{font-size:15px;color:var(--mute);margin:14px 0 6px}.dc h4:first-of-type{margin-top:0}
+.dft{margin:12px 0 0}
+.dwait{color:var(--onm)}
+.blist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blist li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px}
+.blist .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blist b{font-variant-numeric:tabular-nums;white-space:nowrap;grid-row:1;grid-column:2}
+.blist .bn{grid-row:1;grid-column:1}
+.blist .trk{grid-column:1/-1;display:flex;height:8px;min-width:0}
+.trk i.a{background:var(--hot)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0 0 16px}
+.kv dt{font-size:14px;color:var(--mute)}.kv dd{margin:2px 0 0;font:700 20px var(--fd);font-variant-numeric:tabular-nums}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp th{color:var(--mute);font-weight:600;font-size:13px}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.up{color:#1d7a46}.dn{color:var(--acc)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px}
+.okline{margin:0;color:#1d7a46;font-weight:600}
+.last{list-style:none;margin:0;padding:0}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;width:100%;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.lrow:hover{background:var(--soft)}
+.lrow span:first-child{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.lrow .lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow b{font-variant-numeric:tabular-nums}
+.work.solo{display:block}
+@media(prefers-color-scheme:dark){.up,.okline{color:#5fd394}}
+.cmpw{overflow-x:auto}
+@media(max-width:700px){.cmp{font-size:14px}.cmp th,.cmp td{padding:6px 3px}.kv dd{font-size:18px}.dz .dzb .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
-<div id="app">
+<section class="login in" id="login" aria-labelledby="lTitle" hidden>
+  <h1 id="lTitle">Einnahmen und Ausgaben</h1>
+  <p class="st" id="lSub">Einen Moment…</p>
+  <div class="panel lbox">
+    <div class="ltabs" role="tablist" aria-label="Anmelden oder registrieren">
+      <button type="button" role="tab" id="lt-in" aria-selected="true">Anmelden</button>
+      <button type="button" role="tab" id="lt-reg" aria-selected="false">Registrieren</button>
+    </div>
+    <form class="lform" id="lform" novalidate>
+      <label for="l-user">Benutzername</label>
+      <input type="text" id="l-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label for="l-pass">Passwort</label>
+      <input type="password" id="l-pass" name="password" autocomplete="current-password">
+      <label class="keep"><input type="checkbox" id="l-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn pri" type="submit" id="lGo">Anmelden</button>
+    </form>
+    <form class="lform" id="rform" novalidate hidden>
+      <label for="r-user">Benutzername</label>
+      <input type="text" id="r-user" name="new-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label for="r-pass">Passwort</label>
+      <input type="password" id="r-pass" name="new-password" autocomplete="new-password" aria-describedby="rHint">
+      <p class="fhint" id="rHint">Mindestens 8 Zeichen. Gut merken lässt sich ein kurzer Satz.</p>
+      <label for="r-pass2">Passwort wiederholen</label>
+      <input type="password" id="r-pass2" name="new-password-2" autocomplete="new-password">
+      <label class="keep"><input type="checkbox" id="r-show"><span>Passwort anzeigen</span></label>
+      <label class="keep"><input type="checkbox" id="r-keep"><span>Auf diesem Gerät angemeldet bleiben</span></label>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="btn pri" type="submit" id="rGo">Konto anlegen</button>
+    </form>
+  </div>
+  <p class="lver">Version 2.0.0.1</p>
+</section>
+
+<div id="app" hidden>
 <header class="top in">
+  <div class="acct"><span>Angemeldet als <b id="who"></b></span><button type="button" class="out" id="logout">Abmelden</button></div>
   <div class="tl">
-    <div><h1>Einnahmen und Ausgaben</h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
+    <div><h1>Einnahmen und Ausgaben<span class="ver" title="Version">2.0.0.1</span></h1><p class="st" id="status">Verbinde mit dem Speicher…</p></div>
     <div class="years" id="years" role="group" aria-label="Jahr"></div>
   </div>
   <div class="figs" id="figs"></div>
   <p class="note">Einnahmen zählen, wie sie bei dir ankamen: Co-Tasker-Auszahlung, PayPal und Wise. Gewinn heißt Gewerbe plus Freiberuflich minus Ausgaben, Privates zählt nicht mit.</p>
 </header>
 <nav class="tabbar in" aria-label="Bereiche"><div class="tabs" id="tabs" role="tablist">
-  <button type="button" role="tab" id="t-ein" data-tab="ein" aria-controls="p-ein" aria-selected="true">Einnahmen</button>
+  <button type="button" role="tab" id="t-uber" data-tab="uber" aria-controls="p-uber" aria-selected="true">Übersicht</button>
+  <button type="button" role="tab" id="t-ein" data-tab="ein" aria-controls="p-ein" aria-selected="false" tabindex="-1">Einnahmen</button>
   <button type="button" role="tab" id="t-aus" data-tab="aus" aria-controls="p-aus" aria-selected="false" tabindex="-1">Ausgaben</button>
   <button type="button" role="tab" id="t-amt" data-tab="amt" aria-controls="p-amt" aria-selected="false" tabindex="-1">Für Ämter</button>
 </div></nav>
@@ -380,25 +476,27 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
 <section class="inbox in" id="eingang" aria-labelledby="dzTitle">
   <div class="panel dz" id="dz">
     <span class="dzi" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-    <div class="dzt"><h2 id="dzTitle">Belege ablegen</h2><p id="dzHint">PDF, Foto oder Excel hierher ziehen. Der Inhalt wird gelesen und als Vorschlag gezeigt.</p></div>
-    <button class="btn pri" type="button" id="dzPick">Dateien auswählen</button>
+    <div class="dzt"><h2 id="dzTitle">Belege ablegen</h2><p id="dzHint">PDF-Rechnungen, Co-Tasker-Gutschriften, Kassenbon-Fotos und Excel-Dateien hierher ziehen. Der Inhalt wird gelesen und als Vorschlag gezeigt.</p></div>
+    <div class="dzb"><button class="btn pri" type="button" id="dzPick">Dateien auswählen</button><button class="btn" type="button" id="xlsx">Excel-Sicherung herunterladen</button><button class="btn" type="button" id="aTpl">Ausgaben-Vorlage</button></div>
   </div>
   <div class="panel inq" id="inq" hidden>
     <div class="ph"><h2 id="inTitle">Eingang</h2><span class="mute" id="inSub"></span></div>
     <ul class="inl" id="inList" aria-live="polite"></ul>
     <div class="row inft"><button class="btn pri sm" type="button" id="inAll" hidden>Alle eintragen</button><button class="btn sm" type="button" id="inClr" hidden>Erledigte ausblenden</button></div>
   </div>
+  <section class="panel xlp" id="excel" aria-label="Excel-Vorschau" hidden><div class="impbox" id="imp" hidden></div><div class="impbox" id="aimp" hidden></div></section>
 </section>
-<div id="p-ein" role="tabpanel" aria-labelledby="t-ein">
-  <div class="work in">
-    <section class="panel wz" id="wiz" aria-labelledby="wizTitle">
-      <div class="ph"><h2 id="wizTitle">Neuer Eintrag</h2><span class="mute" id="wizSub"></span></div>
-      <div class="prog" id="prog" aria-hidden="true"></div>
-      <ul class="trail" id="trail" aria-label="Bisherige Angaben, zum Ändern antippen"></ul>
-      <div id="step" aria-live="polite"></div>
-      <div class="nav" id="nav"></div>
-    </section>
-
+<div id="p-uber" role="tabpanel" aria-labelledby="t-uber">
+  <div class="dash in" id="dash"></div>
+  <section class="over in" aria-labelledby="ovTitle">
+    <h2 id="ovTitle">Monate</h2>
+    <div class="panel"><div class="scroll"><table class="num" id="mtab"></table></div></div>
+    <h2 class="h2b" id="jTitle">Jahre</h2>
+    <div class="panel"><div class="scroll"><table class="num" id="jtab"></table></div></div>
+  </section>
+</div>
+<div id="p-ein" role="tabpanel" aria-labelledby="t-ein" hidden>
+  <div class="work solo in">
     <section class="panel ls" id="list" aria-labelledby="listTitle">
       <div class="ph"><h2 id="listTitle">Einträge</h2><span class="mute" id="listSub"></span></div>
       <div id="pruef"></div>
@@ -411,41 +509,16 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
       </div>
       <ul class="rows" id="rows"></ul>
       <p class="more" id="more" hidden><button class="btn sm" type="button" id="moreBtn"></button></p>
+      <div class="row"><button class="btn sm" type="button" id="copy">Gezeigte Einträge für Excel kopieren</button></div>
     </section>
 
-    <section class="panel xl" id="excel" aria-labelledby="exTitle">
-      <h3 id="exTitle">Excel und Gutschriften</h3>
-      <p>Der Download hat den Aufbau von „Gewinn Backup“: ein Blatt pro Jahr mit Gesamteinnahmen, Gewerbe, Freiberuflich und Private Einnahme, dazu Monats- und Jahresübersicht und deine Ausgaben im Blatt Betriebsausgaben.</p>
-      <div class="row">
-        <button class="btn pri" type="button" id="xlsx">Excel-Datei herunterladen</button>
-        <button class="btn" type="button" id="impBtn">Excel-Datei importieren</button>
-        <button class="btn" type="button" id="pdfBtn">Gutschrift-PDF einlesen</button>
-        <button class="btn" type="button" id="copy">Für Excel kopieren</button>
-      </div>
-      <div class="impbox" id="imp" hidden></div>
-      <p class="mute small">Gutschriften von Co-Tasker kannst du auch einfach auf die Seite ziehen, mehrere auf einmal gehen auch. Beim Excel-Import werden Einträge übersprungen, die schon genauso in der Liste stehen; ein Blatt Betriebsausgaben wird mit übernommen. „Für Excel kopieren“ legt die gerade gezeigten Einträge als Spalten A bis I in die Zwischenablage.</p>
-    </section>
   </div>
 
-  <section class="over in" aria-labelledby="ovTitle">
-    <h2 id="ovTitle">Monate</h2>
-    <div class="panel"><div class="scroll"><table class="num" id="mtab"></table></div></div>
-    <h2 class="h2b" id="jTitle">Jahre</h2>
-    <div class="panel"><div class="scroll"><table class="num" id="jtab"></table></div></div>
-  </section>
   <p class="foot in">Beleg-Nr. und Kunde aus Gutschriften stehen in der Excel-Datei als Notiz an der Auftragszelle.</p>
 </div>
 
 <div id="p-aus" role="tabpanel" aria-labelledby="t-aus" hidden>
-  <div class="work in">
-    <section class="panel wz" id="awiz" aria-labelledby="awTitle">
-      <div class="ph"><h2 id="awTitle">Neue Ausgabe</h2><span class="mute" id="awSub"></span></div>
-      <div class="prog" id="aprog" aria-hidden="true"></div>
-      <ul class="trail" id="atrail" aria-label="Bisherige Angaben, zum Ändern antippen"></ul>
-      <div id="astep" aria-live="polite"></div>
-      <div class="nav" id="anav"></div>
-    </section>
-
+  <div class="work solo in">
     <section class="panel ls" id="alist" aria-labelledby="alTitle">
       <div class="ph"><h2 id="alTitle">Ausgaben</h2><span class="mute" id="alSub"></span></div>
       <div id="apruef"></div>
@@ -460,16 +533,6 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
       <p class="more" id="amore" hidden><button class="btn sm" type="button" id="amoreBtn"></button></p>
     </section>
 
-    <section class="panel xl" id="aexcel" aria-labelledby="axTitle">
-      <h3 id="axTitle">Ausgaben aus Excel</h3>
-      <p>Lade eine Excel-Datei mit deinen Ausgaben hoch. Gebraucht werden eine Spalte mit dem Datum und eine mit dem Betrag. Wofür, Kategorie, Tätigkeit, Kilometer und Beleg-Nr. werden übernommen, wenn es dafür Spalten gibt.</p>
-      <div class="row">
-        <button class="btn pri" type="button" id="aImpBtn">Ausgaben aus Excel importieren</button>
-        <button class="btn" type="button" id="aTpl">Vorlage herunterladen</button>
-      </div>
-      <div class="impbox" id="aimp" hidden></div>
-      <p class="mute small">Ausgaben, die schon genauso in der Liste stehen, werden übersprungen. Die Vorlage hat die passenden Spalten und Auswahllisten für Kategorie und Tätigkeit. Alle Ausgaben stehen auch im Blatt Betriebsausgaben, wenn du bei den Einnahmen die Excel-Datei herunterlädst.</p>
-    </section>
   </div>
 
   <section class="over in" aria-labelledby="akTitle">
@@ -517,9 +580,6 @@ h1,h2,h3,.dh{overflow-wrap:break-word}
 </main>
 </div>
 
-<input type="file" id="file" class="sr" tabindex="-1" aria-hidden="true" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-<input type="file" id="afile" class="sr" tabindex="-1" aria-hidden="true" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-<input type="file" id="pdf" class="sr" tabindex="-1" aria-hidden="true" accept="application/pdf,.pdf" multiple>
 <input type="file" id="dzFile" class="sr" tabindex="-1" aria-hidden="true" accept=".pdf,.xlsx,.xlsm,application/pdf,image/*" multiple>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
@@ -601,7 +661,6 @@ const ARTS=['Gewerbe','Freiberuflich','Privat'];
 const AC={Gewerbe:'g',Freiberuflich:'f',Privat:'p'};
 const KAN={co:['Co-Tasker','Über die Plattform'],pp:['PayPal','Direkt bezahlt'],wi:['Wise','Überweisung']};
 const AMT={co:'summe',pp:'paypal',wi:'wise'};
-const STEPS=['kanal','datum','auftrag','betrag','art','fertig'];
 const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const LS='einnahmen.v1',LSD='einnahmen.v2.draft',LIMIT=60;
 const $=i=>document.getElementById(i);
@@ -628,7 +687,6 @@ const wide=()=>matchMedia('(min-width:941px)').matches;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const AARTS=['Gewerbe','Freiberuflich','Beides'];
 const AAC={Gewerbe:'g',Freiberuflich:'f',Beides:'b'};
-const ASTEPS=['datum','was','kat','betrag','art','fertig'];
 const LSX='ausgaben.v1';
 const KM_FA=0.3,KM_JC=0.1;
 /* Kategorien der Ausgaben: Name, Beispiele, Zeile in der Anlage EKS, Bezeichnung dort */
@@ -741,199 +799,23 @@ function suggest(r){
   return best;
 }
 
-/* ---------- Neuer Eintrag ---------- */
-const blank=()=>({datum:today(),auftrag:'',summe:'',gebuehr:'',ust:'',cotasker:'',paypal:'',wise:'',art:'',beleg:'',kunde:''});
-const AUTO=()=>({gebuehr:true,ust:true,cotasker:true});
-const fresh=()=>({step:'kanal',kanal:'',draft:blank(),auto:AUTO(),manual:false,sugg:'',src:'',queue:[],qn:0});
-let S=fresh();
-let V={year:'',cat:'alle',mon:'',q:'',pruef:false,all:false,flash:'',tab:'ein',aq:'',aart:'alle',akat:'',aall:false,apruef:false,ekFrom:'',ekArt:'Gewerbe',naTo:''};
+/* ---------- Einträge ---------- */
+let V={year:'',cat:'alle',mon:'',q:'',pruef:false,all:false,flash:'',tab:'uber',aq:'',aart:'alle',akat:'',aall:false,apruef:false,ekFrom:'',ekArt:'Gewerbe',naTo:''};
 let E=null;
-const si=()=>STEPS.indexOf(S.step);
-const dnum=k=>{const v=parseN(S.draft[k]);return v==null||isNaN(v)?null:v};
 function toRow(d,id){
   const r={id,datum:d.datum,auftrag:String(d.auftrag||'').trim(),art:d.art};
   NUMK.forEach(k=>{const n=parseN(d[k]);r[k]=n==null||isNaN(n)?null:n});
   for(const k of['beleg','kunde']){const v=String(d[k]||'').trim();if(v)r[k]=v}
   return r;
 }
-function recompute(){
-  const d=S.draft,A=S.auto,s=dnum('summe');
-  if(s==null){['gebuehr','ust','cotasker'].forEach(k=>{if(A[k])d[k]=''});return}
-  const t=r2(s*rate);let g=dnum('gebuehr'),u=dnum('ust');
-  if(A.gebuehr){g=r2(t/1.19);d.gebuehr=fmtN(g)}
-  if(A.ust){u=A.gebuehr?r2(t-g):r2((g||0)*0.19);d.ust=fmtN(u)}
-  if(A.cotasker)d.cotasker=fmtN(r2(s-(g||0)-(u||0)));
-}
-function pickKanal(k){
-  if(S.kanal!==k){NUMK.forEach(x=>S.draft[x]='');S.auto=AUTO();S.manual=false;if(S.src==='pdf'){S.src='';S.draft.beleg='';S.draft.kunde=''}}
-  S.kanal=k;
-}
-function stepErr(s){
-  const d=S.draft;
-  if(s==='kanal')return S.kanal?'':'Bitte wähle, wie du bezahlt wurdest.';
-  if(s==='datum')return /^\d{4}-\d\d-\d\d$/.test(d.datum||'')?'':'Bitte ein gültiges Datum wählen.';
-  if(s==='auftrag')return String(d.auftrag||'').trim()?'':'Bitte ausfüllen.';
-  if(s==='betrag'){
-    const ks=S.kanal==='co'?['summe','gebuehr','ust','cotasker']:[AMT[S.kanal]];
-    for(const k of ks){const v=String(d[k]??'').trim(),n=parseN(v);if(k===ks[0]&&(v===''||n==null))return 'Bitte einen Betrag eingeben.';if(v&&isNaN(n))return 'Bitte eine Zahl eingeben, zum Beispiel 41,50.'}
-    return '';
-  }
-  if(s==='art')return ARTS.includes(d.art)?'':'Bitte eine Einkunftsart wählen.';
-  return '';
-}
-const nextStep=()=>{for(let j=si()+1;j<STEPS.length-1;j++)if(stepErr(STEPS[j]))return STEPS[j];return 'fertig'};
-function normAmounts(){
-  NUMK.forEach(k=>{const n=parseN(S.draft[k]);if(n!=null&&!isNaN(n))S.draft[k]=fmtN(n)});
-  if(S.kanal==='co')recompute();
-}
-function syncInput(){
-  document.querySelectorAll('#step input[id^="f-"]').forEach(el=>{S.draft[el.id.slice(2)]=el.value.trim()});
-}
-function go(to){
-  syncInput();
-  const ti=STEPS.indexOf(to);if(ti<0)return;
-  if(ti>si()){
-    for(let j=0;j<ti;j++){const s=STEPS[j],e=stepErr(s);if(e){if(s!==S.step){S.step=s;renderWiz(true)}$('err').textContent=e;return}}
-  }
-  normAmounts();
-  S.step=to;
-  if(to==='art'&&!S.draft.art)S.sugg=suggest(toRow(S.draft,null));
-  renderWiz(true);keepDraft();
-}
-function trailItems(){
-  const d=S.draft,o=[],k=S.kanal;if(!k)return o;
-  o.push(['kanal',KAN[k][0]]);
-  if(/^\d{4}-\d\d-\d\d$/.test(d.datum||''))o.push(['datum',fmtD(d.datum)]);
-  if(String(d.auftrag||'').trim())o.push(['auftrag',short(d.auftrag.trim(),30)]);
-  const a=dnum(AMT[k]);if(a!=null)o.push(['betrag',(k==='co'?'Summe ':'')+eur(a)]);
-  if(d.art)o.push(['art',d.art]);
-  return o;
-}
-function names(k){
-  const l=rows.filter(r=>(kanalOf(r)==='co')===(k==='co')).sort(byDate).reverse().map(r=>r.auftrag).filter(Boolean);
-  return[...new Set(l)].slice(0,400);
-}
-const brkHtml=()=>{const d=S.draft;return[['Gebühr',d.gebuehr],['USt. 19 %',d.ust],['Auszahlung',d.cotasker]].map(([l,v],i)=>`<div${i===2?' class="out"':''}><span>${l}</span><b>${v?esc(v)+' €':'–'}</b></div>`).join('')};
-function updBrk(){
-  if($('brk'))$('brk').innerHTML=brkHtml();
-  if(S.manual)['gebuehr','ust','cotasker'].forEach(x=>{const el=$('f-'+x);if(el&&S.auto[x]&&document.activeElement!==el)el.value=S.draft[x]});
-}
-function betragHtml(){
-  const d=S.draft,k=S.kanal;
-  if(k!=='co')return `<label class="lab" for="f-${AMT[k]}">Wie viel kam über ${KAN[k][0]}?</label><p class="hint">Der Betrag, der bei dir angekommen ist.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="f-${AMT[k]}" value="${esc(d[AMT[k]])}" placeholder="0,00" autocomplete="off"><span>€</span></div>`;
-  return `<label class="lab" for="f-summe">Wie hoch war die Summe?</label><p class="hint">Der Betrag, den der Kunde bei Co-Tasker bezahlt hat. Co-Tasker behält davon ${esc(pct(rate))} inklusive USt., den Rest rechnet die Seite aus.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="f-summe" value="${esc(d.summe)}" placeholder="0,00" autocomplete="off"><span>€</span></div>`+
-   (S.manual?`<div class="man">${['gebuehr','ust','cotasker'].map(x=>`<label for="f-${x}">${x==='cotasker'?'Auszahlung':x==='ust'?'USt. 19 %':'Gebühr'}<input type="text" inputmode="decimal" id="f-${x}" value="${esc(d[x])}" placeholder="0,00" autocomplete="off"></label>`).join('')}</div>`
-   :`<div class="brk" id="brk">${brkHtml()}</div><button type="button" class="link" data-act="manual">Werte selbst eintragen</button>`);
-}
-function artHint(){
-  const d=S.draft,sg=S.sugg&&!d.art?` Vorschlag nach deinen bisherigen Einträgen: ${S.sugg}. Enter übernimmt ihn.`:'';
-  if(S.src==='pdf')return `Aus der Gutschrift${d.beleg?' '+d.beleg:''} übernommen${d.kunde?`, Kunde ${d.kunde}`:''}: Gebühr ${d.gebuehr||'–'} €, USt. ${d.ust||'–'} €, Auszahlung ${d.cotasker||'–'} €.`+sg;
-  return sg?sg.trim():'Ein Klick genügt.';
-}
-function summaryHtml(){
-  const d=S.draft,k=S.kanal,r=toRow(d,null);
-  const L=[['Bezahlt über',KAN[k]?.[0]||'–'],['Datum',fmtD(d.datum)],[k==='co'?'Auftrag':'Von',d.auftrag]];
-  if(d.kunde)L.push(['Kunde',d.kunde]);
-  if(d.beleg)L.push(['Beleg-Nr.',d.beleg]);
-  (k==='co'?['summe','gebuehr','ust','cotasker']:[AMT[k]]).forEach(x=>L.push([x==='cotasker'?'Auszahlung':NUML[x],r[x]==null?'–':fmtN(r[x])+' €']));
-  L.push(['Einkunftsart',d.art||'–']);
-  const warn=issues(r,1);
-  if(rows.some(x=>keyOf(x)===keyOf(r)))warn.push('Genau diesen Eintrag gibt es schon in der Liste.');
-  else{const near=rows.find(x=>x.datum===r.datum&&ein(r)>0&&Math.abs(ein(x)-ein(r))<0.005);if(near)warn.push(`Am selben Tag gibt es schon „${short(near.auftrag,40)}“ mit demselben Betrag.`)}
-  return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${warn.length?`<div class="warnbox"><b>Bitte kurz prüfen:</b><ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}`;
-}
-function renderWiz(focus){
-  if(!started)return;
-  const i=si(),d=S.draft,k=S.kanal;
-  $('wizTitle').textContent=S.src==='pdf'?'Gutschrift übernehmen':'Neuer Eintrag';
-  $('wizSub').textContent=S.qn>1?`Gutschrift ${S.qn-S.queue.length} von ${S.qn}`:i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
-  $('prog').innerHTML=STEPS.slice(0,5).map((s,j)=>`<i class="${j<i?'done':j===i?'cur':''}"></i>`).join('');
-  $('trail').innerHTML=trailItems().filter(([s])=>s!==S.step).map(([s,t])=>`<li><button type="button" data-go="${s}" title="Ändern">${esc(t)}</button></li>`).join('');
-  let h='';
-  if(S.step==='kanal')h=`<span class="lab">Wie wurdest du bezahlt?</span><p class="hint">Danach fragt die Seite nur noch, was dazu passt.</p><div class="tiles" role="group" aria-label="Bezahlt über">${Object.entries(KAN).map(([x,[l,s]])=>`<button type="button" data-kan="${x}" aria-pressed="${k===x}">${l}<small>${s}</small></button>`).join('')}</div><div class="dropz"><p><b>Gutschrift von Co-Tasker?</b> Leg die PDF hier ab, dann ist alles außer der Einkunftsart schon ausgefüllt.</p><button class="btn sm" type="button" data-act="pdf">PDF auswählen</button></div>`;
-  else if(S.step==='datum')h=`<label class="lab" for="f-datum">Wann war das?</label><p class="hint">${k==='co'?'Bei Co-Tasker das Datum der Gutschrift.':'Der Tag, an dem das Geld kam.'}</p><div class="dline"><input type="date" class="big" id="f-datum" value="${esc(d.datum)}"><button type="button" class="btn sm" data-date="0">Heute</button><button type="button" class="btn sm" data-date="1">Gestern</button></div>`;
-  else if(S.step==='auftrag')h=`<label class="lab" for="f-auftrag">${k==='co'?'Wie heißt der Auftrag?':'Von wem kam das Geld?'}</label><p class="hint">${k==='co'?'Der Titel des Auftrags bei Co-Tasker.':'Der Name der Person oder Firma.'} Frühere Einträge werden beim Tippen vorgeschlagen.</p><input type="text" class="big" id="f-auftrag" list="namen" autocomplete="off" value="${esc(d.auftrag)}"><datalist id="namen">${names(k).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
-  else if(S.step==='betrag')h=betragHtml();
-  else if(S.step==='art')h=`<span class="lab">Welche Einkunftsart?</span><p class="hint">${esc(artHint())}</p><div class="tiles arts" role="group" aria-label="Einkunftsart">${ARTS.map(a=>{const sg=!d.art&&S.sugg===a;return `<button type="button" class="${AC[a]}${sg?' sugg':''}" data-pick="${a}" aria-pressed="${d.art===a}">${a}${sg?'<small>Vorschlag</small>':''}</button>`}).join('')}</div>`;
-  else h=summaryHtml();
-  $('step').innerHTML=`<div class="qa">${h}<p class="err" id="err"></p></div>`;
-  const nav=[],s=S.step,mid=['datum','auftrag','betrag'].includes(s);
-  if(s!=='kanal')nav.push('<button class="btn" type="button" id="back">Zurück</button>');
-  if(mid||(s==='kanal'&&k))nav.push('<button class="btn pri" type="button" id="next">Weiter</button>');
-  if(s==='fertig')nav.push(`<button class="btn pri" type="button" id="save"${mode==='wait'?' disabled':''}>Speichern</button>`);
-  nav.push('<span class="sp"></span>');
-  if(mid)nav.push('<span class="keys">Enter = Weiter</span>');
-  if(S.qn>1)nav.push('<button class="link" type="button" id="skip">Überspringen</button>');
-  else if(k||S.src)nav.push('<button class="link" type="button" id="reset">Verwerfen</button>');
-  $('nav').innerHTML=nav.join('');
-  if(focus){
-    let el=null;
-    if(s==='kanal')el=document.querySelector('[data-kan][aria-pressed=true]')||document.querySelector('[data-kan]');
-    else if(s==='art')el=document.querySelector('.arts .sugg')||document.querySelector('.arts [aria-pressed=true]')||document.querySelector('[data-pick]');
-    else if(s==='fertig')el=$('save');
-    else el=$('f-'+(s==='betrag'?AMT[k]:s));
-    el?.focus({preventScroll:true});
-  }
-}
-function loadPdfDraft(g){
-  const d={...blank(),datum:g.datum,auftrag:g.auftrag||'',summe:fmtN(g.summe),gebuehr:g.gebuehr==null?'':fmtN(g.gebuehr),ust:g.ust==null?'':fmtN(g.ust),cotasker:fmtN(g.cotasker),beleg:g.beleg||'',kunde:g.kunde||''};
-  S={...fresh(),kanal:'co',draft:d,auto:{gebuehr:false,ust:false,cotasker:false},manual:true,src:'pdf',queue:S.queue,qn:S.qn};
-  S.step=d.auftrag?'art':'auftrag';
-  if(S.step==='art')S.sugg=suggest(toRow(d,null));
-}
-function nextFromQueue(){
-  if(S.queue.length)loadPdfDraft(S.queue.shift());
-  else{const dt=S.draft.datum;S=fresh();if(dt)S.draft.datum=dt}
-  renderWiz(true);keepDraft();
-}
-$('wiz').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const ds=b.dataset;
-  if(ds.kan){syncInput();pickKanal(ds.kan);return go('datum')}
-  if(ds.go)return go(ds.go);
-  if(ds.pick){S.draft.art=ds.pick;return go('fertig')}
-  if(ds.date!=null){S.draft.datum=ds.date==='1'?yesterday():today();const el=$('f-datum');if(el)el.value=S.draft.datum;return go(nextStep())}
-  if(ds.act==='manual'){syncInput();S.manual=true;renderWiz(false);$('f-gebuehr')?.focus();keepDraft();return}
-  if(ds.act==='pdf')return $('pdf').click();
-  if(b.id==='next')return go(nextStep());
-  if(b.id==='back'){syncInput();normAmounts();S.step=STEPS[Math.max(0,si()-1)];renderWiz(true);keepDraft();return}
-  if(b.id==='save')return save();
-  if(b.id==='reset'){S=fresh();renderWiz(true);keepDraft();return}
-  if(b.id==='skip')return nextFromQueue();
-});
-$('wiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();go(nextStep())}});
-$('wiz').addEventListener('input',e=>{
-  const id=e.target.id||'';if(!id.startsWith('f-'))return;
-  const k=id.slice(2);S.draft[k]=e.target.value;
-  if(k in S.auto)S.auto[k]=false;
-  if(S.kanal==='co'&&['summe','gebuehr','ust'].includes(k)){recompute();updBrk()}
-  if($('err'))$('err').textContent='';
-  keepDraft();
-});
-async function save(){
-  syncInput();
-  for(const s of STEPS.slice(0,5)){const e=stepErr(s);if(e){S.step=s;renderWiz(true);$('err').textContent=e;return}}
-  normAmounts();
-  const d=S.draft;
-  let id=S.src==='pdf'&&d.beleg?'gs-'+d.beleg.toLowerCase().replace(/[^a-z0-9-]/g,''):'';
-  if(!id||id==='gs-'||rows.some(x=>x.id===id))id=newId('e');
-  const r={...toRow(d,id),saved:new Date().toISOString()};
-  const b=$('save');if(b)b.disabled=true;
-  try{
-    await putRow(JSON.parse(JSON.stringify(r)));
-    V={...V,year:r.datum.slice(0,4),mon:'',q:'',pruef:false,all:false,flash:id,cat:V.cat==='alle'||V.cat===r.art?V.cat:'alle'};$('q').value='';
-    nextFromQueue();renderAll();
-    toast('Eintrag gespeichert','Rückgängig',()=>delRow(id).catch(()=>toast('Das hat nicht geklappt.')));
-    setTimeout(()=>{if(wide())document.querySelector('.item.flash')?.scrollIntoView({block:'nearest'})},200);
-    setTimeout(()=>{if(V.flash===id){V.flash='';document.querySelector('.item.flash')?.classList.remove('flash')}},4000);
-  }catch(e){
-    if(b)b.disabled=false;
-    if($('err'))$('err').textContent=e?.code==='quota_exceeded'?'Der Speicher ist voll.':'Speichern hat nicht geklappt. Bitte noch einmal versuchen.';
-  }
-}
 
 /* ---------- Bearbeiten ---------- */
 const EF=['datum','auftrag','kunde','beleg',...NUMK];
+function openNew(p){
+  E={id:newId(),neu:true,f:{datum:p.datum||today(),auftrag:p.auftrag||'',kunde:'',beleg:p.beleg||'',art:''}};
+  NUMK.forEach(k=>E.f[k]='');if(p.betrag!=null)E.f.paypal=fmtN(p.betrag);
+  fillDlg();if(!$('dlg').open)$('dlg').showModal();keepDraft();
+}
 function openEdit(id){
   const r=rows.find(x=>x.id===id);if(!r)return;
   E={id,f:{datum:r.datum||'',auftrag:r.auftrag||'',kunde:r.kunde||'',beleg:r.beleg||'',art:ARTS.includes(r.art)?r.art:''}};
@@ -949,6 +831,7 @@ function dlgIssues(){
   $('dOk').hidden=!iss;
 }
 function fillDlg(){
+  $('dlgTitle').textContent=E.neu?'Einnahme eintragen':'Eintrag bearbeiten';$('dDel').hidden=!!E.neu;
   EF.forEach(k=>{$('e-'+k).value=E.f[k]??''});
   document.querySelectorAll('[name=eart]').forEach(x=>{x.checked=x.value===E.f.art});
   $('dErr').textContent='';dlgIssues();
@@ -978,13 +861,14 @@ async function saveDlg(){
   if(!f.auftrag)return err('Bitte den Auftrag oder Namen ausfüllen.');
   for(const k of NUMK)if(f[k]&&isNaN(parseN(f[k])))return err(`${NUML[k]}: bitte eine Zahl eingeben, zum Beispiel 41,50.`);
   if(!ARTS.includes(f.art))return err('Bitte eine Einkunftsart wählen.');
-  const old=rows.find(x=>x.id===E.id);if(!old)return err('Diesen Eintrag gibt es nicht mehr.');
-  const r={...old,...toRow(f,old.id)};
+  const old=E.neu?null:rows.find(x=>x.id===E.id);if(!old&&!E.neu)return err('Diesen Eintrag gibt es nicht mehr.');
+  if(E.neu&&!NUMK.some(k=>f[k]))return err('Bitte einen Betrag eintragen, zum Beispiel bei PayPal.');
+  const r=old?{...old,...toRow(f,old.id)}:{...toRow(f,E.id),saved:new Date().toISOString()};
   if(!f.beleg)delete r.beleg;
   if(!f.kunde)delete r.kunde;
-  if(keyOf(r)!==keyOf(old)){delete r.geprueft;r.geaendert=new Date().toISOString()}
+  if(old&&keyOf(r)!==keyOf(old)){delete r.geprueft;r.geaendert=new Date().toISOString()}
   $('dSave').disabled=true;
-  try{await putRow(JSON.parse(JSON.stringify(r)));closeDlg();V.flash=old.id;renderList();toast('Änderungen gespeichert','Rückgängig',()=>putRow(old).catch(()=>toast('Das hat nicht geklappt.')))}
+  try{await putRow(JSON.parse(JSON.stringify(r)));closeDlg();V.flash=r.id;renderList();if(old)toast('Änderungen gespeichert','Rückgängig',()=>putRow(old).catch(()=>toast('Das hat nicht geklappt.')));else toast('Einnahme eingetragen','Rückgängig',()=>delRow(r.id).catch(()=>toast('Das hat nicht geklappt.')))}
   catch(_){err('Speichern hat nicht geklappt. Bitte noch einmal versuchen.')}
   finally{$('dSave').disabled=false}
 }
@@ -1008,13 +892,14 @@ function years(){const s=new Set([...rows,...ausg].map(r=>(r.datum||'').slice(0,
 function sums(list){const o={Gewerbe:0,Freiberuflich:0,Privat:0};list.forEach(r=>{if(r.art in o)o[r.art]+=ein(r)});o.betr=o.Gewerbe+o.Freiberuflich;return o}
 const aSum=pre=>r2(ausg.filter(a=>a.datum?.startsWith(pre)).reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0));
 let rt=0;
-function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();if(S.step==='fertig')renderWiz(false);updAW();dlgIssues()},40)}
+function changed(){analyse();clearTimeout(rt);rt=setTimeout(()=>{renderAll();dlgIssues()},40)}
 function renderAll(){if(!started)return;renderStatus();renderYears();renderFigs();renderTabs();renderPane()}
 function renderPane(){
   if(!started)return;
   if(V.tab==='aus'){renderAList();renderKats()}
   else if(V.tab==='amt'){renderEuer();renderEks();renderNach()}
-  else{renderList();renderMonths();renderYearTable()}
+  else if(V.tab==='ein')renderList();
+  else{renderDash();renderMonths();renderYearTable()}
 }
 function renderStatus(){
   if(mode==='wait'||dbLost)return;
@@ -1093,15 +978,15 @@ function renderYearTable(){
   setBars(tab);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.closest('#wiz')||b.closest('#awiz')||b.closest('dialog'))return;
+  const b=e.target.closest('button');if(!b||b.closest('dialog'))return;
   const d=b.dataset;
   if(d.tab)return setTab(d.tab);
   if(d.year){V.year=d.year;V.mon='';V.all=false;V.aall=false;V.pruef=false;V.apruef=false;renderAll();keepDraft();return}
   if(d.cat){V.cat=d.cat;V.all=false;renderList();keepDraft();return}
   if(d.afilt){V.aart=d.afilt;V.aall=false;renderAList();keepDraft();return}
-  if(d.akatgo){V.akat=d.akatgo;V.aq='';$('aq').value='';V.aall=false;renderAList();keepDraft();$('alist').scrollIntoView({behavior:smooth(),block:'start'});return}
+  if(d.akatgo){V.akat=d.akatgo;V.aq='';$('aq').value='';V.aall=false;V.apruef=false;setTab('aus');renderAList();keepDraft();$('alist').scrollIntoView({behavior:smooth(),block:'start'});return}
   if(d.ekart){V.ekArt=d.ekart;renderEks();keepDraft();return}
-  if(d.goto){V.year=d.goto.slice(0,4);V.mon=d.goto.slice(5,7);V.cat='alle';V.q='';$('q').value='';V.pruef=false;V.all=false;renderAll();keepDraft();$('list').scrollIntoView({behavior:smooth(),block:'start'});return}
+  if(d.goto){V.year=d.goto.slice(0,4);V.mon=d.goto.slice(5,7);V.cat='alle';V.q='';$('q').value='';V.pruef=false;V.all=false;setTab('ein');renderAll();keepDraft();$('list').scrollIntoView({behavior:smooth(),block:'start'});return}
   if(d.edit)return openEdit(d.edit);
   if(d.aedit)return openAEdit(d.aedit);
   if(d.aok)return aMarkOk(d.aok);
@@ -1110,9 +995,7 @@ document.addEventListener('click',e=>{
   if(d.ok)return markOk(d.ok);
   if(d.act==='pruef'){V.pruef=!V.pruef;V.all=false;renderList();keepDraft();return}
   if(d.act==='showPruef'){V.pruef=true;V.all=false;setTab('ein');renderList();keepDraft();$('list').scrollIntoView({behavior:smooth(),block:'start'});return}
-  if(d.act==='pdf')return $('pdf').click();
-  if(d.act==='xlsxImp')return $('file').click();
-  if(d.act==='aImp')return $('afile').click();
+  if(['pdf','xlsxImp','aImp'].includes(d.act))return $('dzFile').click();
 });
 $('q').addEventListener('input',e=>{V.q=e.target.value;V.all=false;renderList();keepDraft()});
 $('mon').addEventListener('change',e=>{V.mon=e.target.value;renderList();keepDraft()});
@@ -1132,7 +1015,7 @@ addEventListener('claude:export',e=>{
 async function retry(fn){for(let i=0;;i++){try{return await fn()}catch(e){if(i<5&&(e?.code==='resource_exhausted'||e?.code==='unavailable')){await sleep(400*2**i+Math.random()*300);continue}throw e}}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(rows))}catch(_){}}
 function lsSaveA(){try{localStorage.setItem(LSX,JSON.stringify(ausg))}catch(_){}}
-function keepDraft(){try{localStorage.setItem(LSD,JSON.stringify({S,V:{...V,flash:''},E,AW,AE}))}catch(_){}}
+function keepDraft(){try{localStorage.setItem(LSD,JSON.stringify({V:{...V,flash:''},E,AE}))}catch(_){}}
 async function putRow(r){
   if(mode==='db')return retry(()=>db.doc('eintraege/'+r.id).set(r));
   if(mode!=='local')throw new Error('wait');
@@ -1182,7 +1065,7 @@ function readLocal(){
   try{rows=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(rows))rows=[]}catch(_){rows=[]}
   try{ausg=JSON.parse(localStorage.getItem(LSX)||'[]');if(!Array.isArray(ausg))ausg=[]}catch(_){ausg=[]}
 }
-function useLocal(){mode='local';aReady=true;readLocal();analyse();renderAll();renderWiz(false);renderAW(false)}
+function useLocal(){mode='local';aReady=true;readLocal();analyse();renderAll()}
 async function connect(){
   const d=await getDb();
   if(!d)return useLocal();
@@ -1194,12 +1077,12 @@ async function connect(){
     if(snap.metadata.fromCache&&!snap.docs.length&&mode==='wait')return;
     if(!snap.metadata.fromCache){clearTimeout(t);dbLost=false}
     rows=snap.docs.map(s=>({...s.data(),id:s.id}));
-    const was=mode;mode='db';changed();if(was==='wait'){renderWiz(false);renderAW(false)}
+    mode='db';changed();
   },lost);
   db.collection('ausgaben').onSnapshot(snap=>{
     if(snap.metadata.fromCache&&!snap.docs.length&&!aReady)return;
     ausg=snap.docs.map(s=>({...s.data(),id:s.id}));
-    const was=aReady;aReady=true;changed();if(!was)renderAW(false);
+    aReady=true;changed();
   },lost);
 }
 /* Andere Tabs im selben Browser: Daten mitbekommen */
@@ -1256,33 +1139,6 @@ function parseGutschrift(txt){
   return{datum:`${dm[3]}-${pad(dm[2])}-${pad(dm[1])}`,auftrag,kunde,beleg,summe,gebuehr:geb,ust:u,cotasker:cot};
 }
 const isPdf=f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf';
-async function handlePdfs(files){
-  const list=[...files].filter(isPdf);if(!list.length)return;
-  toast(list.length>1?`Lese ${list.length} Gutschriften…`:'Lese die Gutschrift…');
-  const found=[],bad=[],have=[];
-  for(const f of list){
-    let g=null;
-    try{g=parseGutschrift(await pdfText(await f.arrayBuffer()))}
-    catch(e){if(e?.message==='PDF')return toast('Das PDF-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen.');console.error(e)}
-    if(!g){bad.push(f.name);continue}
-    const ex=g.beleg?rows.find(r=>String(r.beleg||'').toUpperCase()===g.beleg.toUpperCase()):null;
-    if(ex){have.push(ex);continue}
-    if(g.beleg&&found.some(x=>x.beleg===g.beleg))continue;
-    found.push(g);
-  }
-  if(found.length){
-    S.queue=found.slice(1);S.qn=found.length;loadPdfDraft(found[0]);renderWiz(true);keepDraft();
-    $('wiz').scrollIntoView({behavior:smooth(),block:'start'});
-  }
-  const msg=[];
-  if(found.length)msg.push(found.length===1?'Gutschrift gelesen, wähl noch die Einkunftsart.':`${found.length} Gutschriften gelesen, wähl jeweils die Einkunftsart.`);
-  if(have.length)msg.push(have.length===1?`${have[0].beleg} ist schon eingetragen.`:`${have.length} sind schon eingetragen.`);
-  if(bad.length)msg.push(bad.length===1?`„${short(bad[0],40)}“ sieht nicht wie eine Co-Tasker-Gutschrift aus.`:`${bad.length} Dateien sehen nicht wie Co-Tasker-Gutschriften aus.`);
-  if(have.length===1&&!found.length)toast(msg.join(' '),'Anzeigen',()=>openEdit(have[0].id));else toast(msg.join(' '));
-}
-$('pdf').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';handlePdfs(fs)});
-$('pdfBtn').addEventListener('click',()=>$('pdf').click());
-
 /* ---------- Ziehen und Ablegen ---------- */
 let dragN=0;
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -1417,9 +1273,8 @@ $('xlsx').addEventListener('click',async()=>{
   finally{b.disabled=false}
 });
 let pending=null;
-function showImp(html){const e=$('imp');e.hidden=!html;e.innerHTML=html||''}
-$('impBtn').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)handleXlsx(f)});
+const xlpShow=()=>{$('excel').hidden=$('imp').hidden&&$('aimp').hidden};
+function showImp(html){const e=$('imp');e.hidden=!html;e.innerHTML=html||'';xlpShow()}
 async function handleXlsx(file){
   pending=null;showImp(`<p>Lese „${esc(file.name)}“…</p>`);
   $('excel').scrollIntoView({behavior:smooth(),block:'nearest'});
@@ -1687,7 +1542,7 @@ function newOnly(list){
 }
 const cleanA=a=>{const o={...a};delete o._unklar;delete o._offen;return o};
 let pendingA=null;
-function showAImp(h){const e=$('aimp');e.hidden=!h;e.innerHTML=h||''}
+function showAImp(h){const e=$('aimp');e.hidden=!h;e.innerHTML=h||'';xlpShow()}
 function aImpHtml(){
   const P=pendingA,L=P.list,n=L.length,noArt=L.filter(a=>!a.art).length,off=L.filter(a=>a._offen).length,unk=L.filter(a=>a._unklar).length;
   const chk=L.filter(a=>a.pruefen).length,neg=L.filter(a=>a.betrag<0).length;
@@ -1707,7 +1562,7 @@ function aImpHtml(){
 }
 async function handleAXlsx(file){
   pendingA=null;showAImp(`<p>Lese „${esc(file.name)}“…</p>`);
-  $('aexcel').scrollIntoView({behavior:smooth(),block:'nearest'});
+  $('excel').scrollIntoView({behavior:smooth(),block:'nearest'});
   try{
     const wb=await loadBook(await file.arrayBuffer());
     const{list,sheets,noDate,noAmt,priv}=expFromBook(wb,false);
@@ -1731,8 +1586,6 @@ $('aimp').addEventListener('click',async e=>{
   if(ys.length&&!ys.includes(V.year)){V.year=ys.at(-1);renderAll()}
   if(!res.bad)toast(`${res.ok} ${res.ok===1?'Ausgabe':'Ausgaben'} übernommen`,'Rückgängig',async()=>{const r=await delMany('ausgaben',items.map(a=>a.id));toast(r.bad?'Nicht alle konnten entfernt werden.':'Import rückgängig gemacht')});
 });
-$('aImpBtn').addEventListener('click',()=>$('afile').click());
-$('afile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)handleAXlsx(f)});
 async function buildTpl(){
   const X=await loadExcel(),wb=new X.Workbook();
   wb.creator='Einnahmen erfassen';wb.created=new Date();
@@ -1765,27 +1618,7 @@ $('aTpl').addEventListener('click',async()=>{
 });
 
 /* ---------- Ausgaben ---------- */
-const ablank=()=>({datum:today(),was:'',kat:'',betrag:'',km:'',anteil:'',art:'',beleg:''});
-const afresh=()=>({step:'datum',d:ablank(),ks:'',as:'',share:false});
-let AW=afresh(),AE=null;
-const ai=()=>ASTEPS.indexOf(AW.step);
-const aShareV=d=>{const p=parseN(String(d.anteil??'').replace('%',''));return p==null||isNaN(p)?100:p};
-const aDirty=()=>AW.step!=='datum'||['was','kat','betrag','km','anteil','art','beleg'].some(k=>String(AW.d[k]??'').trim());
-function aErr(s){
-  const d=AW.d;
-  if(s==='datum')return /^\d{4}-\d\d-\d\d$/.test(d.datum||'')?'':'Bitte ein gültiges Datum wählen.';
-  if(s==='was')return String(d.was||'').trim()?'':'Bitte kurz eintragen, wofür das war.';
-  if(s==='kat')return KATS[d.kat]?'':'Bitte eine Kategorie wählen.';
-  if(s==='betrag'){
-    if(d.kat==='fahrt'){const k=parseN(d.km);return k==null?'Bitte die Kilometer eingeben.':isNaN(k)||k<=0?'Bitte eine Zahl größer als 0 eingeben, zum Beispiel 24.':''}
-    const n=parseN(d.betrag);if(n==null)return 'Bitte einen Betrag eingeben.';
-    if(isNaN(n)||n<=0)return 'Bitte einen Betrag größer als 0 eingeben, zum Beispiel 12,90.';
-    if(String(d.anteil??'').trim()){const p=parseN(String(d.anteil).replace('%',''));if(p==null||isNaN(p)||p<=0||p>100)return 'Der betriebliche Anteil muss zwischen 1 und 100 % liegen.'}
-    return '';
-  }
-  if(s==='art')return AARTS.includes(d.art)?'':'Bitte eine Tätigkeit wählen.';
-  return '';
-}
+let AE=null;
 function toA(d,id){
   const a={id,datum:d.datum,was:String(d.was||'').trim(),kat:d.kat,art:d.art};
   if(d.kat==='fahrt')a.km=parseN(d.km);
@@ -1811,134 +1644,6 @@ function aartSugg(was){
   const same=ausg.filter(a=>String(a.was||'').trim().toLowerCase()===n&&AARTS.includes(a.art)).sort(byDate).pop();
   return same?same.art:aartDefault();
 }
-function aNames(){const l=ausg.slice().sort(byDate).reverse().map(a=>a.was).filter(Boolean);return[...new Set(l)].slice(0,400)}
-function aSync(){document.querySelectorAll('#astep input[id^="a-"]').forEach(el=>{AW.d[el.id.slice(2)]=el.value.trim()})}
-function aNorm(){const d=AW.d,n=parseN(d.betrag),k=parseN(d.km);if(n!=null&&!isNaN(n))d.betrag=fmtN(n);if(k!=null&&!isNaN(k))d.km=fmtKm(k)}
-const aNext=()=>{for(let j=ai()+1;j<ASTEPS.length-1;j++)if(aErr(ASTEPS[j]))return ASTEPS[j];return 'fertig'};
-function aGo(to){
-  aSync();
-  const ti=ASTEPS.indexOf(to);if(ti<0)return;
-  if(ti>ai()){for(let j=0;j<ti;j++){const s=ASTEPS[j],e=aErr(s);if(e){if(s!==AW.step){AW.step=s;renderAW(true)}$('aerr').textContent=e;return}}}
-  aNorm();AW.step=to;
-  if(to==='kat'&&!AW.d.kat)AW.ks=katSugg(AW.d.was);
-  if(to==='art'&&!AW.d.art)AW.as=aartSugg(AW.d.was);
-  renderAW(true);keepDraft();
-}
-function aTrail(){
-  const d=AW.d,o=[];
-  if(/^\d{4}-\d\d-\d\d$/.test(d.datum||''))o.push(['datum',fmtD(d.datum)]);
-  if(String(d.was||'').trim())o.push(['was',short(d.was.trim(),30)]);
-  if(KATS[d.kat])o.push(['kat',KATS[d.kat][0]]);
-  if(d.kat==='fahrt'){const k=parseN(d.km);if(k>0)o.push(['betrag',fmtKm(k)+' km'])}
-  else{const n=parseN(d.betrag);if(n>0)o.push(['betrag',eur(n)+(aShareV(d)<100?` · ${fmtN0(aShareV(d))} %`:'')])}
-  if(d.art)o.push(['art',d.art]);
-  return o;
-}
-const kmBrk=()=>{const k=parseN(AW.d.km),v=k>0?k:null;return[['Finanzamt',KM_FA],['Jobcenter',KM_JC]].map(([l,f])=>`<div><span>${l}</span><b>${v?esc(eur(v*f)):'–'}</b></div>`).join('')};
-function aBetragHtml(){
-  const d=AW.d;
-  if(d.kat==='fahrt')return `<label class="lab" for="a-km">Wie viele Kilometer?</label><p class="hint">Hin und zurück zusammen, mit deinem eigenen Auto. Das Finanzamt rechnet ${esc(fmtN(KM_FA))} € pro Kilometer, das Jobcenter ${esc(fmtN(KM_JC))} €.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="a-km" value="${esc(d.km)}" placeholder="0" autocomplete="off"><span>km</span></div><div class="brk two" id="abrk">${kmBrk()}</div>`;
-  const sh=aShareV(d),open=MIXED.has(d.kat)||AW.share||sh<100;
-  return `<label class="lab" for="a-betrag">Wie viel hast du bezahlt?</label><p class="hint">Der Betrag vom Beleg, mit Mehrwertsteuer.</p><div class="money"><input type="text" inputmode="decimal" class="big" id="a-betrag" value="${esc(d.betrag)}" placeholder="0,00" autocomplete="off"><span>€</span></div>`+
-   (open?`<div class="share"><label for="a-anteil">Davon betrieblich</label><div class="segb">${[100,50].map(p=>`<button type="button" class="btn sm" data-share="${p}" aria-pressed="${sh===p}">${p} %</button>`).join('')}<span class="pct"><input type="text" inputmode="decimal" id="a-anteil" value="${esc(d.anteil)}" placeholder="anderer" autocomplete="off" aria-label="Anderer Anteil in Prozent">%</span></div><p class="hint">${d.kat==='telefon'?'Nutzt du den Anschluss auch privat und hast keinen eigenen privaten, zählt nur der betriebliche Teil. Jobcenter rechnen dann oft mit 50 %.':'Nutzt du es auch privat, zählt nur der betriebliche Teil.'}</p></div>`
-   :'<button type="button" class="link" data-act="share">Auch privat genutzt? Anteil eintragen</button>');
-}
-function aWarn(a){
-  const o=[];
-  if(ausg.some(x=>akey(x)===akey(a)))o.push('Genau diese Ausgabe gibt es schon in der Liste.');
-  if(a.kat==='werkzeug'&&a.betrag>952)o.push('Über 800 € netto: Solche Anschaffungen verteilt das Finanzamt über mehrere Jahre (Abschreibung), und viele Jobcenter wollen sie vorher genehmigen.');
-  if(a.kat==='telefon'&&(a.anteil??100)===100)o.push('Nutzt du den Anschluss auch privat? Dann zählt nur der betriebliche Anteil.');
-  if(a.kat==='auto')o.push('„Firmenauto“ heißt, das Auto gehört zum Betrieb. Fährst du mit deinem privaten Auto, trag besser die Kilometer unter „Fahrten mit eigenem Auto“ ein.');
-  return o;
-}
-function aWarnHtml(a){const w=aWarn(a);return w.length?`<div class="warnbox"><b>Bitte kurz prüfen:</b><ul>${w.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
-function aSummaryHtml(){
-  const d=AW.d,a=toA(d,null),K=KATS[a.kat]||['–','','',''];
-  const L=[['Datum',fmtD(a.datum)],['Wofür',a.was],['Kategorie',K[0]],['Anlage EKS',`${K[2]} ${K[3]}`]];
-  if(a.kat==='fahrt')L.push(['Strecke',fmtKm(a.km)+' km'],['Finanzamt',`${eur(absA(a,'fa'))} (${fmtN(KM_FA)} € pro km)`],['Jobcenter',`${eur(absA(a,'jc'))} (${fmtN(KM_JC)} € pro km)`]);
-  else{L.push(['Bezahlt',eur(a.betrag)]);if((a.anteil??100)<100)L.push(['Betrieblich',`${fmtN0(a.anteil)} %, also ${eur(absA(a,'fa'))}`])}
-  L.push(['Tätigkeit',a.art==='Beides'?'Beides, je zur Hälfte':a.art||'–']);
-  return `<span class="lab">Alles richtig?</span><p class="hint">Oben kannst du jede Angabe antippen und ändern.</p><dl class="sum">${L.map(([x,y])=>`<dt>${esc(x)}</dt><dd>${esc(y)}</dd>`).join('')}</dl><div class="fg one"><label for="a-beleg">Beleg-Nr. oder Notiz, optional<input type="text" id="a-beleg" value="${esc(d.beleg)}" autocomplete="off" placeholder="zum Beispiel Rechnung 2026-117"></label></div><div id="awarn">${aWarnHtml(a)}</div>`;
-}
-function updAW(){
-  if(AW.step!=='fertig'||!started)return;
-  const w=$('awarn');if(w)w.innerHTML=aWarnHtml(toA(AW.d,null));
-  const b=$('asave');if(b)b.disabled=mode==='wait'||!aReady;
-}
-function renderAW(focus){
-  if(!started)return;
-  const i=ai(),d=AW.d,s=AW.step;
-  $('awSub').textContent=i<5?`Schritt ${i+1} von 5`:'Letzter Blick';
-  $('aprog').innerHTML=ASTEPS.slice(0,5).map((x,j)=>`<i class="${j<i?'done':j===i?'cur':''}"></i>`).join('');
-  $('atrail').innerHTML=aTrail().filter(([x])=>x!==s).map(([x,t])=>`<li><button type="button" data-ago="${x}" title="Ändern">${esc(t)}</button></li>`).join('');
-  let h='';
-  if(s==='datum')h=`<label class="lab" for="a-datum">Wann hast du das bezahlt?</label><p class="hint">Der Tag der Zahlung. Beim Jobcenter zählt eine Ausgabe in dem Monat, in dem du sie bezahlt hast.</p><div class="dline"><input type="date" class="big" id="a-datum" value="${esc(d.datum)}"><button type="button" class="btn sm" data-adate="0">Heute</button><button type="button" class="btn sm" data-adate="1">Gestern</button></div>`;
-  else if(s==='was')h=`<label class="lab" for="a-was">Wofür war das?</label><p class="hint">Zum Beispiel „Schrauben und Dübel, Bauhaus“ oder „Handyvertrag Juni“. Frühere Angaben werden beim Tippen vorgeschlagen.</p><input type="text" class="big" id="a-was" list="awas" autocomplete="off" value="${esc(d.was)}"><datalist id="awas">${aNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
-  else if(s==='kat')h=`<span class="lab">Welche Kategorie?</span><p class="hint">${esc(AW.ks&&!d.kat?`Vorschlag: ${KATS[AW.ks][0]}. Enter übernimmt ihn.`:'Danach richtet sich die Zeile beim Finanzamt und in der Anlage EKS.')}</p><div class="tiles kats" role="group" aria-label="Kategorie">${Object.entries(KATS).map(([k,[l,x]])=>{const sg=!d.kat&&AW.ks===k;return `<button type="button" data-akat="${k}" class="${sg?'sugg':''}" aria-pressed="${d.kat===k}">${esc(l)}<small>${sg?'Vorschlag · ':''}${esc(x)}</small></button>`}).join('')}</div>`;
-  else if(s==='betrag')h=aBetragHtml();
-  else if(s==='art')h=`<span class="lab">Für welche Tätigkeit?</span><p class="hint">${esc(AW.as&&!d.art?`Vorschlag: ${AW.as}. Enter übernimmt ihn.`:'Gehört die Ausgabe zu beiden, wird sie je zur Hälfte gerechnet.')}</p><div class="tiles arts" role="group" aria-label="Tätigkeit">${AARTS.map(a=>{const sg=!d.art&&AW.as===a;return `<button type="button" class="${AAC[a]}${sg?' sugg':''}" data-aart="${a}" aria-pressed="${d.art===a}">${a==='Beides'?'Beides, je zur Hälfte':a}${sg?'<small>Vorschlag</small>':''}</button>`}).join('')}</div>`;
-  else h=aSummaryHtml();
-  $('astep').innerHTML=`<div class="qa">${h}<p class="err" id="aerr"></p></div>`;
-  const nav=[],mid=['datum','was','betrag'].includes(s);
-  if(s!=='datum')nav.push('<button class="btn" type="button" id="aback">Zurück</button>');
-  if(mid)nav.push('<button class="btn pri" type="button" id="anext">Weiter</button>');
-  if(s==='fertig')nav.push(`<button class="btn pri" type="button" id="asave"${mode==='wait'||!aReady?' disabled':''}>Speichern</button>`);
-  nav.push('<span class="sp"></span>');
-  if(mid)nav.push('<span class="keys">Enter = Weiter</span>');
-  if(aDirty())nav.push('<button class="link" type="button" id="areset">Verwerfen</button>');
-  $('anav').innerHTML=nav.join('');
-  if(focus){
-    let el=null;
-    if(s==='kat')el=document.querySelector('.kats .sugg')||document.querySelector('.kats [aria-pressed=true]')||document.querySelector('[data-akat]');
-    else if(s==='art')el=document.querySelector('#astep .sugg')||document.querySelector('#astep [aria-pressed=true]')||document.querySelector('[data-aart]');
-    else if(s==='fertig')el=$('asave');
-    else el=$('a-'+(s==='betrag'?(d.kat==='fahrt'?'km':'betrag'):s));
-    el?.focus({preventScroll:true});
-  }
-}
-$('awiz').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const ds=b.dataset;
-  if(ds.ago)return aGo(ds.ago);
-  if(ds.akat){aSync();if(AW.d.kat!==ds.akat){if(ds.akat==='fahrt'||AW.d.kat==='fahrt'){AW.d.betrag='';AW.d.km='';AW.d.anteil=''}AW.d.kat=ds.akat;AW.share=false}return aGo('betrag')}
-  if(ds.aart){AW.d.art=ds.aart;return aGo('fertig')}
-  if(ds.adate!=null){AW.d.datum=ds.adate==='1'?yesterday():today();const el=$('a-datum');if(el)el.value=AW.d.datum;return aGo(aNext())}
-  if(ds.share){aSync();AW.d.anteil=ds.share==='100'?'':ds.share;AW.share=true;renderAW(false);$('a-betrag')?.focus();keepDraft();return}
-  if(ds.act==='share'){aSync();AW.share=true;renderAW(false);$('a-anteil')?.focus();keepDraft();return}
-  if(b.id==='anext')return aGo(aNext());
-  if(b.id==='aback'){aSync();aNorm();AW.step=ASTEPS[Math.max(0,ai()-1)];renderAW(true);keepDraft();return}
-  if(b.id==='asave')return aSave();
-  if(b.id==='areset'){AW=afresh();renderAW(true);keepDraft();return}
-});
-$('awiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(AW.step==='fertig')aSave();else aGo(aNext())}});
-$('awiz').addEventListener('input',e=>{
-  const id=e.target.id||'';if(!id.startsWith('a-'))return;
-  AW.d[id.slice(2)]=e.target.value;
-  if(id==='a-km'&&$('abrk'))$('abrk').innerHTML=kmBrk();
-  if(id==='a-anteil')document.querySelectorAll('[data-share]').forEach(x=>x.setAttribute('aria-pressed',String(aShareV(AW.d)===+x.dataset.share)));
-  if($('aerr'))$('aerr').textContent='';
-  keepDraft();
-});
-async function aSave(){
-  aSync();
-  for(const s of ASTEPS.slice(0,5)){const e=aErr(s);if(e){AW.step=s;renderAW(true);$('aerr').textContent=e;return}}
-  aNorm();
-  const id=newId('a'),a={...toA(AW.d,id),saved:new Date().toISOString()};
-  const b=$('asave');if(b)b.disabled=true;
-  try{
-    await putA(JSON.parse(JSON.stringify(a)));
-    V={...V,year:a.datum.slice(0,4),aq:'',aart:V.aart==='alle'||V.aart===a.art?V.aart:'alle',akat:V.akat&&V.akat!==a.kat?'':V.akat,aall:false,flash:id};$('aq').value='';
-    const dt=a.datum;AW=afresh();AW.d.datum=dt;
-    renderAW(true);renderAll();keepDraft();
-    toast('Ausgabe gespeichert','Rückgängig',()=>delA(id).catch(()=>toast('Das hat nicht geklappt.')));
-    setTimeout(()=>{if(wide())document.querySelector('#arows .item.flash')?.scrollIntoView({block:'nearest'})},200);
-    setTimeout(()=>{if(V.flash===id){V.flash='';document.querySelector('#arows .item.flash')?.classList.remove('flash')}},4000);
-  }catch(e){
-    if(b)b.disabled=false;
-    if($('aerr'))$('aerr').textContent=e?.code==='quota_exceeded'?'Der Speicher ist voll.':'Speichern hat nicht geklappt. Bitte noch einmal versuchen.';
-  }
-}
-
 /* Liste der Ausgaben */
 function aListData(){
   const q=V.aq.trim().toLowerCase();
@@ -2379,9 +2084,9 @@ async function readXlIn(it,f){
   let inc=[];
   try{inc=(await parseWorkbook(await f.arrayBuffer())).inc}
   catch(e){return inMsg(it,'fehler',e?.message==='ExcelJS'?'Das Excel-Modul konnte nicht geladen werden. Bitte die Internetverbindung prüfen.':'Diese Excel-Datei konnte ich nicht lesen.')}
-  if(inc.length){setTab('ein');await handleXlsx(f);return inMsg(it,'info','Einnahmen-Datei: Die Vorschau steht unter Einnahmen bei „Excel“. Übernommen wird erst dort.',{go:'excel'})}
-  setTab('aus');await handleAXlsx(f);
-  inMsg(it,'info','Ausgaben-Datei: Die Vorschau steht unter Ausgaben bei „Ausgaben aus Excel“. Übernommen wird erst dort.',{go:'aexcel'});
+  if(inc.length){await handleXlsx(f);return inMsg(it,'info','Einnahmen-Datei: Die Vorschau steht direkt unter dem Eingang. Übernommen wird erst dort.',{go:'excel'})}
+  await handleAXlsx(f);
+  inMsg(it,'info','Ausgaben-Datei: Die Vorschau steht direkt unter dem Eingang. Übernommen wird erst dort.',{go:'excel'});
 }
 async function readPdfIn(it,f){
   const buf=await f.arrayBuffer();let txt='';
@@ -2519,7 +2224,7 @@ function expProp(it,g){
 }
 function incHint(it,d){
   const was=[d.betrag!=null?eur(d.betrag):'',d.datum?`vom ${fmtD(d.datum)}`:''].filter(Boolean).join(' ');
-  inMsg(it,'info',`Das sieht nach einer Einnahme aus${was?': '+was:''}. Einnahmen über PayPal oder Wise trägst du unter Einnahmen ein.`,{inc:{datum:d.datum,auftrag:d.was||d.firma||''}});
+  inMsg(it,'info',`Das sieht nach einer Einnahme aus${was?': '+was:''}. Prüf die Werte und speichere sie als Einnahme.`,{inc:{datum:d.datum,auftrag:d.was||d.firma||'',betrag:d.betrag}});
 }
 function inDup(it){
   if(it.t!=='aus')return '';
@@ -2554,7 +2259,7 @@ function inLi(it){
   if(busy)body=`<p class="msg small mute">${it.st==='claude'?'Claude liest den Beleg, das dauert meist 10 bis 40 Sekunden.':it.note?esc(it.note)+' Ich suche selbst im Text.':it.st==='warte'?'Kommt gleich dran.':'Einen Moment.'}</p>`;
   else if(it.st==='vor')body=it.t==='ein'?inEinHtml(it):inAusHtml(it);
   else{
-    const b=[it.go?`<button type="button" class="btn sm" data-ingo="${esc(it.go)}">Vorschau zeigen</button>`:'',it.edit?`<button type="button" class="btn sm" data-inedit="${esc(it.edit)}">Eintrag zeigen</button>`:'',it.inc?'<button type="button" class="btn sm" data-inwiz>Bei Einnahmen eintragen</button>':''].join('');
+    const b=[it.go?`<button type="button" class="btn sm" data-ingo="${esc(it.go)}">Vorschau zeigen</button>`:'',it.edit?`<button type="button" class="btn sm" data-inedit="${esc(it.edit)}">Eintrag zeigen</button>`:'',it.inc?'<button type="button" class="btn sm" data-inwiz>Als Einnahme eintragen</button>':''].join('');
     body=`<p class="msg${it.st==='fehler'?' w':''}">${esc(it.msg||'')}</p>${b?`<div class="row">${b}</div>`:''}`;
   }
   const lab=it.st==='vor'?(it.t==='ein'?'Gutschrift erkannt':'Ausgabe erkannt'):busy?IST[it.st]:'';
@@ -2640,13 +2345,9 @@ $('inq').addEventListener('click',async e=>{
   const ds=b.dataset;
   if('inx' in ds||'inno' in ds){INQ=INQ.filter(x=>x!==it);renderInq();return}
   if('inok' in ds){if(b.disabled)return;b.disabled=true;if(!await inSave(it,false))b.disabled=false;return}
-  if(ds.ingo){setTab(ds.ingo==='excel'?'ein':'aus');$(ds.ingo)?.scrollIntoView({behavior:smooth(),block:'start'});return}
-  if(ds.inedit){setTab('ein');openEdit(ds.inedit);return}
-  if('inwiz' in ds&&it.inc){
-    S={...fresh(),draft:{...blank(),datum:it.inc.datum||today(),auftrag:it.inc.auftrag||''}};
-    INQ=INQ.filter(x=>x!==it);renderInq();setTab('ein');renderWiz(true);keepDraft();
-    $('wiz').scrollIntoView({behavior:smooth(),block:'start'});return;
-  }
+  if(ds.ingo){$('excel').scrollIntoView({behavior:smooth(),block:'start'});return}
+  if(ds.inedit){openEdit(ds.inedit);return}
+  if('inwiz' in ds&&it.inc){INQ=INQ.filter(x=>x!==it);renderInq();openNew(it.inc);return}
 });
 $('dzPick').addEventListener('click',()=>$('dzFile').click());
 $('dzFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';takeFiles(fs)});
@@ -2670,10 +2371,208 @@ function toast(t,btn,fn){
   e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),btn?7000:3200);
 }
 
-/* ---------- Start ohne Anmeldung ---------- */
-/* Die Anmeldung ist seit 21.12.2026 auf Wunsch wieder entfernt: Die Seite startet direkt. */
+/* ---------- Startseite: Übersicht ---------- */
+const VERSION='2.0.0.1';
+const blist=(items,cls)=>{const max=Math.max(...items.map(x=>Math.abs(x.v)),0.01);return `<ul class="blist">${items.map(x=>`<li><span class="bn">${x.h}</span><span class="trk"><i class="${x.c||cls}" data-w="${Math.max(0,x.v)/max}"></i></span><b>${esc(eur(x.v))}</b></li>`).join('')}</ul>`};
+const dcard=(t,body,foot)=>`<section class="panel dc"><h3>${t}</h3>${body}${foot?`<p class="mute small dft">${foot}</p>`:''}</section>`;
+function renderDash(){
+  if(!started)return;
+  const el=$('dash'),y=V.year;
+  if(mode==='wait'){el.innerHTML='<p class="mute dwait">Daten werden geladen…</p>';return}
+  const ry=rows.filter(r=>r.datum?.startsWith(y)),biz=ry.filter(isBiz),ay=ausg.filter(a=>a.datum?.startsWith(y)),C=[];
+  const s=sums(ry),ax=aSum(y),gew=r2(s.betr-ax);
+  /* Monate mit Daten bis heute */
+  const cur=today().slice(0,7),last=y<cur.slice(0,4)?12:y===cur.slice(0,4)?+cur.slice(5,7):0;
+  const per=MN.map((_,i)=>{const k=y+'-'+pad(i+1),m=sums(ry.filter(r=>r.datum.startsWith(k))),a=aSum(k);return{k,i,ein:m.betr,aus:a,gew:r2(m.betr-a)}});
+  const act=per.filter(p=>p.ein||p.aus),n=Math.max(last,act.length?act[act.length-1].i+1:0);
+  if(n){
+    const best=act.slice().sort((a,b)=>b.gew-a.gew)[0],py=String(+y-1),pk=py+'-'+pad(Math.min(n,12));
+    const pr=rows.filter(r=>r.datum?.startsWith(py)&&r.datum.slice(0,7)<=pk),ps=sums(pr).betr,pa=r2(ausg.filter(a=>a.datum?.startsWith(py)&&a.datum.slice(0,7)<=pk).reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0));
+    const diff=(v,o)=>o?`<span class="${v>=o?'up':'dn'}">${v>=o?'+':'−'}${esc(eur(Math.abs(r2(v-o))))}</span>`:'<span class="mute">–</span>';
+    C.push(dcard(`Durchschnitt pro Monat`,`<dl class="kv">
+      <div><dt>Einnahmen</dt><dd>${esc(eur(r2(s.betr/n)))}</dd></div><div><dt>Ausgaben</dt><dd>${esc(eur(r2(ax/n)))}</dd></div><div><dt>Gewinn</dt><dd><b>${esc(eur(r2(gew/n)))}</b></dd></div>
+      ${best?`<div><dt>Bester Monat</dt><dd>${esc(MN[best.i])}: ${esc(eur(best.gew))}</dd></div>`:''}</dl>
+      <div class="cmpw"><table class="cmp"><thead><tr><th></th><th>${esc(y)}</th><th>${esc(py)}</th><th>Unterschied</th></tr></thead><tbody>
+      <tr><td>Einnahmen</td><td>${esc(eur(s.betr))}</td><td>${ps?esc(eur(ps)):'–'}</td><td>${diff(s.betr,ps)}</td></tr>
+      <tr><td>Ausgaben</td><td>${esc(eur(ax))}</td><td>${pa?esc(eur(pa)):'–'}</td><td>${pa?`<span class="${ax<=pa?'up':'dn'}">${ax>=pa?'+':'−'}${esc(eur(Math.abs(r2(ax-pa))))}</span>`:'<span class="mute">–</span>'}</td></tr>
+      <tr><td><b>Gewinn</b></td><td><b>${esc(eur(gew))}</b></td><td>${ps||pa?esc(eur(r2(ps-pa))):'–'}</td><td>${ps||pa?diff(gew,r2(ps-pa)):'<span class="mute">–</span>'}</td></tr></tbody></table></div>`,
+      `Gerechnet über ${n} ${n===1?'Monat':'Monate'}${y===cur.slice(0,4)?' bis heute':''}. Der Vergleich nimmt im Vorjahr dieselben Monate.`));
+  }
+  /* Woher das Geld kommt */
+  const w=[['co','Co-Tasker','cotasker'],['pp','PayPal','paypal'],['wi','Wise','wise']].map(([k,l,f])=>{const l2=biz.filter(r=>r[f]!=null);return{h:`${esc(l)} <span class="mute small">${l2.length}</span>`,v:sumOf(l2.map(r=>r[f]||0)),c:'g'}}).filter(x=>x.v);
+  const fee=sumOf(biz.map(feeOf)),sumC=sumOf(biz.map(coIn));
+  C.push(dcard('Woher die Einnahmen kommen',w.length?blist(w,'g'):'<p class="mute">Noch keine betrieblichen Einnahmen.</p>',
+    [fee?`Bei Co-Tasker kamen ${eur(sumC)} rein, davon gingen ${eur(fee)} als Gebühr an die Plattform.`:'',s.Privat?`Dazu ${eur(s.Privat)} privat, das zählt nicht mit.`:''].filter(Boolean).join(' ')));
+  /* Größte Aufträge */
+  const g=new Map();biz.forEach(r=>{const k=String(r.kunde||r.auftrag||'Ohne Namen').trim(),o=g.get(k)||{v:0,n:0};o.v+=ein(r);o.n++;g.set(k,o)});
+  const top=[...g].map(([k,o])=>({k,...o})).sort((a,b)=>b.v-a.v).slice(0,6);
+  C.push(dcard('Größte Aufträge',top.length?blist(top.map(t=>({h:`${esc(short(t.k,34))}${t.n>1?` <span class="mute small">${t.n}×</span>`:''}`,v:r2(t.v),c:'f'})),'f'):'<p class="mute">Noch keine Aufträge in diesem Jahr.</p>',g.size>6?`${g.size} verschiedene Aufträge oder Kunden ${esc(y)}.`:''));
+  /* Wofür das Geld ging */
+  const kats=Object.keys(KATS).map(k=>{const l=ay.filter(a=>a.kat===k);return{k,n:l.length,v:r2(l.reduce((t,a)=>t+aPart(a,'fa','Zusammen'),0))}}).filter(x=>x.n).sort((a,b)=>b.v-a.v);
+  C.push(dcard('Wofür das Geld ging',kats.length?blist(kats.slice(0,7).map(x=>({h:`<button class="golink" type="button" data-akatgo="${x.k}">${esc(KATS[x.k][0])}</button> <span class="mute small">${x.n}</span>`,v:x.v,c:'a'})),'a'):`<p class="mute">${aReady?'Noch keine Ausgaben in diesem Jahr.':'Ausgaben werden geladen…'}</p>`,
+    kats.length>7?`Dazu ${kats.length-7} weitere Kategorien, alle unter „Ausgaben“.`:''));
+  /* Zu prüfen */
+  const iy=ry.filter(r=>issueMap.has(r.id)).length,noArt=ry.filter(r=>!ARTS.includes(r.art)).length,ap=ay.filter(a=>a.pruefen).length;
+  const todo=[iy?`<li><span>${iy} ${iy===1?'Einnahme hat':'Einnahmen haben'} einen Prüfhinweis</span><button class="btn sm" type="button" data-act="showPruef">Anzeigen</button></li>`:'',
+    noArt?`<li><span>${noArt} ohne Einkunftsart</span><button class="btn sm" type="button" data-act="showPruef">Anzeigen</button></li>`:'',
+    ap?`<li><span>${ap} ${ap===1?'Ausgabe ist':'Ausgaben sind'} zum Prüfen markiert</span><button class="btn sm" type="button" data-act="showAPruef">Anzeigen</button></li>`:''].filter(Boolean);
+  C.push(dcard('Zu prüfen',todo.length?`<ul class="todo">${todo.join('')}</ul>`:`<p class="okline">Alles geprüft für ${esc(y)}.</p>`));
+  /* Zuletzt eingetragen */
+  const lastOf=(l,n)=>l.slice().sort((a,b)=>(b.saved||'').slice(0,16).localeCompare((a.saved||'').slice(0,16))||(b.datum||'').localeCompare(a.datum||'')).slice(0,n);
+  const li=lastOf(rows,5).map(r=>`<li><button type="button" class="lrow" data-edit="${esc(r.id)}"><span>${esc(fmtD(r.datum))}</span><span class="lt">${esc(short(r.auftrag||'Eintrag',40))}</span><b>${esc(eur(ein(r)))}</b></button></li>`);
+  const la=lastOf(ausg,5).map(a=>`<li><button type="button" class="lrow" data-aedit="${esc(a.id)}"><span>${esc(fmtD(a.datum))}</span><span class="lt">${esc(short(a.was||'Ausgabe',40))}</span><b>−${esc(eur(aPart(a,'fa','Zusammen')))}</b></button></li>`);
+  C.push(dcard('Zuletzt eingetragen',(li.length||la.length)?`<h4>Einnahmen</h4><ul class="last">${li.join('')||'<li class="mute">Noch keine.</li>'}</ul><h4>Ausgaben</h4><ul class="last">${la.join('')||'<li class="mute">Noch keine.</li>'}</ul>`:'<p class="mute">Noch nichts eingetragen. Leg oben deine ersten Belege ab.</p>'));
+  el.innerHTML=C.join('');setBars(el);
+}
+
+/* ---------- Anmeldung: Registrieren und Anmelden ---------- */
+/* Konten liegen dort, wo auch die Daten liegen: in der Claude-Version im Konto-Speicher, sonst in diesem Browser.
+   Gespeichert wird je Konto nur ein PBKDF2-Hash (SHA-256) aus Benutzername und Passwort, nie das Passwort.
+   Alle angemeldeten Konten sehen dieselben Daten. Das ist ein Sichtschutz, kein Tresor. */
+const LSK='einnahmen.konten',LSS='einnahmen.sitzung',ITER=600000;
+let ACC=null,accMode='',accP=null,accWait=[],me='',lbusy=false;
+const normU=s=>String(s??'').trim().normalize('NFC').toLowerCase();
+const normP=s=>String(s??'').normalize('NFC');
+const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* Falls der Browser kein crypto.subtle hat: dasselbe PBKDF2-HMAC-SHA256 in JavaScript */
+const K32=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const IV32=new Int32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+function blk(H,M,W){
+  for(let i=0;i<16;i++)W[i]=M[i];
+  for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16]|0}
+  let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(let i=0;i<64;i++){
+    const t=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&g)+K32[i]+W[i]|0,u=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;
+    h=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0;
+  }
+  H[0]=H[0]+a|0;H[1]=H[1]+b|0;H[2]=H[2]+c|0;H[3]=H[3]+d|0;H[4]=H[4]+e|0;H[5]=H[5]+f|0;H[6]=H[6]+g|0;H[7]=H[7]+h|0;
+}
+function sha(bytes,H0=IV32,pre=0){
+  const H=Int32Array.from(H0),W=new Int32Array(64),M=new Int32Array(16),n=bytes.length,L=(n+72)>>6<<6,buf=new Uint8Array(L),dv=new DataView(buf.buffer),bits=(n+pre)*8;
+  buf.set(bytes);buf[n]=128;dv.setUint32(L-8,Math.floor(bits/2**32));dv.setUint32(L-4,bits>>>0);
+  for(let o=0;o<L;o+=64){for(let i=0;i<16;i++)M[i]=dv.getInt32(o+i*4);blk(H,M,W)}
+  return H;
+}
+const w2b=H=>{const o=new Uint8Array(32),dv=new DataView(o.buffer);for(let i=0;i<8;i++)dv.setInt32(i*4,H[i]);return o};
+function pbkdf2js(pw,salt,it){
+  const kp=new Uint8Array(64),W=new Int32Array(64),M=new Int32Array(16),IS=Int32Array.from(IV32),OS=Int32Array.from(IV32),H=new Int32Array(8);
+  kp.set(pw.length>64?w2b(sha(pw)):pw);
+  const pad=(x,S)=>{const dv=new DataView(kp.map(v=>v^x).buffer);for(let i=0;i<16;i++)M[i]=dv.getInt32(i*4);blk(S,M,W)};
+  pad(0x36,IS);pad(0x5c,OS);
+  const s1=new Uint8Array(salt.length+4);s1.set(salt);s1[salt.length+3]=1;
+  const U=sha(w2b(sha(s1,IS,64)),OS,64),T=Int32Array.from(U);
+  for(let k=1;k<it;k++){
+    H.set(IS);M.set(U);M[8]=-2147483648;M.fill(0,9,15);M[15]=768;blk(H,M,W);
+    U.set(OS);M.set(H);blk(U,M,W);
+    for(let j=0;j<8;j++)T[j]^=U[j];
+  }
+  return w2b(T);
+}
+async function derive(u,p,c){
+  const pw=new TextEncoder().encode(normU(u)+'\n'+normP(p)),salt=unb64(c.salt);
+  try{const k=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:c.it,hash:'SHA-256'},k,256)))}
+  catch(_){await sleep(30);return b64(pbkdf2js(pw,salt,c.it))}
+}
+function validCred(c){try{return!!c&&typeof c.hash==='string'&&unb64(c.hash).length===32&&typeof c.salt==='string'&&unb64(c.salt).length>=16&&Number.isInteger(c.it)&&c.it>=100000&&c.it<=10000000}catch(_){return false}}
+
+const accList=()=>Array.isArray(ACC?.users)?ACC.users.filter(validCred):[];
+const tagU=c=>c.hash.slice(0,16);
+function setAcc(v){ACC=v&&typeof v==='object'?v:{v:1,users:[]};accWait.splice(0).forEach(f=>f())}
+function loadAcc(){
+  return accP||(accP=(async()=>{
+    const d=await getDb();accMode=d?'db':'local';
+    if(!d){let v=null;try{v=JSON.parse(localStorage.getItem(LSK)||'null')}catch(_){}return setAcc(v)}
+    d.collection('einstellungen').onSnapshot(snap=>{
+      const doc=snap.docs.find(x=>x.id==='konten');
+      if(!doc&&snap.metadata?.fromCache)return;
+      const first=ACC===null;setAcc(doc?{...doc.data()}:null);if(first)decideLogin();
+    },e=>{console.error(e);if(ACC===null){$('lSub').textContent='Die Konten konnten nicht geladen werden. Bitte die Seite neu öffnen.'}});
+  })());
+}
+const accReady=ms=>ACC!==null?Promise.resolve(true):new Promise(r=>{const t=setTimeout(()=>r(false),ms);accWait.push(()=>{clearTimeout(t);r(true)})});
+async function saveAcc(next){
+  if(accMode==='db'){const d=await getDb();await retry(()=>d.doc('einstellungen/konten').set(next))}
+  else localStorage.setItem(LSK,JSON.stringify(next));
+  ACC=next;
+}
+const sess=()=>{for(const st of[sessionStorage,localStorage]){try{const t=JSON.parse(st.getItem(LSS)||'null');if(t&&t.exp>Date.now()&&typeof t.k==='string')return t}catch(_){}}return null};
+function remember(c,keep){
+  const v=h=>JSON.stringify({u:c.u,k:tagU(c),exp:Date.now()+h*36e5});
+  try{sessionStorage.setItem(LSS,v(12))}catch(_){}
+  try{if(keep)localStorage.setItem(LSS,v(24*30));else localStorage.removeItem(LSS)}catch(_){}
+}
+function forget(){for(const st of[sessionStorage,localStorage])try{st.removeItem(LSS)}catch(_){}}
+function loginView(v,msg){
+  $('app').hidden=true;$('login').hidden=false;
+  const reg=v==='reg';$('lform').hidden=reg;$('rform').hidden=!reg;
+  $('lt-in').setAttribute('aria-selected',String(!reg));$('lt-reg').setAttribute('aria-selected',String(reg));
+  const none=!accList().length;
+  $('lSub').textContent=ACC===null?'Einen Moment…':reg?(none?'Noch gibt es kein Konto. Lege das erste an, danach meldest du dich damit an.':'Neues Konto anlegen. Jedes Konto sieht dieselben Einnahmen und Ausgaben.'):'Melde dich an, um deine Einnahmen und Ausgaben zu sehen.';
+  $('lErr').textContent=reg?'':msg||'';$('rErr').textContent=reg?msg||'':'';
+  if(window.top===window)$(reg?'r-user':'l-user').focus();
+}
+function decideLogin(){
+  if(started&&!$('app').hidden)return;
+  const t=sess(),c=t&&accList().find(x=>tagU(x)===t.k&&x.u===t.u);
+  if(c){me=c.u;return unlock()}
+  loginView(accList().length?'in':'reg');
+}
+function unlock(){
+  $('login').hidden=true;$('app').hidden=false;$('who').textContent=me;
+  ['lErr','rErr'].forEach(i=>$(i).textContent='');['l-pass','r-pass','r-pass2'].forEach(i=>$(i).value='');
+  if(!started){started=true;start(hot0)}else{renderAll()}
+}
+function lockApp(){
+  forget();me='';
+  for(const d of['dlg','adlg'])if($(d).open)$(d).close();
+  INQ=[];inWait.length=0;renderInq();showImp('');showAImp('');pending=null;pendingA=null;
+  ['figs','years','rows','arows','dash','mtab','jtab','ktab','eutab','ektab','ekDet','natab','inList'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});
+  started=false;$('l-user').value='';loginView('in');
+}
+async function doLogin(){
+  if(lbusy)return;
+  const u=$('l-user').value,p=$('l-pass').value,err=t=>{$('lErr').textContent=t};
+  if(!normU(u)||!p){err('Bitte Benutzername und Passwort eingeben.');$(normU(u)?'l-pass':'l-user').focus();return}
+  lbusy=true;$('lGo').disabled=true;$('lGo').textContent='Wird geprüft…';err('');
+  try{
+    await loadAcc();if(!await accReady(15000))return err('Der Speicher antwortet gerade nicht. Bitte gleich noch einmal versuchen.');
+    const c=accList().find(x=>x.u===normU(u));
+    if(!c||await derive(u,p,c)!==c.hash){err('Benutzername oder Passwort stimmt nicht.');$('l-pass').value='';$('l-pass').focus();return}
+    me=c.u;remember(c,$('l-keep').checked);unlock();
+  }catch(x){console.error(x);err('Anmelden hat nicht geklappt. Bitte noch einmal versuchen.')}
+  finally{lbusy=false;$('lGo').disabled=false;$('lGo').textContent='Anmelden'}
+}
+const WEAK=new Set(['12345678','123456789','1234567890','87654321','11111111','00000000','passwort','password','passwort1','password1','qwertz12','qwertzui','qwertyui','abcdefgh','iloveyou','einnahmen','ausgaben']);
+async function doRegister(){
+  if(lbusy)return;
+  const u=$('r-user').value,p=$('r-pass').value,p2=$('r-pass2').value,err=t=>{$('rErr').textContent=t},nu=normU(u);
+  const bad=nu.length<3?['r-user','Der Benutzername braucht mindestens 3 Zeichen.']:!/^[\p{L}\p{N}._@+-]+$/u.test(nu)?['r-user','Im Benutzernamen bitte nur Buchstaben, Zahlen und . _ - @ verwenden.']
+    :p.length<8?['r-pass','Das Passwort braucht mindestens 8 Zeichen.']:WEAK.has(normP(p).toLowerCase())||/^(.)\1+$/.test(p)?['r-pass','Dieses Passwort ist zu leicht zu erraten. Bitte ein anderes nehmen.']
+    :normP(p).toLowerCase()===nu?['r-pass','Passwort und Benutzername dürfen nicht gleich sein.']:p!==p2?['r-pass2','Die beiden Passwörter sind nicht gleich.']:null;
+  if(bad){err(bad[1]);$(bad[0]).focus();return}
+  lbusy=true;$('rGo').disabled=true;$('rGo').textContent='Wird angelegt…';err('');
+  try{
+    await loadAcc();if(!await accReady(15000))return err('Der Speicher antwortet gerade nicht. Bitte gleich noch einmal versuchen.');
+    if(accList().some(x=>x.u===nu)){err('Diesen Benutzernamen gibt es schon. Melde dich damit an oder nimm einen anderen.');$('r-user').focus();return}
+    const c={u:nu,salt:b64(crypto.getRandomValues(new Uint8Array(16))),it:ITER,set:new Date().toISOString()};c.hash=await derive(u,p,c);
+    await saveAcc({v:1,users:[...accList(),c]});
+    me=nu;remember(c,$('r-keep').checked);unlock();toast(`Konto „${nu}“ angelegt. Du bist angemeldet.`);
+  }catch(x){console.error(x);err(accMode==='local'?'Dieser Browser lässt hier nichts speichern. Bitte einen anderen Browser nehmen.':'Anlegen hat nicht geklappt. Bitte noch einmal versuchen.')}
+  finally{lbusy=false;$('rGo').disabled=false;$('rGo').textContent='Konto anlegen'}
+}
+$('lt-in').addEventListener('click',()=>loginView('in'));
+$('lt-reg').addEventListener('click',()=>loginView('reg'));
+for(const[f,go,fn]of[['lform','lGo',doLogin],['rform','rGo',doRegister]]){
+  $(f).addEventListener('submit',e=>{e.preventDefault();fn()});
+  $(go).addEventListener('click',e=>{e.preventDefault();fn()});
+  $(f).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();fn()}});
+}
+$('r-show').addEventListener('change',e=>{['r-pass','r-pass2'].forEach(i=>{$(i).type=e.target.checked?'text':'password'})});
+$('logout').addEventListener('click',lockApp);
+addEventListener('storage',e=>{if(accMode==='local'&&e.key===LSK){try{ACC=JSON.parse(e.newValue||'null')||{v:1,users:[]}}catch(_){}}});
+
 /* ---------- Bereiche ---------- */
-const TABS=['ein','aus','amt'];
+const TABS=['uber','ein','aus','amt'];
 function renderTabs(){TABS.forEach(t=>{const b=$('t-'+t),on=V.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('p-'+t).hidden=!on})}
 function setTab(t,focus){if(!TABS.includes(t))return;if(V.tab!==t){V.tab=t;renderTabs();if(started)renderPane();keepDraft()}if(focus)$('t-'+t).focus()}
 $('tabs').addEventListener('keydown',e=>{
@@ -2684,25 +2583,22 @@ $('tabs').addEventListener('keydown',e=>{
 
 /* ---------- Start ---------- */
 function start(d){
-  let st=d&&(d.S||d.AW||d.V)?d:null;
+  let st=d&&d.V?d:null;const hot=!!st;
   if(!st){try{st=JSON.parse(localStorage.getItem(LSD)||'null')}catch(_){}}
-  if(st?.S&&STEPS.includes(st.S.step)){S={...fresh(),...st.S,draft:{...blank(),...(st.S.draft||{})},auto:{...AUTO(),...(st.S.auto||{})},queue:Array.isArray(st.S.queue)?st.S.queue:[]}}
-  if(st?.AW&&ASTEPS.includes(st.AW.step)){AW={...afresh(),...st.AW,d:{...ablank(),...(st.AW.d||{})}}}
-  if(st?.V)V={...V,...st.V,flash:''};
-  if(!TABS.includes(V.tab))V.tab='ein';
-  if(S.step==='kanal'&&!S.kanal)S.draft.datum=today();
-  if(!aDirty())AW.d.datum=today();
+  if(st?.V)V={...V,...st.V,flash:'',tab:hot?st.V.tab:'uber'};
+  if(!TABS.includes(V.tab))V.tab='uber';
   $('q').value=V.q||'';$('aq').value=V.aq||'';
   ['euPrint','ekPrint','naPrint'].forEach(i=>{$(i).hidden=window.top!==window});
-  renderTabs();renderWiz(false);renderAW(false);renderAll();connect();
+  renderTabs();renderAll();connect();
   if(st?.E?.id&&st.E.f){E=st.E;fillDlg();try{$('dlg').showModal()}catch(_){}}
   else if(st?.AE?.id&&st.AE.f){AE=st.AE;fillADlg();try{$('adlg').showModal()}catch(_){}}
 }
 function boot(d){
-  if(started)return;
-  hot0=d||{};started=true;start(hot0);
+  hot0=d||{};
+  if(sess())loginView('wait');else loginView(null);
+  loadAcc().then(()=>accReady(15000)).then(decideLogin,decideLogin);
 }
-window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;syncInput();aSync();return JSON.parse(JSON.stringify({S,V:{...V,flash:''},E,AW,AE}))});
+window.claude?.hot?.snapshot?.(()=>{if(!started)return hot0;return JSON.parse(JSON.stringify({V:{...V,flash:''},E,AE}))});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

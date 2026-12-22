@@ -1,8 +1,23 @@
 # Einnahmen und Ausgaben
 
+Aktuelle Version: **2.0.0.1** (siehe [Versionen](#versionen)).
+
 Kassenbuch für eine Person, aufgebaut wie die Excel-Datei „Gewinn Backup“: Einnahmen und Ausgaben erfassen und daraus die Übersichten für Finanzamt, Jobcenter und andere Stellen erstellen.
 
 ## Was die Seite macht
+
+**Anmeldung**
+
+- Beim ersten Öffnen legst du ein Konto an (Benutzername und Passwort, mindestens 8 Zeichen), danach meldest du dich an. Weitere Konten lassen sich über „Registrieren“ anlegen.
+- Alle Konten sehen dieselben Einnahmen und Ausgaben. Die Daten bleiben im Browser des Geräts.
+- Gespeichert wird je Konto nur ein PBKDF2-Hash (SHA-256, 600.000 Runden), nie das Passwort. Das ist ein Sichtschutz, kein Tresor: Wer an den Browser kommt, kann ein eigenes Konto anlegen oder die Daten im Speicher lesen.
+
+**Übersicht (Startseite)**
+
+- Gewinn, Gewerbe, Freiberuflich, Ausgaben und Privat für das gewählte Jahr.
+- Durchschnitt pro Monat, bester Monat und Vergleich mit denselben Monaten im Vorjahr.
+- Woher die Einnahmen kommen (Co-Tasker, PayPal, Wise, Co-Tasker-Gebühren), größte Aufträge, wofür das Geld ging (Kategorien), was noch zu prüfen ist und die zuletzt eingetragenen Einnahmen und Ausgaben.
+- Monats- und Jahrestabelle. Ein Klick auf einen Monat, eine Kategorie oder einen Eintrag führt direkt zur passenden Liste oder zum Bearbeiten.
 
 **Belege ablegen**
 
@@ -11,24 +26,14 @@ Kassenbuch für eine Person, aufgebaut wie die Excel-Datei „Gewinn Backup“: 
 - Co-Tasker-Gutschriften werden genau erkannt und bei den Einnahmen eingetragen. Bei anderen Rechnungen als PDF sucht die Seite selbst nach Rechnungsdatum, Gesamtbetrag und Rechnungsnummer. Fotos und eingescannte PDFs liest nur die Claude-Version: Dort liest Claude die Belege, nachdem du einmal zugestimmt hast.
 - Excel-Dateien landen automatisch bei Einnahmen oder Ausgaben, je nachdem, was drinsteht.
 - Was schon eingetragen ist, wird erkannt und nicht doppelt übernommen. Trägst du alle auf einmal ein, werden unsichere Vorschläge zum Prüfen markiert.
+- Von Hand eingetragen wird seit Version 2 nichts mehr. Korrigieren geht weiterhin per Klick auf einen Eintrag.
 
-**Einnahmen**
+**Einnahmen und Ausgaben**
 
-- Fragt zuerst, wie bezahlt wurde (Co-Tasker, PayPal oder Wise), danach nur noch, was dazu passt: Datum, Auftrag, Betrag und Einkunftsart (Privat, Freiberuflich, Gewerbe).
-- Rechnet bei Co-Tasker Gebühr, USt. und Auszahlung aus der Summe aus. Den Co-Tasker-Anteil (inklusive 19 % USt.) erkennt sie aus den letzten Einträgen.
-- Liest Gutschriften von Co-Tasker als PDF ein (auswählen oder auf die Seite ziehen, auch mehrere auf einmal). Datum, Auftrag, Kunde, Beleg-Nr., Summe, Gebühr, USt. und Auszahlung werden übernommen, nur die Einkunftsart wählst du noch.
-- Schlägt die Einkunftsart anhand früherer Aufträge vor.
-- Zeigt die Einträge nach Monaten mit Suche und Filter, oben die Summen des Jahres, darunter Monats- und Jahresübersicht.
-- Prüfhinweise für Rechenfehler, vertauschte Gebühr und USt., doppelte Einträge und fehlende Einkunftsart.
-
-**Ausgaben**
-
-- Fragt Schritt für Schritt Datum, wofür, Kategorie, Betrag und Tätigkeit (Gewerbe, Freiberuflich oder beides je zur Hälfte). Beleg-Nr. oder Notiz sind freiwillig.
-- Die Kategorien folgen den Zeilen der Anlage EKS (zum Beispiel B1 Material, B6.5 Fahrten mit dem eigenen Auto, B11 Telefon, B14.1 Reparaturen, B14.4 Entsorgung, B14.5 Arbeitskleidung und Helfer). Fahrten werden in Kilometern erfasst, beim Handy und anderen gemischt genutzten Dingen gibt es einen betrieblichen Anteil in Prozent.
-- „Ausgaben aus Excel importieren“ liest eine Tabelle mit mindestens Datum und Betrag ein. Spalten wie Wofür, Kategorie, Tätigkeit, Kilometer, Anteil und Beleg-Nr. werden erkannt, Summenzeilen und Einnahmen-Blätter übersprungen, schon vorhandene Ausgaben nicht doppelt übernommen. Spalten wie Brutto, Netto, Kostenart und Hinweis werden ebenfalls erkannt; gibt es eine Brutto-Spalte, zählt nur diese. Zeilen ohne Datum oder Betrag werden übersprungen und nach dem Einlesen aufgelistet. Auch Excel-Dateien aus Buchhaltungsprogrammen, die etwas anders gespeichert sind, lassen sich lesen. Eine passende Vorlage mit Auswahllisten gibt es zum Herunterladen.
-- Erstattungen mit Minus eintragen (zum Beispiel -12,90), sie verringern die Ausgaben.
-- Ausgaben, bei denen etwas offen ist (zum Beispiel Tätigkeit in der Datei ungeklärt oder Kategorie unklar), sind mit „prüfen“ markiert. „Anzeigen“ zeigt nur diese, „Passt so“ oder Speichern im Dialog nimmt die Markierung weg. Bis dahin zählt eine ungeklärte Tätigkeit je zur Hälfte für Gewerbe und freiberuflich.
-- Liste nach Monaten mit Suche, Filter nach Tätigkeit und Kategorie, Bearbeiten und Löschen mit Rückgängig, dazu eine Übersicht nach Kategorien.
+- Listen nach Monaten mit Suche und Filtern, Bearbeiten und Löschen mit Rückgängig, Prüfhinweise für Rechenfehler, vertauschte Gebühr und USt., doppelte Einträge und fehlende Einkunftsart.
+- Bei Co-Tasker rechnet die Seite Gebühr, USt. und Auszahlung aus der Summe; den Anteil erkennt sie aus den letzten Einträgen.
+- Ausgaben-Kategorien folgen den Zeilen der Anlage EKS (zum Beispiel B1 Material, B6.5 Fahrten, B11 Telefon, B14.1 Reparaturen, B14.4 Entsorgung, B14.5 Arbeitskleidung und Helfer). Erstattungen stehen mit Minus.
+- Excel-Dateien (Einnahmen im Aufbau von „Gewinn Backup“ oder eine Ausgaben-Tabelle mit mindestens Datum und Betrag) einfach ins Ablagefeld legen. Spalten wie Brutto, Netto, Kostenart und Hinweis werden erkannt; unklare Zeilen werden zum Prüfen markiert.
 
 **Für Ämter**
 
@@ -55,7 +60,7 @@ Die Übersichten sind eine Hilfe zum Ausfüllen. Vor dem Abgeben die Zahlen prü
 ## Wo die Daten liegen
 
 Einnahmen und Ausgaben werden nur im Browser des jeweiligen Geräts gespeichert (localStorage). Nichts wird hochgeladen, auch nicht in dieses Repository.
-Eine Anmeldung gibt es zurzeit nicht. Fremde sehen auf dieser Seite trotzdem nichts von dir, weil die Daten nur in deinem Browser liegen. Wer an deinem Gerät sitzt, sieht sie aber.
+Fremde sehen auf dieser Seite nichts von dir, weil die Daten nur in deinem Browser liegen. Auf einem anderen Gerät importierst du einmal die Excel-Sicherung.
 Auf einem neuen Gerät die Excel-Datei einmal importieren. Die heruntergeladene Excel-Datei ist die Sicherung.
 Belege im Ablagefeld liest die Seite im Browser. Die Dateien werden weder hochgeladen noch gespeichert, nur die eingetragenen Werte und der Dateiname als Notiz.
 
@@ -70,3 +75,14 @@ Eine einzelne Datei `index.html`, ohne Build-Schritt. Die Bibliotheken werden er
 
 GitHub Pages: unter Settings, Pages „Deploy from a branch“ wählen, Branch `main`, Ordner `/ (root)`.
 Danach ist die Seite unter https://vogelleonard5-maker.github.io/MiguelSeite/ erreichbar.
+
+## Versionen
+
+**2.0.0.1** (22.12.2026)
+- Anmeldung mit Registrieren und Anmelden, mehrere Konten, alle sehen dieselben Daten.
+- Neue Startseite „Übersicht“ mit Monatsdurchschnitt, Vorjahresvergleich, Zahlungswegen, größten Aufträgen, Kategorien, offenen Prüfungen und letzten Einträgen.
+- Manuelle Eingabe entfernt. Belege, Gutschriften und Excel-Dateien kommen nur noch über das Ablagefeld, die Knöpfe für Excel-Sicherung und Ausgaben-Vorlage stehen direkt daneben.
+- Einnahmen, die das Ablagefeld in einer Rechnung erkennt, öffnen einen vorausgefüllten Dialog.
+
+**1.x** (19. bis 21.12.2026)
+- Einnahmen und Ausgaben erfassen, Co-Tasker-Gutschriften lesen, Excel-Import und -Export, Bereich für Ämter (EÜR, Anlage EKS, 12 Monate), Ablagefeld für Belege.
